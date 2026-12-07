@@ -566,11 +566,12 @@ export async function parseBlueprintDoc(
     cleanSlug: string;
     keyPrefix: string;
     faqFallbackSlugs?: readonly string[];
+    designedSlugs?: readonly string[];
     slugFallback?: BrandingStrategyContent;
     payload?: NonNullable<Awaited<ReturnType<typeof getPayloadClient>>>;
   },
 ): Promise<BrandingStrategyContent> {
-  const { cleanSlug, keyPrefix, faqFallbackSlugs = [], slugFallback, payload } = options;
+  const { cleanSlug, keyPrefix, faqFallbackSlugs = [], designedSlugs = [], slugFallback, payload } = options;
   const sections = sectionsFrom(doc.sections, false);
 
   const clientTabs = (doc.clientTabs || [])
@@ -604,7 +605,9 @@ export async function parseBlueprintDoc(
     breadcrumbCurrent: doc.breadcrumbCurrent?.trim() || doc.title?.trim() || "",
     heroTitle: doc.heroTitle?.trim() || doc.title?.trim() || "",
     heroIntro: doc.heroIntro?.trim() || "",
-    heroImage: resolveMediaUrl(doc.heroImage) || DEFAULT_HERO_IMAGE,
+    heroImage:
+      resolveMediaUrl(doc.heroImage) ||
+      (designedSlugs.includes(cleanSlug) ? DEFAULT_HERO_IMAGE : ""),
     lead: doc.lead?.trim() || "",
     sections,
     logoRow1: distributed.row1,
@@ -678,7 +681,8 @@ export async function parseIndustryDocShared(
     breadcrumbCurrent: doc.breadcrumbCurrent?.trim() || doc.title?.trim() || "",
     heroTitle: doc.heroTitle?.trim() || doc.title?.trim() || "",
     heroIntro: doc.heroIntro?.trim() || "",
-    heroImage: resolveMediaUrl(doc.heroImage) || DEFAULT_HERO_IMAGE,
+    heroImage:
+      resolveMediaUrl(doc.heroImage) || (isManufacturing ? DEFAULT_HERO_IMAGE : ""),
     lead: doc.lead?.trim() || "",
     preface,
     sections,
@@ -719,6 +723,7 @@ export const getBlueprintPageBySlug = cache(
     options: {
       keyPrefix: string;
       faqFallbackSlugs?: readonly string[];
+      designedSlugs?: readonly string[];
       staticFallbackSlugs?: readonly string[];
       slugFallback?: BrandingStrategyContent;
     },
@@ -746,6 +751,7 @@ export const getBlueprintPageBySlug = cache(
             cleanSlug,
             keyPrefix: options.keyPrefix,
             faqFallbackSlugs: options.faqFallbackSlugs,
+            designedSlugs: options.designedSlugs,
             slugFallback: options.slugFallback,
             payload,
           });

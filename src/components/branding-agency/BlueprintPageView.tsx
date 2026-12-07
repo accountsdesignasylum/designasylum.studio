@@ -15,9 +15,11 @@ import type { FooterContent } from "@/cms/content";
 export function BlueprintPageView({
   page,
   footer,
+  showOffer = false,
 }: {
   page: BrandingStrategyContent;
   footer: FooterContent;
+  showOffer?: boolean;
 }) {
   return (
     <>
@@ -45,7 +47,7 @@ export function BlueprintPageView({
             logos={{ row1: page.logoRow1, row2: page.logoRow2 }}
           />
         )}
-        <ResourceCta />
+        {showOffer ? <ResourceCta /> : null}
         {page.projects?.length > 0 && (
           <ClientBrandingSection
             headingBefore={page.clientsBefore}

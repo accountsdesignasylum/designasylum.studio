@@ -113,6 +113,42 @@ const fallback: TeamPersonContent = {
   })),
 };
 
+const emptyPerson: TeamPersonContent = {
+  breadcrumbCurrent: "",
+  name: "",
+  role: "",
+  photos: [null, null, null],
+  paragraphs: [],
+  servicesBefore: "",
+  servicesAccent: "",
+  servicesAfter: "",
+  services: [],
+  clientsBefore: "",
+  clientsAccent: "",
+  clientsAfter: "",
+  logos: [],
+  projectsBefore: "",
+  projectsAccent: "",
+  projectsAfter: "",
+  projects: [],
+  blogsBefore: "",
+  blogsAccent: "",
+  blogsAfter: "",
+  posts: [],
+  solutionsBefore: "",
+  solutionsAccent: "",
+  solutionsAfter: "",
+  solutions: [],
+  industriesBefore: "",
+  industriesAccent: "",
+  industriesAfter: "",
+  industries: [],
+};
+
+function contentForSlug(slug: string): TeamPersonContent {
+  return slug === "tanmaya-rao" ? fallback : emptyPerson;
+}
+
 function chips(
   rows: Array<{ icon?: unknown; label?: string | null } | null> | null | undefined,
   designed: PersonChip[],
@@ -194,7 +230,10 @@ function parseTeamPersonDoc(
         id: `project-${index}`,
         name,
         body: row?.body?.trim() || designed?.body || "",
-        image: storedImage(row?.image, designed?.image || teamPersonPortrait),
+        image: storedImage(
+          row?.image,
+          designed?.image || (baseFallback.projects.length ? teamPersonPortrait : ""),
+        ),
         href: row?.href?.trim() || "#",
       };
     })
@@ -270,7 +309,7 @@ export const getTeamPersonBySlug = cache(
         })) as unknown as { docs: RawPersonDoc[] };
 
         if (res.docs && res.docs.length > 0 && res.docs[0]) {
-          return parseTeamPersonDoc(res.docs[0], fallback);
+          return parseTeamPersonDoc(res.docs[0], contentForSlug(cleanSlug));
         }
       } catch (error) {
         console.warn("[cms] team-members collection query error:", error);

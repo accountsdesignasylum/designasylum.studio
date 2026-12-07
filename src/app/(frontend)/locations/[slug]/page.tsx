@@ -88,9 +88,9 @@ export default async function DynamicLocationPage({ params }: Props) {
         )}
         {page.logos ? (
           <LogoMarquee placement="location" logos={page.logos} />
-        ) : (
+        ) : slug.replace(/^\/+|\/+$/g, "").trim().toLowerCase() === "ahmedabad" ? (
           <LogoMarquee placement="location" />
-        )}
+        ) : null}
         {(page.lead || page.sections.length > 0) && (
           <BrandingAgencyArticle
             lead={page.lead}

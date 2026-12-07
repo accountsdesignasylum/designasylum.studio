@@ -153,6 +153,7 @@ export default async function TeamPersonPage({ params }: Props) {
               </p>
             </div>
 
+            {page.paragraphs.length > 0 && (
             <div className="mt-8 flex w-full max-w-[675px] flex-col items-center gap-4 text-center text-black lg:mt-10">
               {page.paragraphs.map((paragraph, index) => (
                 <p
@@ -167,7 +168,9 @@ export default async function TeamPersonPage({ params }: Props) {
                 </p>
               ))}
             </div>
+            )}
 
+            {page.services.length > 0 && (
             <div className="mt-[120px] w-full lg:mt-[160px]">
               <Heading
                 before={page.servicesBefore}
@@ -176,7 +179,9 @@ export default async function TeamPersonPage({ params }: Props) {
               />
               <Chips items={page.services} />
             </div>
+            )}
 
+            {page.logos.length > 0 && (
             <div className="mt-[120px] w-full lg:mt-[160px]">
               <Heading
                 before={page.clientsBefore}
@@ -265,7 +270,9 @@ export default async function TeamPersonPage({ params }: Props) {
                 );
               })()}
             </div>
+            )}
 
+            {page.projects.length > 0 && (
             <div className="mt-[120px] w-full lg:mt-[160px]">
               <Heading
                 before={page.projectsBefore}
@@ -276,6 +283,7 @@ export default async function TeamPersonPage({ params }: Props) {
                 {page.projects.map((project) => (
                   <li key={project.id} className="border-b border-black/30 py-8 lg:py-14">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-[60px]">
+                      {project.image ? (
                       <div className="relative aspect-[358/201] h-auto w-full overflow-hidden lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0">
                         <Image
                           src={project.image}
@@ -285,6 +293,7 @@ export default async function TeamPersonPage({ params }: Props) {
                           className="object-cover"
                         />
                       </div>
+                      ) : null}
                       <div className="flex flex-1 flex-col gap-4 lg:h-[279px] lg:flex-row lg:items-start lg:justify-between lg:gap-6">
                         <p className="font-figtree text-[24px] leading-none font-normal tracking-[-1.5px] text-black lg:text-[38px] lg:leading-[45px]">
                           {project.name}
@@ -307,7 +316,9 @@ export default async function TeamPersonPage({ params }: Props) {
                 ))}
               </ul>
             </div>
+            )}
 
+            {page.posts.length > 0 && (
             <div className="mt-[120px] w-full max-w-[921px] lg:mt-[160px]">
               <Heading
                 before={page.blogsBefore}
@@ -337,7 +348,9 @@ export default async function TeamPersonPage({ params }: Props) {
                 ))}
               </ul>
             </div>
+            )}
 
+            {page.solutions.length > 0 && (
             <div className="mt-[120px] w-full lg:mt-[160px]">
               <Heading
                 before={page.solutionsBefore}
@@ -346,7 +359,9 @@ export default async function TeamPersonPage({ params }: Props) {
               />
               <Chips items={page.solutions} />
             </div>
+            )}
 
+            {page.industries.length > 0 && (
             <div className="mt-[120px] w-full lg:mt-[160px]">
               <Heading
                 before={page.industriesBefore}
@@ -355,6 +370,7 @@ export default async function TeamPersonPage({ params }: Props) {
               />
               <Chips items={page.industries} />
             </div>
+            )}
 
             <div className="mt-[120px] flex w-full max-w-[1199px] flex-col items-start gap-8 text-left lg:mt-[160px] lg:items-center lg:text-center">
               <h2 className="font-figtree text-[32px] leading-[1.2] font-normal tracking-[-2px] text-black lg:text-[60px] lg:leading-[72px] lg:tracking-[-3px]">

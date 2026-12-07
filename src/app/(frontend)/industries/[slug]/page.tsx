@@ -59,6 +59,8 @@ export default async function IndustryDynamicPage({ params }: Props) {
     notFound();
   }
 
+  const showOffer = slug.replace(/^\/+|\/+$/g, "").trim().toLowerCase() === "manufacturing";
+
   return (
     <>
       <NavBar />
@@ -82,14 +84,16 @@ export default async function IndustryDynamicPage({ params }: Props) {
                 id: section.id,
                 label: section.tocLabel,
               })),
-              { id: RIGHT_TO_WIN_ID, label: "Design your right to win" },
+              ...(showOffer
+                ? [{ id: RIGHT_TO_WIN_ID, label: "Design your right to win" }]
+                : []),
             ]}
           />
         )}
         {page.logos && (page.logos.row1?.length > 0 || page.logos.row2?.length > 0) && (
           <LogoMarquee placement="service" logos={page.logos} />
         )}
-        <ResourceCta id={RIGHT_TO_WIN_ID} buttonHref="/contact" />
+        {showOffer ? <ResourceCta id={RIGHT_TO_WIN_ID} buttonHref="/contact" /> : null}
         {page.projects?.length > 0 && (
           <ClientBrandingSection
             headingBefore={page.clientsBefore}
