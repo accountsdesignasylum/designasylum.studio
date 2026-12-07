@@ -5,6 +5,12 @@ import { getFeaturedProjects } from "@/cms/content";
 import type { FeaturedProject } from "@/data/projects";
 
 function ProjectRow({ project }: { project: FeaturedProject }) {
+  const metric = project.metric.trim() === "—" ? "" : project.metric.trim();
+  const metricLabel =
+    !metric && project.metricLabel.trim() === "Featured Project"
+      ? ""
+      : project.metricLabel.trim();
+
   // Desktop: Frame 2095587764 row — unchanged at lg+.
   // Mobile: vertical stack — image → title → description → CTA → metric.
   return (
@@ -39,29 +45,37 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
         </PillButton>
 
         {/* Mobile metric under CTA */}
-        <div className="flex flex-row items-baseline gap-3 lg:hidden">
-          <span className="font-figtree text-[32px] font-medium leading-none tracking-[-1px] text-black">
-            {project.metric}
-          </span>
-          <span className="max-w-[180px] font-satoshi text-[13px] leading-snug text-muted">
-            {project.metricLabel}
-          </span>
-        </div>
+        {metric ? (
+          <div className="flex flex-row items-baseline gap-3 lg:hidden">
+            <span className="font-figtree text-[32px] font-medium leading-none tracking-[-1px] text-black">
+              {metric}
+            </span>
+            {metricLabel ? (
+              <span className="max-w-[180px] font-satoshi text-[13px] leading-snug text-muted">
+                {metricLabel}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       {/* Desktop copy + metric column */}
-      <div className="hidden flex-col gap-10 lg:flex">
+      <div className="hidden flex-col gap-4 lg:flex">
         <p className="max-w-[330px] font-satoshi text-base leading-relaxed text-black">
           {project.description}
         </p>
-        <div className="flex w-[202px] flex-col gap-2">
-          <span className="font-figtree text-[40px] font-medium leading-none tracking-[-1px] text-black">
-            {project.metric}
-          </span>
-          <span className="font-satoshi text-[13px] leading-snug text-muted">
-            {project.metricLabel}
-          </span>
-        </div>
+        {metric ? (
+          <div className="flex w-[202px] flex-col gap-2">
+            <span className="font-figtree text-[40px] font-medium leading-none tracking-[-1px] text-black">
+              {metric}
+            </span>
+            {metricLabel ? (
+              <span className="font-satoshi text-[13px] leading-snug text-muted">
+                {metricLabel}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

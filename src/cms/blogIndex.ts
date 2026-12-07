@@ -62,6 +62,12 @@ type CmsPost = {
   badgeIcon?: string | null;
 } | null;
 
+function listingKey(href: string): string {
+  const trimmed = href.trim();
+  const match = trimmed.match(/\/blogs\/([^/?#]+)/i);
+  return (match?.[1] || trimmed).replace(/^\/+|\/+$/g, "").toLowerCase();
+}
+
 function postsFrom(rows: CmsPost[] | null | undefined, fallback: BlogPost[]): BlogPost[] {
   if (!rows?.length) return fallback;
   const posts = rows
@@ -199,6 +205,19 @@ export const getBlogIndex = cache(async (): Promise<BlogIndexContent> => {
         .filter((post): post is BlogPost => Boolean(post));
     }
 
+    const curatedPosts = postsFrom(doc.posts, []);
+    const seen = new Set(curatedPosts.map((post) => listingKey(post.href)));
+    const extraPosts = realCollectionPosts.filter((post) => {
+      const key = listingKey(post.href);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    const posts =
+      curatedPosts.length || extraPosts.length
+        ? [...curatedPosts, ...extraPosts]
+        : fallback.posts;
+
     return {
       metaTitle: (doc as Record<string, unknown>).metaTitle ? String((doc as Record<string, unknown>).metaTitle) : null,
       metaDescription: (doc as Record<string, unknown>).metaDescription ? String((doc as Record<string, unknown>).metaDescription) : null,
@@ -218,7 +237,7 @@ export const getBlogIndex = cache(async (): Promise<BlogIndexContent> => {
       listingAccent: text(doc.listingAccent, fallback.listingAccent),
       listingAfter: text(doc.listingAfter, fallback.listingAfter),
       categories: labels.length ? labels : fallback.categories,
-      posts: realCollectionPosts.length ? realCollectionPosts : postsFrom(doc.posts, fallback.posts),
+      posts,
     };
   } catch (error) {
     console.warn("[cms] blog index fallback", error);

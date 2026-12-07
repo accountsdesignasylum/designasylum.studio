@@ -234,6 +234,16 @@ export const clientPlacementsFields: Field[] = [
               singular: "Tag",
               plural: "Tags",
             },
+            validate: (value, { siblingData }) => {
+              const enabled =
+                siblingData != null &&
+                typeof siblingData === "object" &&
+                "enabled" in siblingData &&
+                Boolean((siblingData as { enabled?: unknown }).enabled);
+              if (!enabled) return true;
+              if (Array.isArray(value) && value.length > 0) return true;
+              return "This field requires at least 1 row.";
+            },
             admin: {
               condition: placementToggled("enabled"),
               description:

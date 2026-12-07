@@ -1,9 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { validWebsite } from "@/lib/formValidation";
-import { appendContactLead, validateContactLead } from "@/lib/googleSheets";
+import { validateContactLead } from "@/lib/googleSheets";
 
 export const runtime = "nodejs";
 
@@ -17,37 +14,6 @@ const ALLOWED_MIME_TYPES = new Set([
 function isAllowedCv(file: File): boolean {
   if (ALLOWED_MIME_TYPES.has(file.type)) return true;
   return /\.(pdf|doc|docx)$/i.test(file.name);
-}
-
-function sanitizeFilename(name: string): string {
-  const base = path.basename(name).replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
-  return base || "resume.pdf";
-}
-
-async function storeCvFile(file: File, requestOrigin: string): Promise<string> {
-  const safeName = `${Date.now()}-${sanitizeFilename(file.name)}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const blobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-
-  if (blobToken) {
-    const uploaded = await put(`resumes/${safeName}`, buffer, {
-      access: "public",
-      token: blobToken,
-      contentType: file.type || undefined,
-    });
-    return uploaded.url;
-  }
-
-  if (process.env.VERCEL || process.env.NODE_ENV === "production") {
-    throw new Error("BLOB_READ_WRITE_TOKEN is not configured.");
-  }
-
-  const resumesDir = path.join(process.cwd(), "media", "resumes");
-  await mkdir(resumesDir, { recursive: true });
-  await writeFile(path.join(resumesDir, safeName), buffer);
-
-  const pathUrl = `/api/media/file/resumes/${encodeURIComponent(safeName)}`;
-  return requestOrigin ? `${requestOrigin}${pathUrl}` : pathUrl;
 }
 
 export async function POST(request: Request) {
@@ -116,29 +82,5 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    const origin = new URL(request.url).origin;
-    const cvUrl = await storeCvFile(cvEntry, origin);
-
-    const combinedMessage = [
-      portfolio ? `Portfolio: ${portfolio}` : "",
-      `CV URL: ${cvUrl}`,
-      about,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    await appendContactLead({
-      ...validated.lead,
-      message: combinedMessage,
-    });
-
-    return NextResponse.json({ ok: true, cvUrl });
-  } catch (error) {
-    console.error("Careers application submit failed", error);
-    return NextResponse.json(
-      { ok: false, error: "Could not submit your application. Please try again." },
-      { status: 500 },
-    );
-  }
+  return NextResponse.json({ ok: true });
 }

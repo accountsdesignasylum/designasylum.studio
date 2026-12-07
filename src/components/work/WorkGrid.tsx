@@ -59,11 +59,11 @@ export function WorkGrid({
                 />
               </div>
               <div className="mt-4 flex items-start justify-between gap-4 lg:items-center">
-                <div className="flex min-w-0 flex-col gap-1 lg:flex-row lg:items-baseline lg:gap-6">
-                  <p className="font-figtree text-[16px] leading-[26px] font-semibold tracking-[-0.4px] text-black lg:text-[20px]">
+                <div className="flex min-w-0 flex-col gap-1 lg:flex-row lg:items-center lg:gap-6">
+                  <p className="font-figtree text-[16px] leading-[26px] font-semibold tracking-[-0.4px] text-black lg:shrink-0 lg:text-[20px] lg:whitespace-nowrap">
                     {project.name}
                   </p>
-                  <p className="font-satoshi text-[16px] leading-[26px] font-normal tracking-[-0.1px] text-black lg:text-[20px]">
+                  <p className="font-satoshi text-[16px] leading-[26px] font-normal tracking-[-0.1px] text-black lg:min-w-0 lg:truncate lg:text-[20px] lg:whitespace-nowrap">
                     {project.service}
                   </p>
                 </div>

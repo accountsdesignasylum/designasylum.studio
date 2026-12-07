@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
+import type { Where } from "payload";
 import { cmsCache } from "@/cms/cache";
 import { CMS_CACHE_TAGS } from "@/cms/revalidate";
 import { getPayloadClient } from "@/cms/getPayload";
@@ -237,11 +238,161 @@ function asClientDoc(value: unknown): {
   };
 }
 
-async function hrefFromClientField(
-  payload: NonNullable<Awaited<ReturnType<typeof getPayloadClient>>>,
+type PayloadApi = NonNullable<Awaited<ReturnType<typeof getPayloadClient>>>;
+
+type LoadedClient = {
+  id?: string | number;
+  slug?: string | null;
+  projectType?: "hub" | "direct" | null;
+  featuredStudy?: unknown;
+};
+
+type HrefLookups = {
+  clientsById: Map<string, LoadedClient>;
+  studySlugByClientId: Map<string, string>;
+  studiesById: Map<string, { slug?: string | null; client?: unknown }>;
+  clientSlugById: Map<string, string>;
+};
+
+function emptyHrefLookups(): HrefLookups {
+  return {
+    clientsById: new Map(),
+    studySlugByClientId: new Map(),
+    studiesById: new Map(),
+    clientSlugById: new Map(),
+  };
+}
+
+function rememberStudySlug(
+  map: Map<string, string>,
+  clientId: string | number | null | undefined,
+  slug: string | null | undefined,
+) {
+  const clean = slug?.trim();
+  if (clientId == null || !clean || map.has(String(clientId))) return;
+  map.set(String(clientId), clean);
+}
+
+function fieldId(value: unknown): string | number | null {
+  if (!value || typeof value !== "object" || !("id" in value)) return null;
+  const id = (value as { id?: string | number }).id;
+  return id ?? null;
+}
+
+/**
+ * One clients query plus one case-study query for a whole card list.
+ * Href rules match the previous per-row lookups.
+ */
+async function preloadHrefLookups(
+  payload: PayloadApi,
+  clientFields: unknown[],
+  studyFields: unknown[] = [],
+): Promise<HrefLookups> {
+  const lookups = emptyHrefLookups();
+  const clientIds = new Set<string>();
+  const directIds = new Set<string>();
+  const studyIds = new Set<string>();
+
+  for (const field of clientFields) {
+    const embedded = asClientDoc(field);
+    if (embedded?.slug) {
+      if (embedded.projectType === "direct" && !relatedSlug(embedded.featuredStudy as never)) {
+        const id = fieldId(field);
+        if (id != null) directIds.add(String(id));
+      }
+      continue;
+    }
+    if (typeof field === "number" || (typeof field === "string" && field.trim())) {
+      clientIds.add(String(field));
+    }
+  }
+
+  for (const field of studyFields) {
+    const embedded = asStudyDoc(field);
+    const studySlug = embedded?.slug?.trim();
+    if (studySlug) {
+      if (!asClientDoc(embedded?.client)?.slug?.trim()) {
+        const clientId = relatedId(embedded?.client as never);
+        if (clientId != null) clientIds.add(String(clientId));
+      }
+      continue;
+    }
+    if (typeof field === "number" || (typeof field === "string" && field.trim())) {
+      studyIds.add(String(field));
+    }
+  }
+
+  const [clientResult, studyResult] = await Promise.all([
+    clientIds.size
+      ? payload
+          .find({
+            collection: "clients",
+            where: { id: { in: Array.from(clientIds) } },
+            limit: clientIds.size,
+            depth: 1,
+          })
+          .catch(() => null)
+      : Promise.resolve(null),
+    studyIds.size
+      ? payload
+          .find({
+            collection: "case-studies",
+            where: { id: { in: Array.from(studyIds) } },
+            limit: studyIds.size,
+            depth: 1,
+          })
+          .catch(() => null)
+      : Promise.resolve(null),
+  ]);
+
+  if (clientResult) {
+    for (const doc of clientResult.docs) {
+      lookups.clientsById.set(String(doc.id), doc);
+      if (doc.slug) lookups.clientSlugById.set(String(doc.id), doc.slug);
+      if (!resolvedClientHref(doc) && doc.projectType === "direct" && doc.id != null) {
+        directIds.add(String(doc.id));
+      }
+    }
+  }
+
+  if (studyResult) {
+    for (const doc of studyResult.docs) {
+      lookups.studiesById.set(String(doc.id), { slug: doc.slug, client: doc.client });
+    }
+  }
+
+  if (directIds.size) {
+    try {
+      const studies = await payload.find({
+        collection: "case-studies",
+        where: { client: { in: Array.from(directIds) } },
+        limit: Math.min(500, directIds.size * 5),
+        depth: 0,
+      });
+      for (const study of studies.docs) {
+        const clientId =
+          typeof study.client === "object" && study.client !== null && "id" in study.client
+            ? (study.client as { id?: string | number }).id
+            : study.client;
+        rememberStudySlug(
+          lookups.studySlugByClientId,
+          clientId as string | number | null,
+          study.slug,
+        );
+      }
+    } catch {
+      /* fall through — unresolved rows keep their fallback href */
+    }
+  }
+
+  return lookups;
+}
+
+function hrefFromClientField(
+  lookups: HrefLookups,
   clientField: unknown,
   fallback: string,
-): Promise<string> {
+): string {
   const embedded = asClientDoc(clientField);
   if (embedded?.slug) {
     const href = resolvedClientHref({
@@ -252,44 +403,30 @@ async function hrefFromClientField(
     if (href) return href;
 
     if (embedded.projectType === "direct") {
-      const clientId =
-        "id" in embedded ? (embedded as { id?: string | number }).id : null;
+      const clientId = fieldId(clientField);
       if (clientId != null) {
-        const studies = await payload.find({
-          collection: "case-studies",
-          where: { client: { equals: clientId } },
-          limit: 1,
-          depth: 0,
-        });
-        const studySlug = studies.docs[0]?.slug?.trim();
+        const studySlug = lookups.studySlugByClientId.get(String(clientId));
         if (studySlug) return caseStudyPath(embedded.slug, studySlug);
       }
     }
   }
 
   if (typeof clientField === "number" || typeof clientField === "string") {
-    try {
-      const client = await payload.findByID({
-        collection: "clients",
-        id: clientField,
-        depth: 1,
+    const client = lookups.clientsById.get(String(clientField));
+    if (client) {
+      const href = resolvedClientHref({
+        slug: client.slug,
+        projectType: client.projectType,
+        featuredStudy: client.featuredStudy as never,
       });
-      const href = resolvedClientHref(client);
       if (href) return href;
       if (client.projectType === "direct") {
-        const studies = await payload.find({
-          collection: "case-studies",
-          where: { client: { equals: client.id } },
-          limit: 1,
-          depth: 0,
-        });
-        const studySlug = studies.docs[0]?.slug?.trim();
+        const studySlug =
+          client.id != null ? lookups.studySlugByClientId.get(String(client.id)) : undefined;
         if (studySlug && client.slug) {
           return caseStudyPath(client.slug, studySlug);
         }
       }
-    } catch {
-      /* fall through */
     }
   }
 
@@ -308,48 +445,32 @@ function asStudyDoc(value: unknown): {
  * Homepage row → a specific case study. Unlike hrefFromClientField this
  * targets one project directly, so it works for hub and direct clients alike.
  */
-async function hrefFromStudyField(
-  payload: NonNullable<Awaited<ReturnType<typeof getPayloadClient>>>,
+function hrefFromStudyField(
+  lookups: HrefLookups,
   studyField: unknown,
   fallback: string,
-): Promise<string> {
+): string {
   const embedded = asStudyDoc(studyField);
   const studySlug = embedded?.slug?.trim();
 
   if (studySlug) {
-    // depth >= 2 populates the study's client, so the slug is already here.
     const clientSlug = asClientDoc(embedded?.client)?.slug?.trim();
     if (clientSlug) return caseStudyPath(clientSlug, studySlug);
 
-    // depth 1: client came back as a bare id.
     const clientId = relatedId(embedded?.client as never);
     if (clientId != null) {
-      try {
-        const client = await payload.findByID({
-          collection: "clients",
-          id: clientId,
-          depth: 0,
-        });
-        if (client.slug) return caseStudyPath(client.slug, studySlug);
-      } catch {
-        /* fall through */
-      }
+      const slug =
+        lookups.clientSlugById.get(String(clientId)) ||
+        lookups.clientsById.get(String(clientId))?.slug?.trim();
+      if (slug) return caseStudyPath(slug, studySlug);
     }
   }
 
   if (typeof studyField === "number" || typeof studyField === "string") {
-    try {
-      const study = await payload.findByID({
-        collection: "case-studies",
-        id: studyField,
-        depth: 1,
-      });
-      const slug = study.slug?.trim();
-      const clientSlug = asClientDoc(study.client)?.slug?.trim();
-      if (slug && clientSlug) return caseStudyPath(clientSlug, slug);
-    } catch {
-      /* fall through */
-    }
+    const study = lookups.studiesById.get(String(studyField));
+    const slug = study?.slug?.trim();
+    const clientSlug = asClientDoc(study?.client)?.slug?.trim();
+    if (slug && clientSlug) return caseStudyPath(clientSlug, slug);
   }
 
   return fallback;
@@ -445,25 +566,27 @@ const fetchFeaturedProjects = cmsCache(
         depth: 1,
       });
       if (!result.docs.length) return fallbackProjects;
-      const mapped = (
-        await Promise.all(
-          result.docs.map(async (doc, index) => {
-            const src =
-              safeMediaUrl(doc.image) ||
-              fallbackProjects[index % fallbackProjects.length]?.image ||
-              fallbackProjects[0].image;
-            return {
-              name: String(doc.name),
-              description: String(doc.description),
-              metric: String(doc.metric || ""),
-              metricLabel: String(doc.metricLabel || ""),
-              image: src,
-              alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} preview`),
-              href: await hrefFromClientField(payload, doc.client, "#"),
-            };
-          }),
-        )
-      ).filter((row): row is FeaturedProject => Boolean(row));
+      const lookups = await preloadHrefLookups(
+        payload,
+        result.docs.map((doc) => doc.client),
+      );
+      const mapped = result.docs
+        .map((doc, index) => {
+          const src =
+            safeMediaUrl(doc.image) ||
+            fallbackProjects[index % fallbackProjects.length]?.image ||
+            fallbackProjects[0].image;
+          return {
+            name: String(doc.name),
+            description: String(doc.description),
+            metric: String(doc.metric || ""),
+            metricLabel: String(doc.metricLabel || ""),
+            image: src,
+            alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} preview`),
+            href: hrefFromClientField(lookups, doc.client, "#"),
+          };
+        })
+        .filter((row): row is FeaturedProject => Boolean(row));
       return mapped.length ? mapped : fallbackProjects;
     } catch (error) {
       console.warn("[cms] featured projects fallback", error);
@@ -475,6 +598,180 @@ const fetchFeaturedProjects = cmsCache(
 );
 
 export const getFeaturedProjects = cache(async () => fetchFeaturedProjects());
+
+type OwnedPortfolioStudy = { id: string; slug: string };
+
+function portfolioClientOf(field: unknown, lookups: HrefLookups): LoadedClient | null {
+  const embedded = asClientDoc(field);
+  if (embedded?.slug) {
+    const id = fieldId(field);
+    return {
+      id: id ?? undefined,
+      slug: embedded.slug,
+      projectType: embedded.projectType,
+      featuredStudy: embedded.featuredStudy,
+    };
+  }
+  if (typeof field === "number" || typeof field === "string") {
+    return lookups.clientsById.get(String(field)) ?? null;
+  }
+  return null;
+}
+
+function featuredStudyParts(value: unknown): {
+  id: string | number | null;
+  slug: string | null;
+  client: unknown;
+} {
+  if (typeof value === "number" || (typeof value === "string" && value.trim())) {
+    return { id: value, slug: null, client: null };
+  }
+  const study = asStudyDoc(value);
+  if (!study) return { id: null, slug: null, client: null };
+  return {
+    id: relatedId(value as never),
+    slug: study.slug?.trim() || null,
+    client: study.client ?? null,
+  };
+}
+
+function featuredOwnerKind(
+  owner: unknown,
+  client: LoadedClient,
+): "own" | "other" | "unknown" {
+  const ownerSlug = asClientDoc(owner)?.slug?.trim();
+  const clientSlug = client.slug?.trim();
+  if (ownerSlug && clientSlug) return ownerSlug === clientSlug ? "own" : "other";
+  const ownerId = relatedId(owner as never);
+  if (ownerId != null && client.id != null) {
+    return String(ownerId) === String(client.id) ? "own" : "other";
+  }
+  return "unknown";
+}
+
+function studyOwnerId(clientField: unknown): string | number | null {
+  if (typeof clientField === "object" && clientField !== null && "id" in clientField) {
+    return (clientField as { id?: string | number }).id ?? null;
+  }
+  if (typeof clientField === "number" || typeof clientField === "string") return clientField;
+  return null;
+}
+
+/**
+ * Portfolio cards only. A direct client links to a case study it owns.
+ * A featured study owned by another client does not become the card URL.
+ */
+async function portfolioStudyIndex(
+  payload: PayloadApi,
+  clients: LoadedClient[],
+): Promise<{ owned: Map<string, OwnedPortfolioStudy[]>; foreignFeaturedIds: Set<string> }> {
+  const owned = new Map<string, OwnedPortfolioStudy[]>();
+  const foreignFeaturedIds = new Set<string>();
+  const directIds = new Set<string>();
+  for (const client of clients) {
+    if (client.projectType === "hub" || client.id == null) continue;
+    directIds.add(String(client.id));
+  }
+  if (!directIds.size) return { owned, foreignFeaturedIds };
+
+  try {
+    const studies = await payload.find({
+      collection: "case-studies",
+      where: { client: { in: Array.from(directIds) } },
+      limit: Math.min(500, directIds.size * 5),
+      depth: 0,
+    });
+    for (const study of studies.docs) {
+      const ownerId = studyOwnerId(study.client);
+      const slug = study.slug?.trim();
+      if (ownerId == null || !slug || study.id == null) continue;
+      const key = String(ownerId);
+      const list = owned.get(key) ?? [];
+      list.push({ id: String(study.id), slug });
+      owned.set(key, list);
+    }
+  } catch {
+    return { owned, foreignFeaturedIds };
+  }
+
+  const unresolved = new Set<string>();
+  for (const client of clients) {
+    if (client.projectType === "hub" || client.id == null) continue;
+    const featured = featuredStudyParts(client.featuredStudy);
+    if (featured.id == null) continue;
+    const ownedStudies = owned.get(String(client.id)) ?? [];
+    if (ownedStudies.some((study) => study.id === String(featured.id))) continue;
+    if (featuredOwnerKind(featured.client, client) !== "unknown") continue;
+    unresolved.add(String(featured.id));
+  }
+
+  if (!unresolved.size) return { owned, foreignFeaturedIds };
+
+  try {
+    const extra = await payload.find({
+      collection: "case-studies",
+      where: { id: { in: Array.from(unresolved) } },
+      limit: unresolved.size,
+      depth: 0,
+    });
+    const found = new Set<string>();
+    for (const study of extra.docs) {
+      if (study.id == null) continue;
+      const studyId = String(study.id);
+      found.add(studyId);
+      const ownerId = studyOwnerId(study.client);
+      const slug = study.slug?.trim();
+      const key = ownerId == null ? null : String(ownerId);
+      if (key && slug && directIds.has(key)) {
+        const list = owned.get(key) ?? [];
+        if (!list.some((row) => row.id === studyId)) {
+          list.unshift({ id: studyId, slug });
+          owned.set(key, list);
+        }
+      } else {
+        foreignFeaturedIds.add(studyId);
+      }
+    }
+    for (const id of unresolved) {
+      if (!found.has(id)) foreignFeaturedIds.add(id);
+    }
+  } catch {
+    for (const id of unresolved) foreignFeaturedIds.add(id);
+  }
+
+  return { owned, foreignFeaturedIds };
+}
+
+function portfolioCardHref(
+  client: LoadedClient | null,
+  owned: Map<string, OwnedPortfolioStudy[]>,
+  foreignFeaturedIds: Set<string>,
+): string {
+  if (!client) return "#";
+  const slug = client.slug?.trim();
+  if (!slug) return "#";
+  if (client.projectType === "hub") return clientHubPath(slug);
+
+  const ownedStudies = client.id != null ? (owned.get(String(client.id)) ?? []) : [];
+  const featured = featuredStudyParts(client.featuredStudy);
+  const hasFeatured = featured.id != null || Boolean(featured.slug);
+  const ownerKind = hasFeatured ? featuredOwnerKind(featured.client, client) : "unknown";
+  const featuredId = featured.id != null ? String(featured.id) : null;
+  const listed = featuredId != null && ownedStudies.some((study) => study.id === featuredId);
+  const markedForeign = featuredId != null && foreignFeaturedIds.has(featuredId);
+  const featuredIsOwn = hasFeatured && ownerKind !== "other" && !markedForeign && (ownerKind === "own" || listed);
+
+  if (featuredIsOwn) {
+    const studySlug =
+      featured.slug || ownedStudies.find((study) => study.id === featuredId)?.slug;
+    if (studySlug) return caseStudyPath(slug, studySlug);
+    return clientHubPath(slug);
+  }
+
+  if (ownedStudies[0]?.slug) return caseStudyPath(slug, ownedStudies[0].slug);
+  if (hasFeatured) return "#";
+  return clientHubPath(slug);
+}
 
 const fetchPortfolioItems = cmsCache(
   async (): Promise<PortfolioItem[]> => {
@@ -489,23 +786,30 @@ const fetchPortfolioItems = cmsCache(
         depth: 1,
       });
       if (!result.docs.length) return fallbackPortfolio;
-      const mapped = (
-        await Promise.all(
-          result.docs.map(async (doc, index) => {
-            const src =
-              safeMediaUrl(doc.image) ||
-              fallbackPortfolio[index % fallbackPortfolio.length]?.image ||
-              fallbackPortfolio[0].image;
-            return {
-              name: String(doc.name),
-              category: String(doc.category || "Brand Strategy"),
-              image: src,
-              alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} visual`),
-              href: await hrefFromClientField(payload, doc.client, "#"),
-            };
-          }),
-        )
-      ).filter((row): row is PortfolioItem => Boolean(row));
+      const lookups = await preloadHrefLookups(
+        payload,
+        result.docs.map((doc) => doc.client),
+      );
+      const clients = result.docs.map((doc) => portfolioClientOf(doc.client, lookups));
+      const { owned, foreignFeaturedIds } = await portfolioStudyIndex(
+        payload,
+        clients.filter((client): client is LoadedClient => client != null),
+      );
+      const mapped = result.docs
+        .map((doc, index) => {
+          const src =
+            safeMediaUrl(doc.image) ||
+            fallbackPortfolio[index % fallbackPortfolio.length]?.image ||
+            fallbackPortfolio[0].image;
+          return {
+            name: String(doc.name),
+            category: String(doc.category || "Brand Strategy"),
+            image: src,
+            alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} visual`),
+            href: portfolioCardHref(clients[index] ?? null, owned, foreignFeaturedIds),
+          };
+        })
+        .filter((row): row is PortfolioItem => Boolean(row));
 
       return mapped.length ? mapped : fallbackPortfolio;
     } catch (error) {
@@ -532,14 +836,16 @@ const fetchPainPoints = cmsCache(
         depth: 1,
       });
       if (!result.docs.length) return fallbackPainPoints;
-      return Promise.all(
-        result.docs.map(async (doc) => ({
-          tag: String(doc.tag),
-          quote: String(doc.quote),
-          resolution: String(doc.resolution),
-          href: await hrefFromClientField(payload, doc.client, "#"),
-        })),
+      const lookups = await preloadHrefLookups(
+        payload,
+        result.docs.map((doc) => doc.client),
       );
+      return result.docs.map((doc) => ({
+        tag: String(doc.tag),
+        quote: String(doc.quote),
+        resolution: String(doc.resolution),
+        href: hrefFromClientField(lookups, doc.client, "#"),
+      }));
     } catch (error) {
       console.warn("[cms] pain points fallback", error);
       return fallbackPainPoints;
@@ -746,27 +1052,33 @@ const fetchHomepageCaseStudies = cmsCache(
         depth: 2,
       });
       if (!result.docs.length) return fallbackCaseStudies;
-      return Promise.all(
-        result.docs.map(async (doc) => {
-          let href = "#";
-          if (doc.caseStudy) {
-            href = await hrefFromStudyField(payload, doc.caseStudy, "#");
-          } else if ((doc as { client?: unknown }).client) {
-            href = await hrefFromClientField(
-              payload,
-              (doc as { client?: unknown }).client,
-              "#",
-            );
-          }
-          return {
-            number: String(doc.number),
-            name: String(doc.name),
-            description: String(doc.description),
-            tags: labels(doc.tags as LabelRow[]),
-            href,
-          };
-        }),
+      const placeholder = fallbackCaseStudies[0];
+      const isPlaceholder = (doc: { name?: unknown; description?: unknown }) =>
+        String(doc.name) === placeholder.name &&
+        String(doc.description) === placeholder.description;
+      const docs = result.docs.some((doc) => !isPlaceholder(doc))
+        ? result.docs.filter((doc) => !isPlaceholder(doc))
+        : result.docs;
+      const lookups = await preloadHrefLookups(
+        payload,
+        docs.map((doc) => (doc as { client?: unknown }).client),
+        docs.map((doc) => doc.caseStudy),
       );
+      return docs.map((doc) => {
+        let href = "#";
+        if (doc.caseStudy) {
+          href = hrefFromStudyField(lookups, doc.caseStudy, "#");
+        } else if ((doc as { client?: unknown }).client) {
+          href = hrefFromClientField(lookups, (doc as { client?: unknown }).client, "#");
+        }
+        return {
+          number: String(doc.number),
+          name: String(doc.name),
+          description: String(doc.description),
+          tags: labels(doc.tags as LabelRow[]),
+          href,
+        };
+      });
     } catch (error) {
       console.warn("[cms] homepage case studies fallback", error);
       return fallbackCaseStudies;
@@ -1391,8 +1703,22 @@ export const getClientBySlug = cache(
   },
 );
 
-export const getClientHub = cache(
-  async (slug = "sevenloop"): Promise<ClientHubContent | null> => {
+function studyRelationId(relation: unknown): string | number | null {
+  if (relatedSlug(relation as never)) return null;
+  return relatedId(relation as never);
+}
+
+function withStudySlug(relation: unknown, slugById: Map<string, string>): unknown {
+  const id = studyRelationId(relation);
+  if (id == null) return relation;
+  const slug = slugById.get(String(id));
+  if (!slug) return relation;
+  if (relation && typeof relation === "object") return { ...(relation as object), slug };
+  return { slug };
+}
+
+const fetchClientHub = cmsCache(
+  async (slug: string): Promise<ClientHubContent | null> => {
     const cleanSlug = slug.replace(/^\/+|\/+$/g, "").trim();
     const isDefault = cleanSlug === "sevenloop";
     const payload = await getPayloadClient();
@@ -1403,7 +1729,7 @@ export const getClientHub = cache(
         collection: "clients",
         where: { slug: { equals: cleanSlug } },
         limit: 1,
-        depth: 2,
+        depth: 1,
       });
       const g = result.docs[0];
       if (!g || g.projectType !== "hub") {
@@ -1425,14 +1751,63 @@ export const getClientHub = cache(
 
       const fallbackNav = isDefault ? fallbackClientHub.navItems : [];
 
+      const studyRelations = [
+        g.logoDesign?.caseStudy,
+        g.websiteDesign?.caseStudy,
+        g.projectBrochure?.caseStudy,
+        g.brandVideo?.caseStudy,
+        g.caseStudy?.caseStudy,
+      ];
+      const missingStudyIds = new Set<string>();
+      for (const relation of studyRelations) {
+        const id = studyRelationId(relation);
+        if (id != null) missingStudyIds.add(String(id));
+      }
+      const studySlugById = new Map<string, string>();
+      if (missingStudyIds.size) {
+        try {
+          const studies = await payload.find({
+            collection: "case-studies",
+            where: { id: { in: Array.from(missingStudyIds) } },
+            limit: missingStudyIds.size,
+            depth: 0,
+          });
+          for (const study of studies.docs) {
+            const slug = study.slug?.trim();
+            if (slug) studySlugById.set(String(study.id), slug);
+          }
+        } catch {
+          // section links stay non-clickable when the study slug is missing
+        }
+      }
+
       const rawMembers = g.projectTeam?.members || [];
       const memberHrefByName = new Map<string, string>();
       const memberHrefById = new Map<number, string>();
-      if (rawMembers.length > 0) {
+      const memberIds = new Set<string>();
+      const memberNames = new Set<string>();
+      for (const member of rawMembers) {
+        const typedMember = member as { member?: unknown; href?: string | null };
+        if (typedMember.href?.trim()) continue;
+        if (relatedSlug(typedMember.member as never)) continue;
+        const id = relatedId(typedMember.member as never);
+        if (id != null) {
+          memberIds.add(String(id));
+          continue;
+        }
+        const name = member.name?.trim();
+        if (name) memberNames.add(name);
+      }
+      if (memberIds.size || memberNames.size) {
         try {
+          const clauses: Where[] = [];
+          if (memberIds.size) clauses.push({ id: { in: Array.from(memberIds) } });
+          if (memberNames.size) clauses.push({ name: { in: Array.from(memberNames) } });
+          const where: Where = { or: clauses };
           const teamResult = await payload.find({
             collection: "team-members",
-            limit: 100,
+            where,
+            limit: memberIds.size + memberNames.size,
             depth: 0,
           });
           for (const tm of teamResult.docs) {
@@ -1471,7 +1846,10 @@ export const getClientHub = cache(
             g.logoDesign?.images,
             isDefault ? fallbackClientHub.logoDesign.images : [],
           ),
-          href: optionalStudyHref(clientSlug, g.logoDesign?.caseStudy),
+          href: optionalStudyHref(
+            clientSlug,
+            withStudySlug(g.logoDesign?.caseStudy, studySlugById),
+          ),
         },
         websiteDesign: {
           italic:
@@ -1483,7 +1861,10 @@ export const getClientHub = cache(
             g.websiteDesign?.image,
             isDefault ? fallbackClientHub.websiteDesign.image : emptyImg,
           ),
-          href: optionalStudyHref(clientSlug, g.websiteDesign?.caseStudy),
+          href: optionalStudyHref(
+            clientSlug,
+            withStudySlug(g.websiteDesign?.caseStudy, studySlugById),
+          ),
         },
         projectBrochure: {
           italic:
@@ -1496,7 +1877,10 @@ export const getClientHub = cache(
             g.projectBrochure?.images,
             isDefault ? fallbackClientHub.projectBrochure.images : [],
           ),
-          href: optionalStudyHref(clientSlug, g.projectBrochure?.caseStudy),
+          href: optionalStudyHref(
+            clientSlug,
+            withStudySlug(g.projectBrochure?.caseStudy, studySlugById),
+          ),
         },
         brandVideo: (() => {
           const fallbackBrandImg = isDefault ? fallbackClientHub.brandVideo.image : emptyImg;
@@ -1519,7 +1903,10 @@ export const getClientHub = cache(
               uploadedVideo ||
               (imageIsVideo ? poster.src : null) ||
               (isDefault ? fallbackClientHub.brandVideo.videoSrc : null),
-            href: optionalStudyHref(clientSlug, g.brandVideo?.caseStudy),
+            href: optionalStudyHref(
+              clientSlug,
+              withStudySlug(g.brandVideo?.caseStudy, studySlugById),
+            ),
           };
         })(),
         behindTheScenes: {
@@ -1542,7 +1929,7 @@ export const getClientHub = cache(
             g.caseStudy?.subheading || (isDefault ? fallbackClientHub.caseStudy.subheading : ""),
           href: studyHrefFromRelation(
             clientSlug,
-            g.caseStudy?.caseStudy,
+            withStudySlug(g.caseStudy?.caseStudy, studySlugById),
             defaultStudyHref,
           ),
         },
@@ -1628,7 +2015,11 @@ export const getClientHub = cache(
       return isDefault ? fallbackClientHub : null;
     }
   },
+  ["client-hub"],
+  [CMS_CACHE_TAGS.clients, CMS_CACHE_TAGS.team],
 );
+
+export const getClientHub = cache(async (slug = "sevenloop") => fetchClientHub(slug));
 
 /** Saved case studies still point this button at home. Send those to the clients index. */
 function viewAllHref(value: string | null | undefined, fallback: string) {

@@ -3,9 +3,9 @@ import { getPayloadClient } from "@/cms/getPayload";
 import { storedImage } from "@/cms/storedImage";
 import {
   distributeAssignedLogos,
-  resolveClientProjectHref,
   type LinkedClient as BlueprintLinkedClient,
 } from "@/cms/blueprintPages";
+import { relatedSlug, resolvedClientHref } from "@/cms/urls";
 import {
   brandingProjects,
   relatedBlogs,
@@ -258,9 +258,85 @@ export const getLocationPageBySlug = cache(
             }))
             .filter((tab) => tab.id && tab.label);
 
-          const projects = (
-            await Promise.all(
-              (doc.projects || []).map(async (project, index) => {
+          const projectRows = doc.projects || [];
+          const clientsById = new Map<string, BlueprintLinkedClient>();
+          const missingClientIds = new Set<string>();
+          for (const project of projectRows) {
+            const linked =
+              project?.client && typeof project.client === "object" ? project.client : null;
+            if (linked?.slug || !project?.client) continue;
+            const clientId =
+              typeof project.client === "object"
+                ? (project.client as { id?: string | number }).id
+                : project.client;
+            if (clientId != null) missingClientIds.add(String(clientId));
+          }
+          if (missingClientIds.size) {
+            try {
+              const clientDocs = await payload.find({
+                collection: "clients",
+                where: { id: { in: Array.from(missingClientIds) } },
+                limit: missingClientIds.size,
+                depth: 1,
+              });
+              for (const clientDoc of clientDocs.docs) {
+                clientsById.set(
+                  String(clientDoc.id),
+                  clientDoc as unknown as BlueprintLinkedClient,
+                );
+              }
+            } catch {
+              // ignore batch client lookup error
+            }
+          }
+
+          const studySlugByClientId = new Map<string, string>();
+          const directIds = new Set<string>();
+          for (const project of projectRows) {
+            let linked =
+              project?.client && typeof project.client === "object" ? project.client : null;
+            if (!linked?.slug && project?.client) {
+              const clientId =
+                typeof project.client === "object"
+                  ? (project.client as { id?: string | number }).id
+                  : project.client;
+              if (clientId != null) linked = clientsById.get(String(clientId)) ?? linked;
+            }
+            if (
+              linked?.projectType === "direct" &&
+              linked.id != null &&
+              !relatedSlug(linked.featuredStudy as Parameters<typeof relatedSlug>[0])
+            ) {
+              directIds.add(String(linked.id));
+            }
+          }
+          if (directIds.size) {
+            try {
+              const studies = await payload.find({
+                collection: "case-studies",
+                where: { client: { in: Array.from(directIds) } },
+                limit: Math.min(500, directIds.size * 5),
+                depth: 0,
+              });
+              for (const study of studies.docs) {
+                const clientId =
+                  typeof study.client === "object" &&
+                  study.client !== null &&
+                  "id" in study.client
+                    ? (study.client as { id?: string | number }).id
+                    : study.client;
+                const studySlug = study.slug?.trim();
+                if (clientId != null && studySlug && !studySlugByClientId.has(String(clientId))) {
+                  studySlugByClientId.set(String(clientId), studySlug);
+                }
+              }
+            } catch {
+              // ignore batch case-study lookup error
+            }
+          }
+
+          const projects = projectRows
+            .map((project, index) => {
                 let linkedClient =
                   project?.client && typeof project.client === "object"
                     ? project.client
@@ -271,19 +347,8 @@ export const getLocationPageBySlug = cache(
                     typeof project.client === "object"
                       ? (project.client as { id?: string | number }).id
                       : project.client;
-                  if (clientId) {
-                    try {
-                      const clientDoc = await payload.findByID({
-                        collection: "clients",
-                        id: clientId,
-                        depth: 2,
-                      });
-                      if (clientDoc) {
-                        linkedClient = clientDoc as unknown as BlueprintLinkedClient;
-                      }
-                    } catch {
-                      // ignore
-                    }
+                  if (clientId != null) {
+                    linkedClient = clientsById.get(String(clientId)) ?? linkedClient;
                   }
                 }
 
@@ -306,12 +371,30 @@ export const getLocationPageBySlug = cache(
                     ? brandingProjects[index].image
                     : defaultHeroImage,
                 );
-                const href = await resolveClientProjectHref(
-                  payload,
-                  linkedClient,
-                  project?.href,
-                  "#",
-                );
+                const explicitHref = project?.href?.trim();
+                const studySlug =
+                  linkedClient?.projectType === "direct"
+                    ? relatedSlug(
+                        linkedClient.featuredStudy as Parameters<typeof relatedSlug>[0],
+                      ) ||
+                      (linkedClient.id != null
+                        ? studySlugByClientId.get(String(linkedClient.id)) || null
+                        : null)
+                    : null;
+                const href =
+                  explicitHref && explicitHref !== "#"
+                    ? explicitHref
+                    : linkedClient?.slug
+                      ? resolvedClientHref(
+                          {
+                            slug: linkedClient.slug,
+                            projectType: linkedClient.projectType,
+                            featuredStudy:
+                              linkedClient.featuredStudy as Parameters<typeof relatedSlug>[0],
+                          },
+                          studySlug,
+                        ) || "#"
+                      : "#";
                 const tab =
                   project?.category?.trim() ||
                   project?.tab?.trim() ||
@@ -327,9 +410,7 @@ export const getLocationPageBySlug = cache(
                   tab,
                   order: project?.order ?? index,
                 };
-              }),
-            )
-          )
+            })
             .filter((project): project is NonNullable<typeof project> => Boolean(project))
             .sort((a, b) => a.order - b.order);
 

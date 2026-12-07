@@ -9,6 +9,7 @@ import { seoTab } from "../fields/seoFields";
 import {
   syncClientPlacementsAfterChange,
   syncClientPlacementsAfterDelete,
+  syncClientPlacementsBeforeDelete,
 } from "../cms/hooks/syncClientPlacements";
 
 const slugify = (value: string) =>
@@ -65,30 +66,6 @@ const computeClientAdminTitle: CollectionBeforeValidateHook = async ({ data, req
   return data;
 };
 
-const autoPopulatePlacements: CollectionBeforeChangeHook = async ({
-  data,
-  originalDoc,
-  req,
-  context,
-}) => {
-  if (!data) return data;
-  if (context?.skipSync || context?.skipHeroSync) return data;
-
-  data.placements = data.placements || {};
-  const placements = data.placements as Record<string, Record<string, unknown>>;
-
-  // If new client, ensure clientsPage and workPage are enabled by default
-  if (!originalDoc) {
-    placements.clientsPage = placements.clientsPage || {};
-    if (placements.clientsPage.enabled === undefined) {
-      placements.clientsPage.enabled = true;
-    }
-    placements.workPage = placements.workPage || {};
-    if (placements.workPage.enabled === undefined) {
-      placements.workPage.enabled = true;
-    }
-  }
-
 function extractMediaId(value: unknown): number | null {
   if (value == null) return null;
   if (typeof value === "number") return value;
@@ -107,15 +84,17 @@ function extractMediaId(value: unknown): number | null {
   return null;
 }
 
-  // 1. Check for hero image from client's own hero field (Client Hub)
-  let heroImageId: number | null = extractMediaId(data.hero?.image);
-  let heroHeading = String(data.hero?.heading || "").trim();
+async function resolveClientHeroDefaults({
+  data,
+  originalDoc,
+  req,
+}: Pick<Parameters<CollectionBeforeChangeHook>[0], "data" | "originalDoc" | "req">) {
+  let heroImageId: number | null = extractMediaId(data?.hero?.image);
+  let heroHeading = String(data?.hero?.heading || "").trim();
+  const studyId = extractMediaId(data?.featuredStudy);
+  const clientId = data?.id || (originalDoc as { id?: unknown } | undefined)?.id;
 
-  // 2. If no hero image yet, look up linked case study (featured study or any study assigned to this client)
-  const studyId = extractMediaId(data.featuredStudy);
-  const clientId = data.id || (originalDoc as { id?: unknown } | undefined)?.id;
-
-  if (!heroImageId) {
+  if (!heroImageId && data) {
     try {
       let study: Record<string, unknown> | null = null;
       if (studyId) {
@@ -160,7 +139,43 @@ function extractMediaId(value: unknown): number | null {
     }
   }
 
-  const defaultService = heroHeading || String(data.name || "").trim();
+  const clientName = String(data?.name || "").trim();
+  return {
+    heroImageId,
+    summary: heroHeading || clientName,
+    clientName,
+  };
+}
+
+const autoPopulatePlacements: CollectionBeforeChangeHook = async ({
+  data,
+  originalDoc,
+  req,
+  context,
+}) => {
+  if (!data) return data;
+  if (context?.skipSync || context?.skipHeroSync) return data;
+
+  data.placements = data.placements || {};
+  const placements = data.placements as Record<string, Record<string, unknown>>;
+
+  // If new client, ensure clientsPage and workPage are enabled by default
+  if (!originalDoc) {
+    placements.clientsPage = placements.clientsPage || {};
+    if (placements.clientsPage.enabled === undefined) {
+      placements.clientsPage.enabled = true;
+    }
+    placements.workPage = placements.workPage || {};
+    if (placements.workPage.enabled === undefined) {
+      placements.workPage.enabled = true;
+    }
+  }
+
+  const { heroImageId, summary: defaultService } = await resolveClientHeroDefaults({
+    data,
+    originalDoc,
+    req,
+  });
 
   const updateIfEmpty = (
     key: "clientsPage" | "workPage" | "featuredProject" | "portfolioItem",
@@ -215,6 +230,7 @@ export const Clients: CollectionConfig = {
   hooks: {
     beforeValidate: [ensureSlug, computeClientAdminTitle],
     beforeChange: [autoPopulatePlacements],
+    beforeDelete: [syncClientPlacementsBeforeDelete],
     afterChange: [syncClientPlacementsAfterChange],
     afterDelete: [syncClientPlacementsAfterDelete],
   },

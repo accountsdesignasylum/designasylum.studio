@@ -1,7 +1,79 @@
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
+  CollectionBeforeDeleteHook,
 } from "payload";
+import { caseStudies as placeholderCaseStudies } from "../../data/caseStudies";
+
+type PlacementReq = Parameters<CollectionAfterChangeHook>[0]["req"];
+
+async function deleteFeaturedProjectsForClient(req: PlacementReq, clientId: number) {
+  const existingFP = await req.payload.find({
+    collection: "featured-projects",
+    where: { client: { equals: clientId } },
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  for (const row of existingFP.docs) {
+    await req.payload.delete({
+      collection: "featured-projects",
+      id: row.id,
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
+
+function isCloudphysPlaceholder(row: { name?: unknown; description?: unknown }) {
+  const placeholder = placeholderCaseStudies[0];
+  return (
+    String(row.name) === placeholder.name &&
+    String(row.description) === placeholder.description
+  );
+}
+
+async function deletePlaceholderHomepageCaseStudies(
+  req: PlacementReq,
+  keepId: number | string,
+) {
+  const existing = await req.payload.find({
+    collection: "homepage-case-studies",
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  if (!existing.docs.some((row) => !isCloudphysPlaceholder(row))) return;
+
+  for (const row of existing.docs) {
+    if (!isCloudphysPlaceholder(row)) continue;
+    if (String(row.id) === String(keepId)) continue;
+    await req.payload.delete({
+      collection: "homepage-case-studies",
+      id: row.id,
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
+
+async function deletePortfolioItemsForClient(req: PlacementReq, clientId: number) {
+  const existingPI = await req.payload.find({
+    collection: "portfolio-items",
+    where: { client: { equals: clientId } },
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  for (const row of existingPI.docs) {
+    await req.payload.delete({
+      collection: "portfolio-items",
+      id: row.id,
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
 
 function extractId(value: unknown): number | null {
   if (value == null) return null;
@@ -151,51 +223,60 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
     const existingFP = await req.payload.find({
       collection: "featured-projects",
       where: { client: { equals: clientId } },
-      limit: 1,
+      limit: 100,
       depth: 0,
       req,
     });
     const fpDoc = existingFP.docs[0];
+    const extraFP = existingFP.docs.slice(1);
 
     if (fpConfig?.enabled) {
-      const imgId = extractId(fpConfig.image) || defaultHeroImageId || (await getFallbackMediaId());
+      const description =
+        String(fpConfig.description || "").trim() || defaultHeroHeading;
+      if (description) {
+        const imgId = extractId(fpConfig.image) || defaultHeroImageId || (await getFallbackMediaId());
 
-      const data: Record<string, unknown> = {
-        name: clientName,
-        description: fpConfig.description || defaultHeroHeading || `${clientName} project`,
-        metric: fpConfig.metric?.trim() || "—",
-        metricLabel: fpConfig.metricLabel?.trim() || "Featured Project",
-        alt: fpConfig.alt || `${clientName} preview`,
-        order: parseOrder(fpConfig.order, 0),
-        client: clientId,
-      };
-      if (imgId != null) {
-        data.image = imgId;
-      }
+        const data: Record<string, unknown> = {
+          name: clientName,
+          description,
+          metric: fpConfig.metric?.trim() || "",
+          metricLabel: fpConfig.metricLabel?.trim() || "",
+          alt: fpConfig.alt || `${clientName} preview`,
+          order: parseOrder(fpConfig.order, 0),
+          client: clientId,
+        };
+        if (imgId != null) {
+          data.image = imgId;
+        }
 
-      if (fpDoc) {
-        await req.payload.update({
-          collection: "featured-projects",
-          id: fpDoc.id,
-          data: data as never,
-          context: { skipSync: true, skipRevalidation: true },
-          req,
-        });
-      } else {
-        await req.payload.create({
-          collection: "featured-projects",
-          data: data as never,
-          context: { skipSync: true, skipRevalidation: true },
-          req,
-        });
+        if (fpDoc) {
+          await req.payload.update({
+            collection: "featured-projects",
+            id: fpDoc.id,
+            data: data as never,
+            context: { skipSync: true, skipRevalidation: true },
+            req,
+          });
+        } else {
+          await req.payload.create({
+            collection: "featured-projects",
+            data: data as never,
+            context: { skipSync: true, skipRevalidation: true },
+            req,
+          });
+        }
+
+        for (const extra of extraFP) {
+          await req.payload.delete({
+            collection: "featured-projects",
+            id: extra.id,
+            context: { skipSync: true, skipRevalidation: true },
+            req,
+          });
+        }
       }
-    } else if (fpDoc) {
-      await req.payload.delete({
-        collection: "featured-projects",
-        id: fpDoc.id,
-        context: { skipSync: true, skipRevalidation: true },
-        req,
-      });
+    } else if (existingFP.docs.length) {
+      await deleteFeaturedProjectsForClient(req, clientId);
     }
   } catch (err) {
     req.payload.logger.error({
@@ -210,11 +291,12 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
     const existingPI = await req.payload.find({
       collection: "portfolio-items",
       where: { client: { equals: clientId } },
-      limit: 1,
+      limit: 100,
       depth: 0,
       req,
     });
     const piDoc = existingPI.docs[0];
+    const extraPI = existingPI.docs.slice(1);
 
     if (piConfig?.enabled) {
       const imgId = extractId(piConfig.image) || defaultHeroImageId || (await getFallbackMediaId());
@@ -246,13 +328,17 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
           req,
         });
       }
-    } else if (piDoc) {
-      await req.payload.delete({
-        collection: "portfolio-items",
-        id: piDoc.id,
-        context: { skipSync: true, skipRevalidation: true },
-        req,
-      });
+
+      for (const extra of extraPI) {
+        await req.payload.delete({
+          collection: "portfolio-items",
+          id: extra.id,
+          context: { skipSync: true, skipRevalidation: true },
+          req,
+        });
+      }
+    } else if (existingPI.docs.length) {
+      await deletePortfolioItemsForClient(req, clientId);
     }
   } catch (err) {
     req.payload.logger.error({
@@ -298,7 +384,7 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
           req,
         });
       }
-    } else if (ppDoc) {
+    } else if (ppDoc && previousDoc?.placements?.painPoint?.enabled) {
       await req.payload.delete({
         collection: "pain-points",
         id: ppDoc.id,
@@ -321,12 +407,7 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
 
     const existingHCS = await req.payload.find({
       collection: "homepage-case-studies",
-      where: {
-        or: [
-          { client: { equals: clientId } },
-          ...(targetStudyId ? [{ caseStudy: { equals: targetStudyId } }] : []),
-        ],
-      },
+      where: { client: { equals: clientId } },
       limit: 1,
       depth: 0,
       req,
@@ -346,23 +427,23 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
         data.caseStudy = targetStudyId;
       }
 
-      if (hcsDoc) {
-        await req.payload.update({
-          collection: "homepage-case-studies",
-          id: hcsDoc.id,
-          data: data as never,
-          context: { skipSync: true, skipRevalidation: true },
-          req,
-        });
-      } else {
-        await req.payload.create({
-          collection: "homepage-case-studies",
-          data: data as never,
-          context: { skipSync: true, skipRevalidation: true },
-          req,
-        });
-      }
-    } else if (hcsDoc) {
+      const saved = hcsDoc
+        ? await req.payload.update({
+            collection: "homepage-case-studies",
+            id: hcsDoc.id,
+            data: data as never,
+            context: { skipSync: true, skipRevalidation: true },
+            req,
+          })
+        : await req.payload.create({
+            collection: "homepage-case-studies",
+            data: data as never,
+            context: { skipSync: true, skipRevalidation: true },
+            req,
+          });
+
+      await deletePlaceholderHomepageCaseStudies(req, saved.id);
+    } else if (hcsDoc && previousDoc?.placements?.homepageCaseStudy?.enabled) {
       await req.payload.delete({
         collection: "homepage-case-studies",
         id: hcsDoc.id,
@@ -550,6 +631,34 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
 };
 
 /**
+ * Removes homepage featured and portfolio rows while the client id still matches.
+ * afterDelete is too late: Postgres has already cleared the relationship.
+ */
+export const syncClientPlacementsBeforeDelete: CollectionBeforeDeleteHook = async ({
+  id,
+  req,
+}) => {
+  const clientId = extractId(id);
+  if (!clientId) return;
+  try {
+    await deleteFeaturedProjectsForClient(req, clientId);
+  } catch (err) {
+    req.payload.logger.error({
+      err,
+      msg: `Could not remove Featured Projects before deleting client ${clientId}`,
+    });
+  }
+  try {
+    await deletePortfolioItemsForClient(req, clientId);
+  } catch (err) {
+    req.payload.logger.error({
+      err,
+      msg: `Could not remove Portfolio Items before deleting client ${clientId}`,
+    });
+  }
+};
+
+/**
  * Triggered after a Client document is deleted.
  * Cleans up secondary placements and removes the client from globals.
  */
@@ -560,38 +669,14 @@ export const syncClientPlacementsAfterDelete: CollectionAfterDeleteHook = async 
   const clientId = extractId(id);
   if (!clientId) return;
 
-  // 1. Delete associated Featured Project
+  // 1. Delete associated Featured Projects (also runs in beforeDelete, while the client id still matches)
   try {
-    const existingFP = await req.payload.find({
-      collection: "featured-projects",
-      where: { client: { equals: clientId } },
-      limit: 10,
-      depth: 0,
-    });
-    for (const doc of existingFP.docs) {
-      await req.payload.delete({
-        collection: "featured-projects",
-        id: doc.id,
-        context: { skipSync: true, skipRevalidation: true },
-      });
-    }
+    await deleteFeaturedProjectsForClient(req, clientId);
   } catch {}
 
-  // 2. Delete associated Portfolio Item
+  // 2. Delete associated Portfolio Items (also runs in beforeDelete, while the client id still matches)
   try {
-    const existingPI = await req.payload.find({
-      collection: "portfolio-items",
-      where: { client: { equals: clientId } },
-      limit: 10,
-      depth: 0,
-    });
-    for (const doc of existingPI.docs) {
-      await req.payload.delete({
-        collection: "portfolio-items",
-        id: doc.id,
-        context: { skipSync: true, skipRevalidation: true },
-      });
-    }
+    await deletePortfolioItemsForClient(req, clientId);
   } catch {}
 
   // 3. Delete associated Pain Point

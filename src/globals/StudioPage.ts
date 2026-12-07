@@ -109,6 +109,15 @@ export const StudioPage: GlobalConfig = {
                     description: "Leave empty to use client description.",
                   },
                 },
+                { name: "alt", label: "Image alt text", type: "text" },
+                {
+                  name: "order",
+                  label: "Display order",
+                  type: "number",
+                  admin: {
+                    description: "Lower numbers sit earlier.",
+                  },
+                },
               ],
             },
           ],

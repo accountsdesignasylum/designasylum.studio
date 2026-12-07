@@ -70,6 +70,7 @@ export default async function IndustryDynamicPage({ params }: Props) {
           current={page.breadcrumbCurrent}
           imageSrc={page.heroImage}
           showActions={false}
+          compactHeading
         />
         {(page.lead || page.preface?.length > 0 || page.sections?.length > 0) && (
           <BrandingAgencyArticle

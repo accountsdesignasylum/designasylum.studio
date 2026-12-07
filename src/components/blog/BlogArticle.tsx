@@ -188,7 +188,7 @@ export function BlogArticle({
   heroImage = null,
   bylineName = "Tanmaya Rao",
   bylineDate = "Sept 28, 2026",
-  bylineAvatar = "/assets/images/blog/avatar.png",
+  bylineAvatar = "",
   lead = sevenloopLead,
   sections = sevenloopSections,
 }: {

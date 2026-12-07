@@ -124,10 +124,10 @@ export function LiveClock({
         {label}
       </span>
       <span className={`flex items-center gap-1 font-figtree text-xs ${ink}`}>
-        <span className={`rounded-[3px] px-1 py-px tabular-nums ${chip}`}>
+        <span className={`rounded-[3px] px-1 py-px font-doto font-black tabular-nums ${chip}`}>
           {parts?.hour ?? "--"}
         </span>
-        <span className={`rounded-[3px] px-1 py-px tabular-nums ${chip}`}>
+        <span className={`rounded-[3px] px-1 py-px font-doto font-black tabular-nums ${chip}`}>
           {parts?.minute ?? "--"}
         </span>
         <span className={`ml-1 text-[10px] uppercase ${ink}`}>

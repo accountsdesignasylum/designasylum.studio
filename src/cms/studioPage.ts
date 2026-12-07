@@ -16,7 +16,14 @@ import {
 } from "@/data/studioPage";
 
 export type StudioChip = { label: string; value: string };
-export type StudioProject = { id: string; name: string; body: string; image: string; href: string };
+export type StudioProject = {
+  id: string;
+  name: string;
+  body: string;
+  image: string;
+  href: string;
+  alt: string;
+};
 export type StudioPerson = { name: string; image: string; href: string };
 
 export type StudioContent = {
@@ -70,7 +77,7 @@ const fallback: StudioContent = {
   chips: studioTestimonial.chips.map((chip) => ({ ...chip })),
   projectsBefore: studioProjectsHeading.before,
   projectsAccent: studioProjectsHeading.accent,
-  projects: studioProjects.map((project) => ({ ...project })),
+  projects: studioProjects.map((project) => ({ ...project, alt: "" })),
   fitBefore: studioFit.before,
   fitAccent: studioFit.accent,
   fitAfter: studioFit.after,
@@ -118,6 +125,7 @@ const fetchStudioPage = cmsCache(
         image?: unknown;
         name?: string | null;
         body?: string | null;
+        alt?: string | null;
         href?: string | null;
       } | null> | null;
       fitBefore?: string | null;
@@ -220,6 +228,7 @@ const fetchStudioPage = cmsCache(
           body,
           image,
           href,
+          alt: row?.alt?.trim() || "",
         };
       })
       .filter((row): row is StudioProject => Boolean(row));

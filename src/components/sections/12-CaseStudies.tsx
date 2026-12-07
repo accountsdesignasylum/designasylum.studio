@@ -4,14 +4,21 @@ import { SectionHeading, Accent } from "@/components/ui/SectionHeading";
 import { getHomepageCaseStudies } from "@/cms/content";
 import type { CaseStudy } from "@/data/caseStudies";
 
+function displayListNumber(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  if (trimmed.startsWith("(") && trimmed.endsWith(")")) return trimmed;
+  return `(${trimmed})`;
+}
+
 function CaseStudyRow({ study }: { study: CaseStudy }) {
   // Header (281×45) with View under it. Description (326×73) on the
   // right, and the tag pills directly beneath that description.
   return (
     <div className="flex flex-col gap-4 border-b border-hairline py-8 first:pt-0 last:border-b-0 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:py-10">
       <div className="relative min-h-[142px] w-full lg:w-[281px] lg:shrink-0">
-        <div className="flex h-[45px] items-center gap-3 lg:-mt-[2.38px]">
-          <span className="font-satoshi text-sm text-muted">{study.number}</span>
+        <div className="flex h-[45px] items-center gap-6">
+          <span className="font-satoshi text-sm text-muted">{displayListNumber(study.number)}</span>
           <h3 className="font-figtree text-[28px] font-medium tracking-[-0.5px] text-black sm:text-[36px] lg:text-[44px] lg:leading-[45px] lg:tracking-[-1px]">
             {study.name}
           </h3>
@@ -62,7 +69,7 @@ export async function CaseStudies() {
       </SectionHeading>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[485px_minmax(0,1fr)] lg:items-start lg:gap-16">
-        <div className="w-full lg:sticky lg:top-[100px] lg:mt-[23.93px] lg:self-start">
+        <div className="w-full lg:sticky lg:top-[100px] lg:self-start">
           <div className="relative aspect-[485/539] w-full overflow-hidden lg:-ml-[0.1px] lg:h-[539px] lg:w-[485px]">
             <Image
               src="/assets/images/case-study-flower.png"

@@ -16,6 +16,7 @@ export function ServiceResourceHero({
   secondaryLabel = "See our work",
   secondaryHref = "/work",
   showActions = true,
+  compactHeading = false,
 }: {
   title?: string;
   intro?: string;
@@ -26,17 +27,26 @@ export function ServiceResourceHero({
   secondaryLabel?: string;
   secondaryHref?: string;
   showActions?: boolean;
+  compactHeading?: boolean;
 } = {}) {
   return (
     <header className="bg-white">
       <div className="mx-auto flex w-full max-w-[1438px] flex-col items-center px-5 pb-8 pt-2 sm:px-8 sm:pb-10 lg:px-[60px]">
         <Breadcrumbs items={crumbs} current={current} />
 
-        <h1 className="mt-6 max-w-[1038px] text-center font-figtree text-[32px] font-normal leading-[1.2] tracking-[-0.5px] text-black capitalize sm:text-[44px] lg:mt-8 lg:text-[56px] lg:leading-[79.2px]">
+        <h1
+          className={`max-w-[1038px] text-center font-figtree text-[32px] font-normal leading-[1.2] tracking-[-0.5px] text-black capitalize sm:text-[44px] lg:text-[56px] ${
+            compactHeading ? "mt-4" : "mt-6 lg:mt-8 lg:leading-[79.2px]"
+          }`}
+        >
           {title}
         </h1>
 
-        <p className="mt-4 max-w-[842px] text-center font-satoshi text-[12px] font-normal leading-[140%] tracking-[-0.5px] text-black uppercase sm:text-[13px] sm:leading-[120%] lg:mt-5 lg:text-[14px]">
+        <p
+          className={`mt-4 max-w-[842px] text-center font-satoshi text-[12px] font-normal leading-[140%] tracking-[-0.5px] text-black uppercase sm:text-[13px] sm:leading-[120%] lg:text-[14px] ${
+            compactHeading ? "" : "lg:mt-5"
+          }`}
+        >
           {intro}
         </p>
 

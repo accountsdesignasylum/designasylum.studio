@@ -111,7 +111,7 @@ export default async function StudioPage() {
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-[60px]">
                   <Image
                     src={project.image}
-                    alt=""
+                    alt={project.alt}
                     width={496}
                     height={279}
                     className="aspect-[358/201] h-auto w-full object-cover lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0"

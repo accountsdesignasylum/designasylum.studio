@@ -289,7 +289,7 @@ export function parseBlogArticleDoc(
     heroImage: storedImage(doc.heroImage || doc.image, "") || null,
     bylineName: text(doc.bylineName as string, fb?.bylineName || "Design Asylum"),
     bylineDate: text(doc.bylineDate as string, docDate || fb?.bylineDate || ""),
-    bylineAvatar: storedImage(doc.bylineAvatar, fb?.bylineAvatar || ""),
+    bylineAvatar: storedImage(doc.bylineAvatar, ""),
     lead: text(doc.lead as string, fb?.lead || ""),
     sections: sections.length ? sections : (fb?.sections || []),
     faqs: faqs.length ? faqs : (fb?.faqs || []),

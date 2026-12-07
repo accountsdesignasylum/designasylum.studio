@@ -225,6 +225,24 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -504,6 +522,14 @@ export interface Client {
       | {
           name: string;
           role: string;
+          /**
+           * Optional link to a team member profile (/team/[slug]).
+           */
+          member?: (number | null) | TeamMember;
+          /**
+           * Optional profile link override for the Read More button.
+           */
+          href?: string | null;
           photo: {
             image: number | Media;
             alt?: string | null;
@@ -804,133 +830,6 @@ export interface CaseStudy {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "portfolio-items".
- */
-export interface PortfolioItem {
-  id: number;
-  name: string;
-  category: string;
-  image: number | Media;
-  alt?: string | null;
-  /**
-   * Card opens this Client: Hub → /clients/{slug}; Direct → that client’s featured case study.
-   */
-  client?: (number | null) | Client;
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pain-points".
- */
-export interface PainPoint {
-  id: number;
-  tag: string;
-  quote: string;
-  resolution: string;
-  /**
-   * Card opens this Client: Hub → /clients/{slug}; Direct → that client’s featured case study.
-   */
-  client?: (number | null) | Client;
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "client-logos".
- */
-export interface ClientLogo {
-  id: number;
-  name: string;
-  image: number | Media;
-  section?: ('hero' | 'clients') | null;
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "homepage-case-studies".
- */
-export interface HomepageCaseStudy {
-  id: number;
-  /**
-   * Numbered prefix displayed next to the project name in the homepage list (e.g. “01”, “02”).
-   */
-  number: string;
-  name: string;
-  description: string;
-  /**
-   * Pill tags displayed under the summary, e.g. 'BRANDING', 'DEVELOPMENT'. Click 'Add Tag' to add tags, or the trash icon to remove.
-   */
-  tags: {
-    label: string;
-    id?: string | null;
-  }[];
-  /**
-   * Row opens this case study — /clients/{client}/{study}. If omitted, opens the client profile.
-   */
-  caseStudy?: (number | null) | CaseStudy;
-  /**
-   * Parent client brand for this homepage item.
-   */
-  client?: (number | null) | Client;
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
- */
-export interface Testimonial {
-  id: number;
-  /**
-   * Choose whether this testimonial displays a video or an image. Only one media can be added.
-   */
-  mediaType?: ('video' | 'image') | null;
-  /**
-   * Still photo (JPG/PNG/WebP).
-   */
-  image?: (number | null) | Media;
-  /**
-   * Video (MP4/WebM).
-   */
-  video?: (number | null) | Media;
-  /**
-   * Person's name, shown on the photo or video (optional). Example: Dr. Mallesh B.
-   */
-  alt?: string | null;
-  /**
-   * Optional. Shown under the name. Example: Co-founder, i3systems.
-   */
-  designation?: string | null;
-  /**
-   * 120 characters maximum.
-   */
-  quote?: string | null;
-  /**
-   * Display order. Indexing starts from 0 (0 is first, 1 is second, 2 is third).
-   */
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faq-items".
- */
-export interface FaqItem {
-  id: number;
-  question: string;
-  answer?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * Full profile pages (/team/[slug]) for studio members (Leadership and Team).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1068,6 +967,133 @@ export interface TeamMember {
    * Instructs search engine crawlers not to index this page (useful for drafts, unlaunched offerings, or internal testing).
    */
   noIndex?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio-items".
+ */
+export interface PortfolioItem {
+  id: number;
+  name: string;
+  category: string;
+  image: number | Media;
+  alt?: string | null;
+  /**
+   * Card opens this Client: Hub → /clients/{slug}; Direct → that client’s featured case study.
+   */
+  client?: (number | null) | Client;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pain-points".
+ */
+export interface PainPoint {
+  id: number;
+  tag: string;
+  quote: string;
+  resolution: string;
+  /**
+   * Card opens this Client: Hub → /clients/{slug}; Direct → that client’s featured case study.
+   */
+  client?: (number | null) | Client;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "client-logos".
+ */
+export interface ClientLogo {
+  id: number;
+  name: string;
+  image: number | Media;
+  section?: ('hero' | 'clients') | null;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-case-studies".
+ */
+export interface HomepageCaseStudy {
+  id: number;
+  /**
+   * Numbered prefix displayed next to the project name in the homepage list (e.g. “01”, “02”).
+   */
+  number: string;
+  name: string;
+  description: string;
+  /**
+   * Pill tags displayed under the summary, e.g. 'BRANDING', 'DEVELOPMENT'. Click 'Add Tag' to add tags, or the trash icon to remove.
+   */
+  tags: {
+    label: string;
+    id?: string | null;
+  }[];
+  /**
+   * Row opens this case study — /clients/{client}/{study}. If omitted, opens the client profile.
+   */
+  caseStudy?: (number | null) | CaseStudy;
+  /**
+   * Parent client brand for this homepage item.
+   */
+  client?: (number | null) | Client;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  /**
+   * Choose whether this testimonial displays a video or an image. Only one media can be added.
+   */
+  mediaType?: ('video' | 'image') | null;
+  /**
+   * Still photo (JPG/PNG/WebP).
+   */
+  image?: (number | null) | Media;
+  /**
+   * Video (MP4/WebM).
+   */
+  video?: (number | null) | Media;
+  /**
+   * Person's name, shown on the photo or video (optional). Example: Dr. Mallesh B.
+   */
+  alt?: string | null;
+  /**
+   * Optional. Shown under the name. Example: Co-founder, i3systems.
+   */
+  designation?: string | null;
+  /**
+   * 120 characters maximum.
+   */
+  quote?: string | null;
+  /**
+   * Display order. Indexing starts from 0 (0 is first, 1 is second, 2 is third).
+   */
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq-items".
+ */
+export interface FaqItem {
+  id: number;
+  question: string;
+  answer?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2652,6 +2678,30 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2923,6 +2973,8 @@ export interface ClientsSelect<T extends boolean = true> {
           | {
               name?: T;
               role?: T;
+              member?: T;
+              href?: T;
               photo?:
                 | T
                 | {
@@ -4698,6 +4750,11 @@ export interface StudioPage {
          * Leave empty to use client description.
          */
         body?: string | null;
+        alt?: string | null;
+        /**
+         * Lower numbers sit earlier.
+         */
+        order?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -5278,6 +5335,8 @@ export interface StudioPageSelect<T extends boolean = true> {
         image?: T;
         name?: T;
         body?: T;
+        alt?: T;
+        order?: T;
         id?: T;
       };
   fitBefore?: T;
