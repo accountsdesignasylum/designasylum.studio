@@ -30,6 +30,7 @@ export function BlueprintPageView({
           intro={page.heroIntro}
           current={page.breadcrumbCurrent}
           imageSrc={page.heroImage}
+          compactHeading
         />
         {(page.lead || page.sections?.length > 0) && (
           <BrandingAgencyArticle
