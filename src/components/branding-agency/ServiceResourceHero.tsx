@@ -36,7 +36,7 @@ export function ServiceResourceHero({
 
         <h1
           className={`max-w-[1038px] text-center font-figtree text-[32px] font-normal leading-[1.2] tracking-[-0.5px] text-black capitalize sm:text-[44px] lg:text-[56px] ${
-            compactHeading ? "mt-4" : "mt-6 lg:mt-8 lg:leading-[79.2px]"
+            compactHeading ? "mt-4 lg:mt-4 lg:leading-[1.2]" : "mt-6 lg:mt-8 lg:leading-[79.2px]"
           }`}
         >
           {title}
