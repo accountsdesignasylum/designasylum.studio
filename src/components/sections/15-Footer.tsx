@@ -27,11 +27,17 @@ export function Footer({
   aiLinks?: string[];
 }) {
   return (
-    <footer data-nav="dark" className="relative overflow-hidden bg-black">
+    <footer
+      data-nav="dark"
+      className="relative overflow-hidden bg-black"
+      style={{ colorScheme: "light" }}
+    >
       <Image
         src="/assets/images/footer-gradient.png"
         alt=""
         fill
+        priority
+        unoptimized
         sizes="(max-width: 1470px) 100vw, 1470px"
         aria-hidden="true"
         className="pointer-events-none object-cover object-top"
