@@ -48,13 +48,13 @@ export function Footer({
         <div className="flex flex-col">
           <a
             href="mailto:accounts@designasylum.in"
-            className="block font-figtree text-[clamp(20px,6.8vw,32px)] leading-[1.2] font-normal tracking-[-1.38px] text-[#1D1D1D] break-all sm:break-normal xs:whitespace-nowrap lg:text-[55px] lg:leading-[73px] lg:whitespace-nowrap"
+            className="block font-figtree text-[clamp(20px,6.8vw,32px)] leading-[1.2] font-normal tracking-[-1.38px] text-[#1D1D1D] break-all sm:break-normal xs:whitespace-nowrap md:text-[clamp(28px,4vw,55px)] md:whitespace-normal frame:text-[55px] frame:leading-[73px] frame:whitespace-nowrap"
           >
             accounts@designasylum.in
           </a>
           <a
             href="tel:+918547807934"
-            className="block whitespace-nowrap font-figtree text-[clamp(20px,6.8vw,32px)] leading-[1.2] font-normal tracking-[-1.38px] text-[#111] lg:text-[55px] lg:leading-[73px]"
+            className="block whitespace-nowrap font-figtree text-[clamp(20px,6.8vw,32px)] leading-[1.2] font-normal tracking-[-1.38px] text-[#111] md:text-[clamp(28px,4vw,55px)] md:whitespace-normal frame:text-[55px] frame:leading-[73px] frame:whitespace-nowrap"
           >
             +91 8547807934
           </a>
@@ -67,7 +67,7 @@ export function Footer({
 
       {/* Link columns */}
       <div className="relative mx-auto max-w-[1470px] px-5 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-8 lg:gap-x-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6">
           {columns.map((col) => (
             <div key={col.title} className="flex flex-col gap-4">
               <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">

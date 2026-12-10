@@ -86,6 +86,9 @@
   --text-body--letter-spacing: var(--letter-spacing-body);
 
   --max-width-site: var(--site-max);
+
+  /* 1470px artboard. Declared in rem so it sorts after xl (80rem). */
+  --breakpoint-frame: 91.875rem;
 }
 
 html,

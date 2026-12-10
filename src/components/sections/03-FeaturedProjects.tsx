@@ -14,8 +14,8 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
   // Desktop: Frame 2095587764 row — unchanged at lg+.
   // Mobile: vertical stack — image → title → description → CTA → metric.
   return (
-    <div className="flex flex-col gap-5 border-b border-hairline px-5 py-10 sm:gap-6 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-[58.86px] lg:px-[60px] lg:pt-[56px] lg:pb-[90px]">
-      <div className="relative aspect-[16/9] w-full overflow-hidden lg:aspect-auto lg:h-[279px] lg:max-w-[496px] lg:shrink-0">
+    <div className="flex flex-col gap-5 border-b border-hairline px-5 py-10 sm:gap-6 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-10 lg:px-8 frame:gap-[58.86px] frame:px-[60px] frame:pt-[56px] frame:pb-[90px]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden lg:w-[46%] lg:max-w-[496px] lg:shrink frame:aspect-auto frame:h-[279px] frame:w-full frame:max-w-[496px] frame:shrink-0">
         <Image
           src={project.image}
           alt={project.alt}
@@ -25,13 +25,13 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
         />
       </div>
 
-      <div className="flex w-full flex-col items-start gap-4 lg:w-[198px] lg:shrink-0 lg:gap-8">
+      <div className="flex w-full flex-col items-start gap-4 lg:min-w-0 lg:flex-1 frame:w-[198px] frame:flex-none frame:shrink-0 frame:gap-8">
         <h3 className="font-figtree text-[28px] font-medium leading-[1.15] tracking-[-0.5px] text-black sm:text-[32px] lg:text-[40px] lg:leading-[46px] lg:tracking-[-1px]">
           {project.name}
         </h3>
 
         {/* Mobile: description between title and CTA */}
-        <p className="font-satoshi text-[15px] leading-relaxed text-black lg:hidden">
+        <p className="font-satoshi text-[15px] leading-relaxed text-black frame:hidden">
           {project.description}
         </p>
 
@@ -39,14 +39,14 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
           variant="outline"
           size="sm"
           href={project.href}
-          className="w-[154px] !px-4"
+          className="w-fit !px-4"
         >
-          View
+          View Project
         </PillButton>
 
         {/* Mobile metric under CTA */}
         {metric ? (
-          <div className="flex flex-row items-baseline gap-3 lg:hidden">
+          <div className="mt-6 flex flex-row items-baseline gap-3 frame:hidden">
             <span className="font-figtree text-[32px] font-medium leading-none tracking-[-1px] text-black">
               {metric}
             </span>
@@ -60,7 +60,7 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
       </div>
 
       {/* Desktop copy + metric column */}
-      <div className="hidden flex-col gap-4 lg:flex">
+      <div className="hidden flex-col justify-between frame:flex frame:h-[279px]">
         <p className="max-w-[330px] font-satoshi text-base leading-relaxed text-black">
           {project.description}
         </p>

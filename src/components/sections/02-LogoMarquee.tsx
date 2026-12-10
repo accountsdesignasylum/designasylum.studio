@@ -119,9 +119,8 @@ export async function LogoMarquee({
         )}
         {allLogos.length === 2 && (
           <div
-            className={`mx-auto flex w-full justify-center gap-3 sm:gap-4 ${
-              service ? "max-w-[292px]" : "max-w-[358px]"
-            }`}
+            className={`mx-auto flex w-full justify-center gap-3 sm:gap-4 ${service ? "max-w-[292px]" : "max-w-[358px]"
+              }`}
           >
             <div className="w-[calc(50%-6px)] max-w-[160px]">
               <LogoCard logo={allLogos[0]} />
@@ -133,9 +132,8 @@ export async function LogoMarquee({
         )}
         {allLogos.length === 3 && (
           <div
-            className={`mx-auto flex w-full flex-col items-center gap-3 sm:gap-4 ${
-              service ? "max-w-[292px]" : "max-w-[358px]"
-            }`}
+            className={`mx-auto flex w-full flex-col items-center gap-3 sm:gap-4 ${service ? "max-w-[292px]" : "max-w-[358px]"
+              }`}
           >
             <div className="w-[calc(50%-6px)] max-w-[160px]">
               <LogoCard logo={allLogos[0]} />
@@ -154,11 +152,10 @@ export async function LogoMarquee({
         )}
         {allLogos.length > 3 && (
           <div
-            className={`mx-auto grid w-full grid-cols-2 md:grid-cols-4 ${
-              service
+            className={`mx-auto grid w-full grid-cols-2 md:grid-cols-4 ${service
                 ? "max-w-[292px] md:max-w-[620px] gap-3"
                 : "max-w-[358px] sm:max-w-[480px] md:max-w-[680px] gap-3 sm:gap-4"
-            }`}
+              }`}
           >
             {allLogos.map((logo, i) => (
               <LogoCard

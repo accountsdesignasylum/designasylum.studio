@@ -15,8 +15,8 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
   // Header (281×45) with View under it. Description (326×73) on the
   // right, and the tag pills directly beneath that description.
   return (
-    <div className="flex flex-col gap-4 border-b border-hairline py-8 first:pt-0 last:border-b-0 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:py-10">
-      <div className="relative min-h-[142px] w-full lg:w-[281px] lg:shrink-0">
+    <div className="flex flex-col gap-4 border-b border-hairline py-8 first:pt-0 last:border-b-0 frame:flex-row frame:items-start frame:justify-between frame:gap-8 frame:py-10">
+      <div className="relative min-h-[142px] w-full frame:w-[281px] frame:shrink-0">
         <div className="flex h-[45px] items-center gap-6">
           <span className="font-satoshi text-sm text-muted">{displayListNumber(study.number)}</span>
           <h3 className="font-figtree text-[28px] font-medium tracking-[-0.5px] text-black sm:text-[36px] lg:text-[44px] lg:leading-[45px] lg:tracking-[-1px]">
@@ -26,18 +26,18 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
         <PillButton
           variant="outline"
           size="sm"
-          className="mt-6 h-[50px] w-[154px] !px-4 lg:absolute lg:top-[91.28px] lg:left-0 lg:mt-0"
+          className="mt-6 h-[50px] w-fit !px-4 frame:absolute frame:top-[91.28px] frame:left-0 frame:mt-0"
           href={study.href}
         >
-          View
+          View Project
         </PillButton>
       </div>
 
-      <div className="w-full max-w-[326px] lg:w-[326px] lg:shrink-0">
-        <p className="font-satoshi text-sm leading-relaxed text-black lg:h-[73px]">
+      <div className="w-full max-w-[326px] frame:w-[326px] frame:shrink-0">
+        <p className="font-satoshi text-sm leading-relaxed text-black frame:h-[73px]">
           {study.description}
         </p>
-        <div className="flex flex-wrap content-start gap-2 pt-3.5 lg:h-[98px] lg:pt-[14px]">
+        <div className="flex flex-wrap content-start gap-2 pt-3.5 frame:h-[98px] frame:pt-[14px]">
           {study.tags.map((tag) => (
             <span
               key={tag}
@@ -68,9 +68,9 @@ export async function CaseStudies() {
         <Accent>diverse</Accent> set of industries
       </SectionHeading>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[485px_minmax(0,1fr)] lg:items-start lg:gap-16">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(240px,42%)_minmax(0,1fr)] lg:items-start lg:gap-10 frame:grid-cols-[485px_minmax(0,1fr)] frame:gap-16">
         <div className="w-full lg:sticky lg:top-[100px] lg:self-start">
-          <div className="relative aspect-[485/539] w-full overflow-hidden lg:-ml-[0.1px] lg:h-[539px] lg:w-[485px]">
+          <div className="relative aspect-[485/539] w-full overflow-hidden frame:-ml-[0.1px] frame:h-[539px] frame:w-[485px]">
             <Image
               src="/assets/images/case-study-flower.png"
               alt="Black-and-white sculptural flower form"

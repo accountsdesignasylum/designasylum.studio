@@ -60,7 +60,7 @@ export function Services({
       className={`relative z-10 overflow-hidden px-5 py-14 sm:px-6 sm:py-20 lg:px-[60px] ${
         variant === "plain"
           ? "bg-white"
-          : "bg-white max-lg:bg-gradient-to-b max-lg:from-white max-lg:from-55% max-lg:via-white/90 max-lg:via-75% max-lg:to-transparent"
+          : "bg-white max-[1469px]:bg-gradient-to-b max-[1469px]:from-white max-[1469px]:from-55% max-[1469px]:via-white/90 max-[1469px]:via-75% max-[1469px]:to-transparent"
       }`}
     >
       <div className="relative mx-auto flex w-full max-w-[930px] flex-col items-center gap-8 lg:gap-12">
@@ -75,7 +75,7 @@ export function Services({
         </div>
 
         {/* Mobile: 2×3. Tablet: 3×2. Desktop: 930×624 3×2 */}
-        <div className="grid w-full grid-cols-2 justify-items-center gap-3 sm:gap-4 md:grid-cols-3 lg:h-[624px] lg:w-[930px] lg:justify-items-start lg:gap-6">
+        <div className="grid w-full max-w-[930px] grid-cols-2 justify-items-center gap-3 sm:gap-4 md:grid-cols-3 lg:justify-items-start lg:gap-6 frame:h-[624px] frame:w-[930px]">
           {services.map((service) => (
             <ServiceCard key={service.name} service={service} />
           ))}

@@ -63,7 +63,7 @@ function LogoMark({ tone = "dark" }: { tone?: "dark" | "light" }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={`h-[21.2px] w-[15.06px] shrink-0 transition-colors duration-300 lg:h-9 lg:w-6 ${
+      className={`h-[21.2px] w-[15.06px] shrink-0 transition-colors duration-300 min-[1280px]:h-9 min-[1280px]:w-6 ${
         tone === "light" ? "text-black" : "text-white"
       }`}
     >
@@ -179,8 +179,9 @@ const BAR_SURFACE: Record<NavMode, string> = {
  * the bar crosses from dark onto white. On white it settles into the pale
  * bar with black type and a black Book a call pill.
  *
- * Mobile (<lg): hamburger + mark left, Book a Call right.
- * Desktop (lg+): full link + clock layout.
+ * Below 1280px: hamburger + mark left, Book a Call right.
+ * Open menu grows this same bar. No second card and no dimmed sheet.
+ * 1280px and up: full link + clock layout.
  */
 export function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -205,8 +206,8 @@ export function NavBar() {
       last = y;
 
       // Stay on screen at the top and while the mobile menu is open.
-      // The menu is position:fixed inside this header, so translating the
-      // header would drag the open menu off screen with it.
+      // The open menu sits inside this header, so translating the header
+      // would drag it off screen.
       if (menuOpenRef.current || y <= 8) {
         travel = 0;
         setHidden(false);
@@ -250,7 +251,7 @@ export function NavBar() {
 
   // Clear mobile menu lock when crossing into desktop.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = () => {
       if (mq.matches) {
         setMenuOpen(false);
@@ -263,80 +264,87 @@ export function NavBar() {
 
   return (
     <header
-      data-nav-bar
       className={`fixed inset-x-0 top-0 z-50 mt-5 w-full px-4 transition-transform duration-300 ease-out ${
         barHidden ? "pointer-events-none -translate-y-[calc(100%+1.25rem)]" : "translate-y-0"
       }`}
     >
+      {menuOpen ? (
+        <div className="fixed inset-0 z-40 min-[1280px]:hidden" aria-hidden="true" />
+      ) : null}
       <div
-        className={`relative mx-auto flex h-16 max-w-[1270px] items-center justify-between gap-4 rounded-[12px] border px-4 transition-[background-color,border-color,backdrop-filter] duration-300 sm:px-6 lg:gap-6 ${BAR_SURFACE[mode]}`}
+        className={`mx-auto max-w-[1270px] rounded-[12px] border transition-[background-color,border-color,backdrop-filter] duration-300 ${
+          menuOpen ? "relative z-50" : ""
+        } ${BAR_SURFACE[mode]}`}
       >
-        <div className="flex items-center gap-3 lg:gap-10">
-          <button
-            type="button"
-            className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 lg:hidden ${
-              tone === "light" ? "text-black" : "text-white"
-            }`}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
+        <div
+          data-nav-bar
+          className="relative flex h-16 items-center justify-between gap-4 px-4 sm:px-6 min-[1280px]:gap-6"
+        >
+          <div className="flex items-center gap-3 min-[1280px]:gap-10">
+            <button
+              type="button"
+              className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 min-[1280px]:hidden ${
+                tone === "light" ? "text-black" : "text-white"
+              }`}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
 
-          <Link href="/" aria-label="Design Asylum home" className="shrink-0">
-            <LogoMark tone={tone} />
-          </Link>
+            <Link href="/" aria-label="Design Asylum home" className="shrink-0">
+              <LogoMark tone={tone} />
+            </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
-            {LEFT_NAV_LINKS.map((link) => (
-              <NavLink key={link} tone={tone}>
-                {link}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+            <nav className="hidden items-center gap-8 min-[1280px]:flex">
+              {LEFT_NAV_LINKS.map((link) => (
+                <NavLink key={link} tone={tone}>
+                  {link}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
 
-        <div className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 xl:flex">
-          <div className="pointer-events-auto flex items-center gap-8">
-            <LiveClock label="India" timeZone="Asia/Kolkata" tone={tone} />
-            <LiveClock label="New Jersey, USA" timeZone="America/New_York" tone={tone} />
+          <div className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 xl:flex">
+            <div className="pointer-events-auto flex items-center gap-8">
+              <LiveClock label="India" timeZone="Asia/Kolkata" tone={tone} />
+              <LiveClock label="New Jersey, USA" timeZone="America/New_York" tone={tone} />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 min-[1280px]:gap-8">
+            <nav className="hidden items-center gap-8 min-[1280px]:flex">
+              {RIGHT_NAV_LINKS.map((link) => (
+                <NavLink key={link} tone={tone}>
+                  {link}
+                </NavLink>
+              ))}
+            </nav>
+
+            <PillButton
+              variant={tone === "light" ? "dark" : "invert"}
+              size="xs"
+              href="/contact#contact-form"
+              className={`shrink-0 ${tone === "light" ? "!border-black" : ""}`}
+            >
+              Book a call
+            </PillButton>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 lg:gap-8">
-          <nav className="hidden items-center gap-8 lg:flex">
-            {RIGHT_NAV_LINKS.map((link) => (
-              <NavLink key={link} tone={tone}>
-                {link}
-              </NavLink>
-            ))}
-          </nav>
-
-          <PillButton
-            variant={tone === "light" ? "dark" : "invert"}
-            size="xs"
-            href="/contact#contact-form"
-            className={`shrink-0 ${tone === "light" ? "!border-black" : ""}`}
-          >
-            Book a call
-          </PillButton>
-        </div>
-      </div>
-
-      {menuOpen ? (
-          <div
-          className="fixed inset-0 top-0 z-40 bg-black/80 pt-28 lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation menu"
-        >
+        {menuOpen ? (
           <nav
-            className={`mx-4 flex flex-col gap-6 rounded-[12px] border px-6 py-8 ${BAR_SURFACE[mode]}`}
+            className={`flex flex-col gap-6 border-t px-4 py-6 sm:px-6 min-[1280px]:hidden ${
+              tone === "light" ? "border-[#d1d2d2]" : "border-white/10"
+            }`}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
           >
             {ALL_NAV_LINKS.map((link) => (
               <NavLink key={link} tone={tone} onClick={() => setMenuOpen(false)}>
@@ -344,8 +352,8 @@ export function NavBar() {
               </NavLink>
             ))}
           </nav>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </header>
   );
 }

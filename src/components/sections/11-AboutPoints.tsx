@@ -40,9 +40,9 @@ export function AboutPoints() {
   return (
     <section
       data-nav="dark"
-      className="relative w-full overflow-hidden lg:aspect-[1470/913]"
+      className="relative w-full overflow-hidden frame:aspect-[1470/913]"
     >
-      <div className="absolute inset-0 lg:hidden" aria-hidden="true">
+      <div className="absolute inset-0 frame:hidden" aria-hidden="true">
         <Image
           src="/assets/images/about-points-photo.png"
           alt=""
@@ -53,7 +53,7 @@ export function AboutPoints() {
       </div>
 
       <div
-        className="absolute hidden lg:block"
+        className="absolute hidden frame:block"
         style={{
           left: `${(-106 / FRAME_W) * 100}%`,
           top: `${(-171 / FRAME_H) * 100}%`,
@@ -71,8 +71,8 @@ export function AboutPoints() {
         />
       </div>
 
-      <div className="relative z-10 flex min-h-[658px] flex-col px-5 pb-14 pt-20 sm:min-h-[720px] sm:px-6 sm:pb-16 sm:pt-24 lg:hidden">
-        <ol className="flex max-w-[300px] flex-col gap-10">
+      <div className="relative z-10 flex min-h-[658px] flex-col px-5 pb-14 pt-20 sm:min-h-[720px] sm:px-6 sm:pb-16 sm:pt-24 frame:hidden">
+        <ol className="flex max-w-[300px] flex-col gap-10 md:max-w-none md:grid md:grid-cols-3 md:gap-8">
           {ABOUT_POINTS.map((point) => (
             <li key={point.number} className="flex flex-col gap-[7px]">
               <span className="font-figtree text-[28px] font-medium leading-none tracking-[-0.5px] text-white">
@@ -94,7 +94,7 @@ export function AboutPoints() {
         </PillButton>
       </div>
 
-      <ol className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
+      <ol className="pointer-events-none absolute inset-0 z-10 hidden frame:block">
         {ABOUT_POINTS.map((point) => (
           <li
             key={point.number}
@@ -103,7 +103,7 @@ export function AboutPoints() {
               top: `${(point.top / FRAME_H) * 100}%`,
               left: `${(point.left / FRAME_W) * 100}%`,
               width: `${(point.width / FRAME_W) * 100}%`,
-              height: `${(point.height / FRAME_H) * 100}%`,
+              minHeight: `${(point.height / FRAME_H) * 100}%`,
             }}
           >
             <span className="font-figtree text-[28px] font-medium leading-none tracking-[-0.5px] text-white">
@@ -116,7 +116,7 @@ export function AboutPoints() {
         ))}
       </ol>
 
-      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
+      <div className="pointer-events-none absolute inset-0 z-10 hidden frame:block">
         <PillButton
           variant="light"
           href="/contact"

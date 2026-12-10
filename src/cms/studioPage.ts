@@ -63,6 +63,19 @@ function text(value: string | null | undefined, fallback: string) {
   return trimmed || fallback;
 }
 
+function numericMediaId(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && /^\d+$/.test(value)) return Number(value);
+  return null;
+}
+
+/** Use a populated upload as-is. A bare media id is swapped for the loaded doc. */
+function resolvedUpload(value: unknown, mediaById: Map<string, unknown>): unknown {
+  const id = numericMediaId(value);
+  if (id == null) return value || null;
+  return mediaById.get(String(id)) ?? null;
+}
+
 const fallback: StudioContent = {
   breadcrumbCurrent: studioHero.breadcrumb,
   headingBefore: studioHero.before,
@@ -120,7 +133,7 @@ const fetchStudioPage = cmsCache(
           name?: string;
           projectType?: "hub" | "direct" | null;
           featuredStudy?: { slug?: string; title?: string } | string | number | null;
-          hero?: { image?: unknown; heading?: string; description?: string };
+          hero?: { image?: unknown; heading?: string; subheading?: string };
         } | string | number | null;
         image?: unknown;
         name?: string | null;
@@ -178,6 +191,42 @@ const fetchStudioPage = cmsCache(
       } catch {}
     }
 
+    const mediaIds = new Set<number>();
+    const noteMedia = (value: unknown) => {
+      const id = numericMediaId(value);
+      if (id != null) mediaIds.add(id);
+    };
+    for (const row of rawProjects) {
+      noteMedia(row?.image);
+      const linked =
+        row?.client && typeof row.client === "object" ? row.client : null;
+      const cached =
+        !linked && row?.client != null
+          ? clientsById.get(String(row.client))
+          : null;
+      const heroImage = linked?.hero?.image ?? (cached as { hero?: { image?: unknown } } | null)?.hero?.image;
+      noteMedia(heroImage);
+    }
+    for (const row of doc.people || []) {
+      noteMedia(row?.image);
+      if (row?.member && typeof row.member === "object") noteMedia(row.member.photoOne);
+    }
+
+    const mediaById = new Map<string, unknown>();
+    if (mediaIds.size) {
+      try {
+        const res = await payload.find({
+          collection: "media",
+          where: { id: { in: Array.from(mediaIds) } },
+          limit: mediaIds.size,
+          depth: 0,
+        });
+        for (const media of res.docs) {
+          mediaById.set(String(media.id), media);
+        }
+      } catch {}
+    }
+
     const projects = rawProjects
       .map((row, index) => {
         let linkedClient =
@@ -199,13 +248,16 @@ const fetchStudioPage = cmsCache(
         if (!name) return null;
 
         const image = storedImage(
-          row?.image || linkedClient?.hero?.image,
+          resolvedUpload(row?.image, mediaById) ||
+            resolvedUpload(linkedClient?.hero?.image, mediaById),
           designed?.image || studioProjects[0].image,
         );
 
+        const hero = linkedClient?.hero;
         const body =
           row?.body?.trim() ||
-          (linkedClient?.hero as { description?: string })?.description?.trim() ||
+          hero?.subheading?.trim() ||
+          hero?.heading?.trim() ||
           designed?.body ||
           "";
 
@@ -253,7 +305,8 @@ const fetchStudioPage = cmsCache(
           customHref ||
           (memberSlug ? `/team/${memberSlug}` : designed?.href || "");
         const image = storedImage(
-          row?.image || linked?.photoOne,
+          resolvedUpload(row?.image, mediaById) ||
+            resolvedUpload(linked?.photoOne, mediaById),
           designed?.image || studioTeam.people[0].image,
         );
 

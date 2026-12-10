@@ -131,7 +131,7 @@ export function ContactLeadForm() {
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative z-10 mx-auto flex w-full max-w-[499px] flex-col items-center gap-8 px-5 py-16 lg:absolute lg:top-[calc(396/1374*100%)] lg:left-1/2 lg:w-[min(100%,688px)] lg:max-w-[688px] lg:-translate-x-1/2 lg:gap-11 lg:px-4 lg:py-0"
+      className="relative z-10 mx-auto flex w-full max-w-[499px] flex-col items-center gap-8 px-5 py-16 md:max-w-[688px] frame:absolute frame:top-[calc(396/1374*100%)] frame:left-1/2 frame:w-[min(100%,688px)] frame:max-w-[688px] frame:-translate-x-1/2 frame:gap-11 frame:px-4 frame:py-0"
     >
       <div className="flex flex-col items-center gap-3 text-center">
         <h2 className="max-w-[636px] font-figtree text-[28px] font-medium leading-tight tracking-[-1.5px] text-white sm:text-[36px] sm:leading-none sm:tracking-[-2px] lg:text-[44px]">

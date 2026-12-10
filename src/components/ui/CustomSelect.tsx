@@ -137,7 +137,9 @@ export function CustomSelect({
 
   const baseBorder = invalid
     ? "border-[#cc1010]"
-    : "border-transparent";
+    : open
+      ? "border-[#E8A090]"
+      : "border-transparent";
 
   return (
     <div
@@ -203,8 +205,8 @@ export function CustomSelect({
                 onMouseEnter={() => setHighlightedIndex(idx)}
                 className={`flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-2.5 text-left font-satoshi text-base text-black transition-colors duration-150 ${
                   isSelected || isHighlighted
-                    ? "bg-[#e2ddd6] font-medium"
-                    : "bg-transparent hover:bg-[#e2ddd6]"
+                    ? "bg-[#F6E3D6]"
+                    : "bg-transparent hover:bg-[#F6E3D6]"
                 }`}
               >
                 <span>{option.label}</span>

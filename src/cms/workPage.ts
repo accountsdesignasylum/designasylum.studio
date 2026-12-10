@@ -108,43 +108,43 @@ const fetchWorkPage = cmsCache(
             preloaded,
           });
 
-        const rawOrder = row?.order;
-        const order =
-          typeof rawOrder === "number" && !Number.isNaN(rawOrder)
-            ? rawOrder
-            : typeof rawOrder === "string" && /^\d+/.test(rawOrder)
-              ? parseInt(rawOrder, 10)
-              : index + 1;
+          const rawOrder = row?.order;
+          const order =
+            typeof rawOrder === "number" && !Number.isNaN(rawOrder)
+              ? rawOrder
+              : typeof rawOrder === "string" && /^\d+/.test(rawOrder)
+                ? parseInt(rawOrder, 10)
+                : index + 1;
 
-        return {
-          order,
-          project: {
-            id: `work-${index}`,
-            name,
-            service: row?.service?.trim() || designed?.service || "",
-            image,
-            category,
-            href,
-          },
-        };
-      }),
-    );
+          return {
+            order,
+            project: {
+              id: `work-${index}`,
+              name,
+              service: row?.service?.trim() || designed?.service || "",
+              image,
+              category,
+              href,
+            },
+          };
+        }),
+      );
 
-    const projects = resolved
-      .filter((item): item is NonNullable<typeof item> => Boolean(item))
-      .sort((a, b) => a.order - b.order)
-      .map((item) => item.project);
+      const projects = resolved
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
+        .sort((a, b) => a.order - b.order)
+        .map((item) => item.project);
 
-    return {
-      metaTitle: (doc as Record<string, unknown>).metaTitle ? String((doc as Record<string, unknown>).metaTitle) : null,
-      metaDescription: (doc as Record<string, unknown>).metaDescription ? String((doc as Record<string, unknown>).metaDescription) : null,
-      ogImage: (doc as Record<string, unknown>).ogImage ?? null,
-      noIndex: Boolean((doc as Record<string, unknown>).noIndex),
-      breadcrumbCurrent: text(doc.breadcrumbCurrent, fallback.breadcrumbCurrent),
-      heading: text(doc.heading, fallback.heading),
-      filters: filters.length ? filters : fallback.filters,
-      projects: projects.length ? projects : fallback.projects,
-    };
+      return {
+        metaTitle: (doc as Record<string, unknown>).metaTitle ? String((doc as Record<string, unknown>).metaTitle) : null,
+        metaDescription: (doc as Record<string, unknown>).metaDescription ? String((doc as Record<string, unknown>).metaDescription) : null,
+        ogImage: (doc as Record<string, unknown>).ogImage ?? null,
+        noIndex: Boolean((doc as Record<string, unknown>).noIndex),
+        breadcrumbCurrent: text(doc.breadcrumbCurrent, fallback.breadcrumbCurrent),
+        heading: text(doc.heading, fallback.heading),
+        filters: filters.length ? filters : fallback.filters,
+        projects: projects.length ? projects : fallback.projects,
+      };
 
     } catch (error) {
       console.warn("[cms] work page fallback", error);

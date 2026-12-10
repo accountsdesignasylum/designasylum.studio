@@ -80,7 +80,7 @@ export default async function WhyDesignAsylumPage() {
               {page.intro}
             </p>
           </div>
-          <div className="relative mx-auto mt-10 aspect-[389/220] w-full max-w-[1470px] overflow-hidden bg-black lg:mt-16 lg:aspect-auto lg:h-[831px]">
+          <div className="relative mx-auto mt-10 aspect-[389/220] w-full max-w-[1470px] overflow-hidden bg-black lg:mt-16 lg:aspect-[16/9] lg:h-auto frame:aspect-auto frame:h-[831px]">
             {page.heroImage ? (
               <Image src={page.heroImage} alt="" fill sizes="1470px" className="object-cover" />
             ) : null}
@@ -170,7 +170,7 @@ export default async function WhyDesignAsylumPage() {
         </section>
 
         <section data-nav="dark" className="relative isolate mt-16 bg-white lg:mt-[120px]">
-          <div className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden frame:hidden" aria-hidden="true">
             <div className="absolute bottom-0 left-1/2 h-full w-auto -translate-x-1/2 aspect-[1470/1374]">
               <CtaArtwork />
             </div>
@@ -182,7 +182,7 @@ export default async function WhyDesignAsylumPage() {
               }}
             />
           </div>
-          <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 hidden frame:block" aria-hidden="true">
             <div
               className="absolute inset-x-0 top-0"
               style={{
@@ -199,10 +199,10 @@ export default async function WhyDesignAsylumPage() {
               }}
             />
           </div>
-          <div className="relative z-10 mx-auto aspect-[390/885] w-full max-w-[1470px] lg:aspect-[1470/1029]">
-            <div className="absolute top-[25%] left-1/2 flex w-[min(360px,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-6 text-center lg:top-[calc(404/1029*100%)] lg:w-[545px] lg:translate-y-0 lg:gap-[39px]">
-              <div className="flex w-full flex-col items-center gap-4 lg:w-[822px] lg:gap-6">
-                <h2 className="font-figtree text-[32px] leading-[1.2] font-medium tracking-[-2px] text-white lg:h-[44px] lg:min-h-0 lg:text-[44px] lg:leading-[44px] lg:tracking-[-2px] lg:whitespace-nowrap">
+          <div className="relative z-10 mx-auto aspect-[390/885] w-full max-w-[1470px] frame:aspect-[1470/1029]">
+            <div className="absolute top-[25%] left-1/2 flex w-[min(360px,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-6 text-center md:w-[min(100%,822px)] frame:top-[calc(404/1029*100%)] frame:w-[545px] frame:translate-y-0 frame:gap-[39px]">
+              <div className="flex w-full max-w-[822px] flex-col items-center gap-4 frame:w-[822px] frame:gap-6">
+                <h2 className="font-figtree text-[32px] leading-[1.2] font-medium tracking-[-2px] text-white lg:text-[44px] lg:tracking-[-2px] frame:h-[44px] frame:min-h-0 frame:leading-[44px] frame:whitespace-nowrap">
                   <SplitHeading
                     before={page.rolesBefore}
                     accent={page.rolesAccent}

@@ -78,7 +78,7 @@ export default async function TeamPage() {
         <section className="bg-white px-4 pt-6 pb-[120px] lg:px-[60px] lg:pt-16 lg:pb-[200px]">
           <div className="mx-auto flex w-full max-w-[1038px] flex-col items-center">
             <Breadcrumbs items={[{ label: "Home", href: "/" }]} current={page.breadcrumbCurrent} />
-            <div className="mt-8 flex max-w-[338px] flex-col items-center gap-2 text-center lg:mt-16 lg:max-w-[808px] lg:gap-5">
+            <div className="mt-8 flex max-w-[338px] flex-col items-center gap-2 text-center md:max-w-[640px] lg:mt-16 lg:max-w-[808px] lg:gap-5">
               <h1 className="font-figtree text-[32px] leading-[1.2] font-normal tracking-[-2px] text-black lg:text-[44px] lg:leading-none lg:tracking-[-2.0865px]">
                 {page.heading}
               </h1>

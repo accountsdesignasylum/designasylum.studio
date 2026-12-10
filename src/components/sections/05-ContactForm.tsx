@@ -12,7 +12,7 @@ export function ContactForm() {
   return (
     <section
       id="contact"
-      className="relative z-0 w-full scroll-mt-[100px] overflow-hidden bg-white max-lg:-mt-24 max-lg:bg-transparent max-lg:pt-24"
+      className="relative z-0 w-full scroll-mt-[100px] overflow-hidden bg-white max-[1469px]:-mt-24 max-[1469px]:bg-transparent max-[1469px]:pt-24"
     >
       {/*
         Mobile-only continuous background (no aspect trap).
@@ -21,7 +21,7 @@ export function ContactForm() {
         under Services are near-white (no hard seam). BOTTOM: unchanged.
         Desktop layers below are untouched.
       */}
-      <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 frame:hidden" aria-hidden="true">
         <div className="absolute inset-x-0 -top-[20%] h-[75%]">
           <Image
             src="/assets/images/contact-form-bg-top-mobile.png"
@@ -52,10 +52,10 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1470px] lg:aspect-[1470/1374]">
+      <div className="relative mx-auto w-full max-w-[1470px] frame:aspect-[1470/1374]">
         {/* Desktop backgrounds — original aspect geometry */}
         <div
-          className="absolute inset-x-0 top-0 hidden aspect-[1470/839] overflow-hidden lg:block"
+          className="absolute inset-x-0 top-0 hidden aspect-[1470/839] overflow-hidden frame:block"
           aria-hidden="true"
         >
           <Image
@@ -68,7 +68,7 @@ export function ContactForm() {
         </div>
 
         <div
-          className="absolute inset-x-0 top-[calc(604/1374*100%)] hidden aspect-[1470/770] overflow-hidden lg:block"
+          className="absolute inset-x-0 top-[calc(604/1374*100%)] hidden aspect-[1470/770] overflow-hidden frame:block"
           aria-hidden="true"
         >
           <Image

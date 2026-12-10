@@ -91,45 +91,45 @@ const fetchClientsIndex = cmsCache(
             preloaded,
           });
 
-        const rawOrder = row?.order;
-        const order =
-          typeof rawOrder === "number" && !Number.isNaN(rawOrder)
-            ? rawOrder
-            : typeof rawOrder === "string" && /^\d+/.test(rawOrder)
-              ? parseInt(rawOrder, 10)
-              : index + 1;
+          const rawOrder = row?.order;
+          const order =
+            typeof rawOrder === "number" && !Number.isNaN(rawOrder)
+              ? rawOrder
+              : typeof rawOrder === "string" && /^\d+/.test(rawOrder)
+                ? parseInt(rawOrder, 10)
+                : index + 1;
 
-        return {
-          order,
-          card: {
-            id: `client-card-${index}`,
-            name,
-            service: row?.service?.trim() || designed?.service || "",
-            image,
-            href,
-          },
-        };
-      }),
-    );
+          return {
+            order,
+            card: {
+              id: `client-card-${index}`,
+              name,
+              service: row?.service?.trim() || designed?.service || "",
+              image,
+              href,
+            },
+          };
+        }),
+      );
 
-    const cards = resolved
-      .filter((item): item is NonNullable<typeof item> => Boolean(item))
-      .sort((a, b) => a.order - b.order)
-      .map((item) => item.card);
+      const cards = resolved
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
+        .sort((a, b) => a.order - b.order)
+        .map((item) => item.card);
 
-    return {
-      metaTitle: doc.metaTitle ? String(doc.metaTitle) : null,
-      metaDescription: doc.metaDescription ? String(doc.metaDescription) : null,
-      ogImage: doc.ogImage ?? null,
-      noIndex: Boolean(doc.noIndex),
-      breadcrumbCurrent: text(doc.breadcrumbCurrent, fallback.breadcrumbCurrent),
-      heading: text(doc.heading, fallback.heading),
-      cards: cards.length ? cards : fallback.cards,
-    };
-  } catch (error) {
-    console.warn("[cms] clients page fallback", error);
-    return fallback;
-  }
+      return {
+        metaTitle: doc.metaTitle ? String(doc.metaTitle) : null,
+        metaDescription: doc.metaDescription ? String(doc.metaDescription) : null,
+        ogImage: doc.ogImage ?? null,
+        noIndex: Boolean(doc.noIndex),
+        breadcrumbCurrent: text(doc.breadcrumbCurrent, fallback.breadcrumbCurrent),
+        heading: text(doc.heading, fallback.heading),
+        cards: cards.length ? cards : fallback.cards,
+      };
+    } catch (error) {
+      console.warn("[cms] clients page fallback", error);
+      return fallback;
+    }
   },
   ["clients-index"],
   [CMS_CACHE_TAGS.clients],

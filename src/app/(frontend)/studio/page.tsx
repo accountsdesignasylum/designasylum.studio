@@ -65,7 +65,7 @@ export default async function StudioPage() {
             width={1470}
             height={831}
             priority
-            className="aspect-[390/220] h-auto w-full object-cover lg:aspect-auto lg:h-[831px]"
+            className="aspect-[390/220] h-auto w-full object-cover lg:aspect-[16/9] lg:h-auto frame:aspect-auto frame:h-[831px]"
             sizes="(max-width: 1023px) 100vw, 1470px"
           />
         </section>
@@ -73,8 +73,8 @@ export default async function StudioPage() {
         <section className="px-4 py-16 lg:px-8 lg:py-[120px]">
           <div className="mx-auto grid w-full max-w-[1406px] grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
             <StudioPortrait src={page.portrait} isVideo={page.portraitIsVideo} />
-            <div className="relative flex min-h-0 flex-col items-center justify-center gap-8 rounded-2xl bg-[#f2f2f3] px-4 py-6 text-center lg:h-[832px] lg:justify-center lg:gap-0 lg:overflow-hidden lg:rounded-3xl lg:px-10 lg:py-0">
-              <div className="flex w-full flex-wrap justify-center gap-3 lg:absolute lg:top-[46px] lg:left-1/2 lg:w-[518px] lg:-translate-x-1/2">
+            <div className="relative flex min-h-0 flex-col items-center justify-center gap-8 rounded-2xl bg-[#f2f2f3] px-4 py-6 text-center lg:justify-center lg:rounded-3xl lg:px-10 frame:h-[832px] frame:gap-0 frame:overflow-hidden frame:py-0">
+              <div className="flex w-full flex-wrap justify-center gap-3 frame:absolute frame:top-[46px] frame:left-1/2 frame:w-[518px] frame:-translate-x-1/2">
                 {page.chips.map((chip) => (
                   <span
                     key={`${chip.label}-${chip.value}`}
@@ -85,10 +85,10 @@ export default async function StudioPage() {
                   </span>
                 ))}
               </div>
-              <p className="max-w-[304px] font-figtree text-[24px] leading-[1.2] font-normal tracking-[-0.78px] text-black lg:max-w-[489px] lg:text-[38px] lg:leading-[45px] lg:tracking-[-1.5px]">
+              <p className="max-w-[304px] font-figtree text-[24px] leading-[1.2] font-normal tracking-[-0.78px] text-black md:max-w-[520px] lg:max-w-[489px] lg:text-[38px] lg:leading-[45px] lg:tracking-[-1.5px]">
                 {page.quote}
               </p>
-              <div className="flex flex-col items-center gap-1 lg:absolute lg:bottom-12">
+              <div className="flex flex-col items-center gap-1 frame:absolute frame:bottom-12">
                 <p className="font-figtree text-[20px] leading-[1.2] font-normal tracking-[-1.5px] text-black lg:text-[24px]">
                   {page.quoteName}
                 </p>
