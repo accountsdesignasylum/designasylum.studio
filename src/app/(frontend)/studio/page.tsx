@@ -109,14 +109,16 @@ export default async function StudioPage() {
             {page.projects.map((project) => (
               <li key={project.id} className="border-b border-black/30 py-10 lg:py-14">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-[60px]">
-                  <Image
-                    src={project.image}
-                    alt={project.alt}
-                    width={496}
-                    height={279}
-                    className="aspect-[358/201] h-auto w-full object-cover lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0"
-                    sizes="(max-width: 1023px) 100vw, 496px"
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.alt}
+                      width={496}
+                      height={279}
+                      className="aspect-[358/201] h-auto w-full object-cover lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0"
+                      sizes="(max-width: 1023px) 100vw, 496px"
+                    />
+                  ) : null}
                   <div className="flex flex-1 flex-col gap-6 lg:h-[279px] lg:flex-row lg:items-start lg:justify-between">
                     <p className="font-figtree text-[32px] leading-none font-normal tracking-[-1.5px] text-black lg:text-[38px] lg:leading-[45px]">
                       {project.name}
@@ -189,7 +191,9 @@ export default async function StudioPage() {
               {page.people.map((person) => {
                 const chip = (
                   <>
-                    <Image src={person.image} alt="" width={24} height={24} className="size-6 rounded object-cover" />
+                    {person.image ? (
+                      <Image src={person.image} alt="" width={24} height={24} className="size-6 rounded object-cover" />
+                    ) : null}
                     <span className="font-figtree text-[18px] leading-[40px] tracking-[-0.8px] text-black lg:text-[20px] lg:leading-[45px] lg:tracking-[-1.5px]">
                       {person.name}
                     </span>

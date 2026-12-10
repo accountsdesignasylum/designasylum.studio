@@ -4,7 +4,7 @@ import { CMS_CACHE_TAGS } from "@/cms/revalidate";
 import { getPayloadClient } from "@/cms/getPayload";
 import { isVideoMedia, isVideoSrc } from "@/cms/media";
 import { storedImage } from "@/cms/storedImage";
-import { resolvedClientHref } from "@/cms/urls";
+import { relatedId, resolvedClientHref } from "@/cms/urls";
 import {
   studioFit,
   studioHero,
@@ -74,6 +74,42 @@ function resolvedUpload(value: unknown, mediaById: Map<string, unknown>): unknow
   const id = numericMediaId(value);
   if (id == null) return value || null;
   return mediaById.get(String(id)) ?? null;
+}
+
+function relationNumber(value: unknown): number | null {
+  const id = relatedId(value as Parameters<typeof relatedId>[0]);
+  const num = typeof id === "number" ? id : Number(id);
+  return Number.isFinite(num) ? num : null;
+}
+
+type StudyHero = {
+  layout?: string | null;
+  heading?: string | null;
+  image?: { image?: unknown } | null;
+  left?: { image?: unknown } | null;
+};
+
+function frameUpload(frame: { image?: unknown } | unknown): unknown {
+  if (frame && typeof frame === "object" && "image" in frame) {
+    return (frame as { image?: unknown }).image ?? null;
+  }
+  return frame ?? null;
+}
+
+/** Full hero uses the single frame. Split hero uses the left frame. */
+function studyHeroImage(hero: StudyHero | null | undefined): unknown {
+  if (!hero) return null;
+  const full = frameUpload(hero.image);
+  const left = frameUpload(hero.left);
+  if (hero.layout === "split") return left || full || null;
+  return full || left || null;
+}
+
+/** A URL when the upload can be served. Empty when it cannot, so callers can try the next source. */
+function uploadSrc(value: unknown, mediaById: Map<string, unknown>): string {
+  const resolved = resolvedUpload(value, mediaById);
+  if (!resolved) return "";
+  return storedImage(resolved, "");
 }
 
 const fallback: StudioContent = {
@@ -191,25 +227,105 @@ const fetchStudioPage = cmsCache(
       } catch {}
     }
 
+    type ClientDoc = {
+      id?: string | number;
+      slug?: string;
+      name?: string;
+      projectType?: "hub" | "direct" | null;
+      featuredStudy?: { slug?: string; title?: string; id?: string | number } | string | number | null;
+      hero?: { image?: unknown; heading?: string; subheading?: string };
+    };
+
+    function clientFromRow(
+      row: (typeof rawProjects)[number],
+    ): ClientDoc | null {
+      if (row?.client && typeof row.client === "object") return row.client;
+      if (row?.client == null) return null;
+      return (clientsById.get(String(row.client)) as ClientDoc | undefined) ?? null;
+    }
+
+    const studyIds = new Set<number>();
+    for (const row of rawProjects) {
+      const studyId = relationNumber(clientFromRow(row)?.featuredStudy);
+      if (studyId != null) studyIds.add(studyId);
+    }
+
+    const studiesById = new Map<string, { heading: string; image: unknown }>();
+    if (studyIds.size) {
+      try {
+        const res = await payload.find({
+          collection: "case-studies",
+          where: { id: { in: Array.from(studyIds) } },
+          limit: studyIds.size,
+          depth: 0,
+        });
+        for (const study of res.docs) {
+          const hero = (study as { hero?: StudyHero }).hero;
+          studiesById.set(String(study.id), {
+            heading: hero?.heading?.trim() || "",
+            image: studyHeroImage(hero),
+          });
+        }
+      } catch {}
+    }
+
+    const memberIds = new Set<number>();
+    for (const row of doc.people || []) {
+      if (row?.member != null && typeof row.member !== "object") {
+        const id = numericMediaId(row.member);
+        if (id != null) memberIds.add(id);
+      }
+    }
+
+    const membersById = new Map<
+      string,
+      { name?: string; slug?: string; photoOne?: unknown }
+    >();
+    if (memberIds.size) {
+      try {
+        const res = await payload.find({
+          collection: "team-members",
+          where: { id: { in: Array.from(memberIds) } },
+          limit: memberIds.size,
+          depth: 0,
+        });
+        for (const member of res.docs) {
+          const docMember = member as {
+            id: string | number;
+            name?: string | null;
+            slug?: string | null;
+            photoOne?: unknown;
+          };
+          membersById.set(String(docMember.id), {
+            name: docMember.name?.trim() || "",
+            slug: docMember.slug?.trim() || "",
+            photoOne: docMember.photoOne,
+          });
+        }
+      } catch {}
+    }
+
     const mediaIds = new Set<number>();
     const noteMedia = (value: unknown) => {
       const id = numericMediaId(value);
       if (id != null) mediaIds.add(id);
+      if (value && typeof value === "object" && "image" in value) {
+        noteMedia((value as { image?: unknown }).image);
+      }
     };
     for (const row of rawProjects) {
       noteMedia(row?.image);
-      const linked =
-        row?.client && typeof row.client === "object" ? row.client : null;
-      const cached =
-        !linked && row?.client != null
-          ? clientsById.get(String(row.client))
-          : null;
-      const heroImage = linked?.hero?.image ?? (cached as { hero?: { image?: unknown } } | null)?.hero?.image;
-      noteMedia(heroImage);
+      const linked = clientFromRow(row);
+      noteMedia(linked?.hero?.image);
+      const studyId = relationNumber(linked?.featuredStudy);
+      if (studyId != null) noteMedia(studiesById.get(String(studyId))?.image);
     }
     for (const row of doc.people || []) {
       noteMedia(row?.image);
       if (row?.member && typeof row.member === "object") noteMedia(row.member.photoOne);
+      if (row?.member != null && typeof row.member !== "object") {
+        noteMedia(membersById.get(String(row.member))?.photoOne);
+      }
     }
 
     const mediaById = new Map<string, unknown>();
@@ -229,37 +345,38 @@ const fetchStudioPage = cmsCache(
 
     const projects = rawProjects
       .map((row, index) => {
-        let linkedClient =
-          row?.client && typeof row.client === "object" ? row.client : null;
-
-        if (!linkedClient && row?.client) {
-          const clientId =
-            typeof row.client === "object" && "id" in row.client
-              ? (row.client as { id?: unknown }).id
-              : row.client;
-          if (clientId != null) {
-            const cached = clientsById.get(String(clientId));
-            if (cached) linkedClient = cached as unknown as typeof linkedClient;
-          }
-        }
+        const linkedClient = clientFromRow(row);
 
         const designed = fallback.projects[index];
         const name = row?.name?.trim() || linkedClient?.name?.trim() || designed?.name || "";
         if (!name) return null;
 
-        const image = storedImage(
-          resolvedUpload(row?.image, mediaById) ||
-            resolvedUpload(linkedClient?.hero?.image, mediaById),
-          designed?.image || studioProjects[0].image,
-        );
+        const studyId = relationNumber(linkedClient?.featuredStudy);
+        const study = studyId != null ? studiesById.get(String(studyId)) : undefined;
+        const designedImage = designed?.image || studioProjects[0].image;
+        const rowImage = uploadSrc(row?.image, mediaById);
+        const heroImage = uploadSrc(linkedClient?.hero?.image, mediaById);
+        const studyImage = uploadSrc(study?.image, mediaById);
+        const image = linkedClient
+          ? rowImage || heroImage || studyImage
+          : rowImage || storedImage(row?.image, designedImage);
 
         const hero = linkedClient?.hero;
-        const body =
-          row?.body?.trim() ||
+        const clientName = linkedClient?.name?.trim() || "";
+        const typedBody = row?.body?.trim() || "";
+        const typedIsName =
+          Boolean(clientName) &&
+          typedBody.localeCompare(clientName, undefined, { sensitivity: "accent" }) === 0;
+        const heroLine =
           hero?.subheading?.trim() ||
           hero?.heading?.trim() ||
-          designed?.body ||
+          study?.heading ||
           "";
+        const body = linkedClient
+          ? typedBody && !typedIsName
+            ? typedBody
+            : heroLine
+          : typedBody || designed?.body || "";
 
         let href = "";
         if (linkedClient) {
@@ -293,22 +410,21 @@ const fetchStudioPage = cmsCache(
     };
 
     const people = (doc.people || [])
-      .map((row, index) => {
+      .map((row) => {
         const linked =
-          row?.member && typeof row.member === "object" ? row.member : null;
-        const name = row?.name?.trim() || linked?.name?.trim() || "";
+          row?.member && typeof row.member === "object"
+            ? row.member
+            : row?.member != null
+              ? membersById.get(String(row.member)) ?? null
+              : null;
+        if (!linked) return null;
+        const name = row?.name?.trim() || linked.name?.trim() || "";
         if (!name) return null;
-        const designed = fallback.people[index];
         const customHref = row?.href?.trim();
-        const memberSlug = linked?.slug ? linked.slug.replace(/^\/+|\/+$/g, "").trim() : "";
-        const href =
-          customHref ||
-          (memberSlug ? `/team/${memberSlug}` : designed?.href || "");
-        const image = storedImage(
-          resolvedUpload(row?.image, mediaById) ||
-            resolvedUpload(linked?.photoOne, mediaById),
-          designed?.image || studioTeam.people[0].image,
-        );
+        const memberSlug = linked.slug ? linked.slug.replace(/^\/+|\/+$/g, "").trim() : "";
+        const href = customHref || (memberSlug ? `/team/${memberSlug}` : "");
+        const image =
+          uploadSrc(row?.image, mediaById) || uploadSrc(linked.photoOne, mediaById);
 
         return {
           name,
@@ -353,7 +469,7 @@ const fetchStudioPage = cmsCache(
       missCards: captions(doc.missCards, fallback.missCards),
       teamBefore: text(doc.teamBefore, fallback.teamBefore),
       teamAccent: text(doc.teamAccent, fallback.teamAccent),
-      people: people.length ? people : fallback.people,
+      people,
     };
     } catch (error) {
       console.warn("[cms] studio page fallback", error);
