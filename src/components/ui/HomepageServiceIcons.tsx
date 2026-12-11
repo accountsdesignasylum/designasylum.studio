@@ -1,12 +1,41 @@
 /**
  * Homepage Services card marks.
- * Traced from the Figma dot icons (black dots only; construction grid omitted).
+ * Black symbol dots sit on a shared 16×16 light field.
  * Shared 689 viewBox so every mark keeps the same padding. CSS sets the rendered size.
  */
 
 import type { SVGProps } from "react";
 
 type Dot = readonly [cx: number, cy: number, r: number];
+
+const GRID_START = 74.5;
+const GRID_STEP = 36;
+const GRID_COUNT = 16;
+const FIELD_RADIUS = 4;
+
+function fieldDots(dots: readonly Dot[]): Dot[] {
+  const occupied = new Set<string>();
+  for (const [cx, cy] of dots) {
+    const col = Math.round((cx - GRID_START) / GRID_STEP);
+    const row = Math.round((cy - GRID_START) / GRID_STEP);
+    if (col >= 0 && col < GRID_COUNT && row >= 0 && row < GRID_COUNT) {
+      occupied.add(`${col}-${row}`);
+    }
+  }
+
+  const field: Dot[] = [];
+  for (let row = 0; row < GRID_COUNT; row++) {
+    for (let col = 0; col < GRID_COUNT; col++) {
+      if (occupied.has(`${col}-${row}`)) continue;
+      field.push([
+        GRID_START + col * GRID_STEP,
+        GRID_START + row * GRID_STEP,
+        FIELD_RADIUS,
+      ]);
+    }
+  }
+  return field;
+}
 
 function DotMark({
   dots,
@@ -20,6 +49,9 @@ function DotMark({
       aria-hidden="true"
       {...props}
     >
+      {fieldDots(dots).map(([cx, cy, r]) => (
+        <circle key={`field-${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="#FFFFFF" />
+      ))}
       {dots.map(([cx, cy, r]) => (
         <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
       ))}

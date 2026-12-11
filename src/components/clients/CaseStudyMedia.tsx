@@ -34,8 +34,8 @@ const cell =
   "relative w-full overflow-hidden rounded-[13.98px] bg-transparent transform-gpu isolate";
 
 /**
- * Desktop frame is 1316×740, shifted up 19px and left 2px.
- * Complete fills that frame. Two columns are 648×702 with 16px between them.
+ * Desktop frame fills the padded column and sits 19px higher.
+ * Complete fills that frame. Two columns share it, 702px tall with 16px between them.
  */
 export function CaseStudyMediaFrame({
   frame,
@@ -44,22 +44,22 @@ export function CaseStudyMediaFrame({
   frame: CaseStudyMediaFrame;
   priority?: boolean;
 }) {
-  const shell = "w-full lg:-mt-[19px] lg:-ml-[2px] lg:w-[1316px]";
+  const shell = "w-full lg:-mt-[19px]";
 
   if (frame.layout === "split") {
     return (
       <div className={shell}>
-        <div className="flex w-full flex-col gap-4 lg:h-[740px] lg:flex-row lg:items-center lg:justify-center lg:gap-[16px]">
+        <div className="flex w-full flex-col gap-4 lg:h-[740px] lg:flex-row lg:items-center lg:gap-[16px]">
           {[frame.left, frame.right].map((side, index) => (
             <div
               key={index}
-              className={`${cell} aspect-[648/702] lg:h-[702px] lg:w-[648px] lg:shrink-0`}
+              className={`${cell} aspect-[648/702] lg:aspect-auto lg:h-[702px] lg:min-w-0 lg:flex-1`}
             >
               {side ? (
                 <CaseStudyMedia
                   src={side.src}
                   alt={side.alt}
-                  sizes="(min-width: 1024px) 648px, 100vw"
+                  sizes="(min-width: 1024px) min(667px, calc((100vw - 136px) / 2)), 100vw"
                 />
               ) : null}
             </div>
@@ -76,7 +76,7 @@ export function CaseStudyMediaFrame({
           src={frame.image.src}
           alt={frame.image.alt}
           priority={priority}
-          sizes="(min-width: 1024px) 1316px, 100vw"
+          sizes="(min-width: 1024px) min(1350px, calc(100vw - 120px)), 100vw"
           autoFit
         />
       </div>
