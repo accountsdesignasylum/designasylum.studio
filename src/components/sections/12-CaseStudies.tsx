@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PillButton } from "@/components/ui/PillButton";
 import { SectionHeading, Accent } from "@/components/ui/SectionHeading";
-import { getHomepageCaseStudies } from "@/cms/content";
+import { getHomepageCaseStudies, getHomepageIndustriesPhoto } from "@/cms/content";
 import type { CaseStudy } from "@/data/caseStudies";
 
 function displayListNumber(value: string) {
@@ -60,6 +60,7 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
  */
 export async function CaseStudies() {
   const caseStudies = await getHomepageCaseStudies();
+  const industriesPhoto = await getHomepageIndustriesPhoto();
 
   return (
     <section className="bg-white px-5 py-16 sm:px-6 sm:py-20 lg:px-[60px]">
@@ -72,8 +73,8 @@ export async function CaseStudies() {
         <div className="w-full lg:sticky lg:top-[100px] lg:self-start">
           <div className="relative aspect-[485/539] w-full overflow-hidden frame:-ml-[0.1px] frame:h-[539px] frame:w-[485px]">
             <Image
-              src="/assets/images/case-study-flower.png"
-              alt="Black-and-white sculptural flower form"
+              src={industriesPhoto.src}
+              alt={industriesPhoto.alt}
               fill
               className="object-cover"
               sizes="(min-width: 1024px) 485px, 100vw"

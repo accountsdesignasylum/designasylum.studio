@@ -50,7 +50,7 @@ function DotMark({
       {...props}
     >
       {fieldDots(dots).map(([cx, cy, r]) => (
-        <circle key={`field-${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="#FFFFFF" />
+        <circle key={`field-${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="#C0BCBC" />
       ))}
       {dots.map(([cx, cy, r]) => (
         <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />

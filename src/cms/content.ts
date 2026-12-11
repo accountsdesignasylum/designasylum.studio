@@ -1090,6 +1090,38 @@ const fetchHomepageCaseStudies = cmsCache(
 
 export const getHomepageCaseStudies = cache(async () => fetchHomepageCaseStudies());
 
+const fallbackIndustriesPhoto = {
+  src: "/assets/images/case-study-flower.png",
+  alt: "Black-and-white sculptural flower form",
+};
+
+const fetchHomepageIndustriesPhoto = cmsCache(
+  async (): Promise<{ src: string; alt: string }> => {
+    const payload = await getPayloadClient();
+    if (!payload) return fallbackIndustriesPhoto;
+
+    try {
+      const doc = (await payload.findGlobal({
+        slug: "homepage-industries" as never,
+        depth: 1,
+      })) as unknown as { image?: unknown; alt?: string | null };
+      const src = safeMediaUrl(doc?.image);
+      if (!src) return fallbackIndustriesPhoto;
+      return {
+        src,
+        alt: doc?.alt?.trim() || resolveMediaAlt(doc?.image) || fallbackIndustriesPhoto.alt,
+      };
+    } catch (error) {
+      console.warn("[cms] homepage industries photo fallback", error);
+      return fallbackIndustriesPhoto;
+    }
+  },
+  ["homepage-industries"],
+  [CMS_CACHE_TAGS.home],
+);
+
+export const getHomepageIndustriesPhoto = cache(async () => fetchHomepageIndustriesPhoto());
+
 const fetchTestimonials = cmsCache(
   async (): Promise<Testimonial[]> => {
     const payload = await getPayloadClient();

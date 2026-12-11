@@ -135,6 +135,7 @@ export interface Config {
     'studio-page': StudioPage;
     'team-page': TeamPage;
     'clients-grid': ClientsGrid;
+    'homepage-industries': HomepageIndustry;
   };
   globalsSelect: {
     'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
@@ -148,6 +149,7 @@ export interface Config {
     'studio-page': StudioPageSelect<false> | StudioPageSelect<true>;
     'team-page': TeamPageSelect<false> | TeamPageSelect<true>;
     'clients-grid': ClientsGridSelect<false> | ClientsGridSelect<true>;
+    'homepage-industries': HomepageIndustriesSelect<false> | HomepageIndustriesSelect<true>;
   };
   locale: null;
   widgets: {
@@ -4931,6 +4933,23 @@ export interface ClientsGrid {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-industries".
+ */
+export interface HomepageIndustry {
+  id: number;
+  /**
+   * Left photo in “Worked with companies from a stubbornly diverse set of industries”. Leave empty to keep the current flower.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Short description for screen readers. Leave empty to use the media alt, or the current flower description.
+   */
+  alt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-footer_select".
  */
 export interface SiteFooterSelect<T extends boolean = true> {
@@ -5429,6 +5448,17 @@ export interface ClientsGridSelect<T extends boolean = true> {
         customDescription?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-industries_select".
+ */
+export interface HomepageIndustriesSelect<T extends boolean = true> {
+  image?: T;
+  alt?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

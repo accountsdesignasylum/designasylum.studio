@@ -87,13 +87,13 @@ export async function PortfolioGrid() {
     <section className="bg-white px-5 py-14 sm:px-6 sm:py-20 lg:px-[60px]">
       <div className="mx-auto flex h-auto w-full max-w-[1350px] flex-col gap-10 sm:gap-16 lg:min-h-[1613px] lg:gap-10">
         <div className="flex min-h-0 w-full flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[23px]">
-          <div className="flex max-w-[640px] flex-col gap-5 lg:gap-[23px]">
+          <div className="flex max-w-[640px] flex-col gap-5 lg:max-w-[808px] lg:gap-[23px]">
             <SectionHeading className="text-[28px] font-medium leading-[1.15] tracking-[-0.8px] text-ink sm:text-[36px] lg:text-[40px] lg:tracking-[-1px]">
               Design Asylum&apos;s <Accent>strategic</Accent>
               <br />
               branding projects
             </SectionHeading>
-            <p className="font-satoshi text-[15px] leading-snug text-muted sm:text-base">
+            <p className="font-satoshi text-[15px] leading-snug text-muted sm:text-base lg:w-[808px] lg:text-[20px] lg:font-normal lg:leading-none lg:tracking-[-0.005em] lg:text-black/78">
               The value of branding isn&rsquo;t how a thing looks or sounds.
               It&rsquo;s the story, confidence and clarity you unearth in the
               process, the part that makes your: audience say &ldquo;yes,

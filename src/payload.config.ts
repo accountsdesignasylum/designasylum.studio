@@ -41,6 +41,7 @@ import { ClientsIndex } from "./globals/ClientsIndex";
 import { StudioPage } from "./globals/StudioPage";
 import { TeamPage } from "./globals/TeamPage";
 import { ClientsGridGlobal } from "./globals/ClientsGrid";
+import { HomepageIndustries } from "./globals/HomepageIndustries";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -160,6 +161,7 @@ export default buildConfig({
     StudioPage,
     TeamPage,
     ClientsGridGlobal,
+    HomepageIndustries,
   ].map(withGlobalRevalidation),
   editor: lexicalEditor(),
   secret: resolvePayloadSecret(),
