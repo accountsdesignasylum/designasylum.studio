@@ -1,9 +1,28 @@
 import Image from "next/image";
+import { homepageServiceIcons } from "@/components/ui/HomepageServiceIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceStackIcon } from "@/components/ui/ServiceIcons";
 import { services, type Service } from "@/data/services";
 
-function ServiceIcon({ service }: { service: Service }) {
+function ServiceIcon({
+  service,
+  variant,
+}: {
+  service: Service;
+  variant: "default" | "plain";
+}) {
+  // Homepage only. Client hubs keep the previous marks.
+  if (
+    variant === "default" &&
+    service.name in homepageServiceIcons
+  ) {
+    const Icon =
+      homepageServiceIcons[service.name as keyof typeof homepageServiceIcons];
+    return (
+      <Icon className="size-9 shrink-0 text-black sm:size-11 lg:size-[56px]" />
+    );
+  }
+
   // Figma: most services use the 3-stack isometric square.
   // Website development uses the Carbon development mark (57×57 export).
   if (service.icon === "grid") {
@@ -24,11 +43,17 @@ function ServiceIcon({ service }: { service: Service }) {
   );
 }
 
-function ServiceCard({ service }: { service: Service }) {
+function ServiceCard({
+  service,
+  variant,
+}: {
+  service: Service;
+  variant: "default" | "plain";
+}) {
   // Desktop: 294×300. Mobile: fluid card in 2-col grid.
   return (
     <div className="flex h-auto min-h-[180px] w-full max-w-[294px] flex-col justify-between gap-6 rounded-lg border border-black/10 bg-[#D5D5D533] p-4 sm:min-h-[220px] sm:p-5 lg:h-[300px] lg:gap-0 lg:p-[24.5px]">
-      <ServiceIcon service={service} />
+      <ServiceIcon service={service} variant={variant} />
       <div className="flex flex-col gap-1">
         <h3 className="font-figtree text-[22px] font-normal leading-[1.2] tracking-[-0.8px] text-black sm:text-[28px] lg:text-[36px] lg:leading-[45.21px] lg:tracking-[-1.51px]">
           {service.name}
@@ -77,7 +102,7 @@ export function Services({
         {/* Mobile: 2×3. Tablet: 3×2. Desktop: 930×624 3×2 */}
         <div className="grid w-full max-w-[930px] grid-cols-2 justify-items-center gap-3 sm:gap-4 md:grid-cols-3 lg:justify-items-start lg:gap-6 frame:h-[624px] frame:w-[930px]">
           {services.map((service) => (
-            <ServiceCard key={service.name} service={service} />
+            <ServiceCard key={service.name} service={service} variant={variant} />
           ))}
         </div>
       </div>
