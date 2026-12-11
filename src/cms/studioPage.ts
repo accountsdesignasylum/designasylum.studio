@@ -256,12 +256,18 @@ const fetchStudioPage = cmsCache(
       }
     }
 
-    type StudyText = { heading: string; title: string };
+    type StudySource = {
+      hero?: StudyHero;
+      title?: string | null;
+      details?: { quote?: string | null } | null;
+    };
+    type StudyText = { heading: string; title: string; quote: string };
 
-    function studyText(study: { hero?: StudyHero; title?: string | null }): StudyText {
+    function studyText(study: StudySource): StudyText {
       return {
         heading: study.hero?.heading?.trim() || "",
         title: study.title?.trim() || "",
+        quote: study.details?.quote?.trim() || "",
       };
     }
 
@@ -277,7 +283,7 @@ const fetchStudioPage = cmsCache(
         for (const study of res.docs) {
           const hero = (study as { hero?: StudyHero }).hero;
           studiesById.set(String(study.id), {
-            ...studyText(study as { hero?: StudyHero; title?: string | null }),
+            ...studyText(study as StudySource),
             image: studyHeroImage(hero),
           });
         }
@@ -298,7 +304,7 @@ const fetchStudioPage = cmsCache(
           if (clientId == null || studiesByClientId.has(String(clientId))) continue;
           studiesByClientId.set(
             String(clientId),
-            studyText(study as { hero?: StudyHero; title?: string | null }),
+            studyText(study as StudySource),
           );
         }
       } catch {}
@@ -396,7 +402,6 @@ const fetchStudioPage = cmsCache(
           ? rowImage || heroImage || studyImage
           : rowImage || storedImage(row?.image, designedImage);
 
-        const hero = linkedClient?.hero;
         const clientName = linkedClient?.name?.trim() || "";
         const typedBody = row?.body?.trim() || "";
         const typedIsName =
@@ -406,11 +411,7 @@ const fetchStudioPage = cmsCache(
         const textStudy =
           study ??
           (clientId != null ? studiesByClientId.get(String(clientId)) : undefined);
-        const heroLine =
-          hero?.heading?.trim() ||
-          textStudy?.heading ||
-          textStudy?.title ||
-          "";
+        const heroLine = textStudy?.quote || "";
         const body = linkedClient
           ? typedBody && !typedIsName
             ? typedBody
