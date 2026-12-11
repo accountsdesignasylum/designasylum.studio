@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { benefitIcons } from "@/components/ui/BenefitIcons";
 import { activeSnapIndex, scrollToSnap, ScrollDots } from "@/components/ui/ScrollDots";
 
 export function BenefitCarousel({
@@ -21,20 +22,29 @@ export function BenefitCarousel({
         }}
         className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] lg:grid lg:grid-cols-2 lg:overflow-visible [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((item, index) => (
+        {items.map((item, index) => {
+          const Icon =
+            item.title in benefitIcons
+              ? benefitIcons[item.title as keyof typeof benefitIcons]
+              : null;
+          return (
           <li
             key={item.title}
             className="w-[280px] shrink-0 snap-start border-l border-black/30 px-4 lg:w-auto"
             style={{ gridColumn: index % 2 === 0 ? 1 : 2, gridRow: index + 1 }}
           >
             <article className="flex flex-col gap-[73px] py-2 lg:gap-16 lg:py-6">
-              <Image
-                src="/assets/images/why-design-asylum/benefit-icon.svg"
-                alt=""
-                width={64}
-                height={64}
-                className="size-12 lg:size-16"
-              />
+              {Icon ? (
+                <Icon className="size-12 shrink-0 text-black sm:size-14 lg:size-16" />
+              ) : (
+                <Image
+                  src="/assets/images/why-design-asylum/benefit-icon.svg"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="size-12 shrink-0 lg:size-16"
+                />
+              )}
               <div className="flex flex-col gap-3">
                 <h3 className="font-figtree text-[24px] leading-[1.2] font-normal tracking-[-1.5px] text-[#1f1f1f] lg:text-[32px]">
                   {item.title}
@@ -45,7 +55,8 @@ export function BenefitCarousel({
               </div>
             </article>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <ScrollDots
         count={items.length}
