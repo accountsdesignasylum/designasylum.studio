@@ -3,7 +3,7 @@ import type { GlobalConfig } from "payload";
 /** Left photo on the homepage industries list. Empty keeps the designed flower. */
 export const HomepageIndustries: GlobalConfig = {
   slug: "homepage-industries",
-  label: "Homepage industries photo",
+  label: "Homepage diverse photo",
   access: { read: () => true },
   fields: [
     {
