@@ -130,10 +130,20 @@ type CmsSide = {
   alt?: string | null;
 } | null | undefined;
 
+function positivePixelSize(value: unknown): { width: number; height: number } | null {
+  if (!value || typeof value !== "object") return null;
+  const width = "width" in value ? (value as { width?: unknown }).width : undefined;
+  const height = "height" in value ? (value as { height?: unknown }).height : undefined;
+  if (typeof width === "number" && width > 0 && typeof height === "number" && height > 0) {
+    return { width, height };
+  }
+  return null;
+}
+
 function still(
   value: CmsSide | unknown,
   fallback: { src: string; alt: string } | null,
-): { src: string; alt: string } | null {
+): { src: string; alt: string; width?: number; height?: number } | null {
   if (!value) return fallback;
   const directImage =
     typeof value === "object" && value !== null && "image" in value
@@ -164,7 +174,10 @@ function still(
     resolveMediaAlt(value) ||
     fallback?.alt ||
     "";
-  return { src, alt };
+  const size = positivePixelSize(
+    directImage !== undefined && directImage !== null ? directImage : value,
+  );
+  return size ? { src, alt, width: size.width, height: size.height } : { src, alt };
 }
 
 function mapGallery(

@@ -9,10 +9,19 @@ type CmsMediaFillProps = {
   image?: string | null;
   video?: string | null;
   alt: string;
+  width?: number;
+  height?: number;
   sizes: string;
   priority?: boolean;
   autoFit?: boolean;
 };
+
+function fittedPixels(width?: number, height?: number): { width: number; height: number } {
+  if (typeof width === "number" && width > 0 && typeof height === "number" && height > 0) {
+    return { width, height };
+  }
+  return { width: 0, height: 0 };
+}
 
 const DEFAULT_FALLBACK = "/assets/images/client-hub/case-study-hero.jpg";
 
@@ -24,6 +33,8 @@ export function CmsMediaFill({
   image,
   video,
   alt,
+  width,
+  height,
   sizes,
   priority = false,
   autoFit = false,
@@ -93,12 +104,13 @@ export function CmsMediaFill({
   }
 
   if (autoFit) {
+    const fitted = fittedPixels(width, height);
     return (
       <Image
         src={cleanPoster}
         alt={alt}
-        width={0}
-        height={0}
+        width={fitted.width}
+        height={fitted.height}
         priority={priority}
         className="block h-auto w-full object-contain"
         style={{ width: "100%", height: "auto" }}

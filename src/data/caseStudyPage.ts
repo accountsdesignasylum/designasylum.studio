@@ -1,4 +1,9 @@
-export type CaseStudyStill = { src: string; alt: string };
+export type CaseStudyStill = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
 
 export type CaseStudyMediaFrame = {
   layout: "full" | "split";

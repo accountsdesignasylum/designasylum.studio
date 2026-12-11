@@ -6,12 +6,16 @@ import type { CaseStudyMediaFrame } from "@/data/caseStudyPage";
 export function CaseStudyMedia({
   src,
   alt,
+  width,
+  height,
   priority = false,
   sizes,
   autoFit = false,
 }: {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   priority?: boolean;
   sizes: string;
   autoFit?: boolean;
@@ -23,6 +27,8 @@ export function CaseStudyMedia({
       image={video ? null : src}
       video={video ? src : null}
       alt={alt}
+      width={width}
+      height={height}
       sizes={sizes}
       priority={priority && !video}
       autoFit={autoFit}
@@ -75,6 +81,8 @@ export function CaseStudyMediaFrame({
         <CaseStudyMedia
           src={frame.image.src}
           alt={frame.image.alt}
+          width={frame.image.width}
+          height={frame.image.height}
           priority={priority}
           sizes="(min-width: 1024px) min(1350px, calc(100vw - 120px)), 100vw"
           autoFit
