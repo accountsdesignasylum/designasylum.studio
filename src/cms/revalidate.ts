@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import type { PayloadRequest } from "payload";
 
 export const CMS_CACHE_TAGS = {
   home: "cms:home",
@@ -219,4 +220,77 @@ export function revalidateForGlobal(globalSlug: string) {
  */
 export function revalidateMarketingPages(slug?: string) {
   revalidateForCollection("case-studies", slug);
+}
+
+type CaseStudyPathDoc = {
+  slug?: unknown;
+  client?: unknown;
+} | null | undefined;
+
+function pathSlug(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const cleaned = value.replace(/^\/+|\/+$/g, "").trim();
+  return cleaned || undefined;
+}
+
+function clientIdOf(client: unknown): number | string | undefined {
+  if (typeof client === "number" && Number.isFinite(client)) return client;
+  if (typeof client === "string" && client.trim()) return client;
+  if (client && typeof client === "object" && "id" in client) {
+    return clientIdOf((client as { id?: unknown }).id);
+  }
+  return undefined;
+}
+
+function embeddedClientSlug(client: unknown): string | undefined {
+  if (!client || typeof client !== "object" || !("slug" in client)) return undefined;
+  return pathSlug((client as { slug?: unknown }).slug);
+}
+
+async function clientSlugFor(
+  client: unknown,
+  req: PayloadRequest,
+): Promise<string | undefined> {
+  const embedded = embeddedClientSlug(client);
+  if (embedded) return embedded;
+  const id = clientIdOf(client);
+  if (id == null) return undefined;
+  const loaded = await req.payload.findByID({
+    collection: "clients",
+    id,
+    depth: 0,
+    req,
+  });
+  return pathSlug(loaded?.slug);
+}
+
+async function caseStudyPagePath(
+  doc: CaseStudyPathDoc,
+  req: PayloadRequest,
+): Promise<string | undefined> {
+  const studySlug = pathSlug(doc?.slug);
+  if (!doc || !studySlug) return undefined;
+  const clientSlug = await clientSlugFor(doc.client, req);
+  if (!clientSlug) return undefined;
+  return `/clients/${clientSlug}/${studySlug}`;
+}
+
+/**
+ * Clears the public case study page. Appended after the collection-wide
+ * revalidation, which only knows the study slug and cannot build this URL.
+ */
+export async function revalidateCaseStudyPage(
+  doc: CaseStudyPathDoc,
+  req: PayloadRequest,
+  previousDoc?: CaseStudyPathDoc,
+): Promise<void> {
+  try {
+    const current = await caseStudyPagePath(doc, req);
+    if (current) revalidatePath(current);
+    if (!previousDoc) return;
+    const previous = await caseStudyPagePath(previousDoc, req);
+    if (previous && previous !== current) revalidatePath(previous);
+  } catch (error) {
+    console.warn("[revalidate] Skipping case study page revalidation:", error);
+  }
 }

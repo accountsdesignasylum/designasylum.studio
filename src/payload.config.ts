@@ -48,7 +48,11 @@ const dirname = path.dirname(filename);
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
 import type { CollectionConfig, GlobalConfig } from "payload";
-import { revalidateForCollection, revalidateForGlobal } from "./cms/revalidate";
+import {
+  revalidateCaseStudyPage,
+  revalidateForCollection,
+  revalidateForGlobal,
+} from "./cms/revalidate";
 
 function withRevalidation(collection: CollectionConfig): CollectionConfig {
   return {
@@ -57,25 +61,31 @@ function withRevalidation(collection: CollectionConfig): CollectionConfig {
       ...collection.hooks,
       afterChange: [
         ...(collection.hooks?.afterChange || []),
-        ({ doc, context }) => {
+        async ({ doc, req, context, previousDoc }) => {
           if (context?.skipRevalidation || context?.skipSync) return doc;
           const slug =
             doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
               ? doc.slug
               : undefined;
           revalidateForCollection(collection.slug, slug);
+          if (collection.slug === "case-studies") {
+            await revalidateCaseStudyPage(doc, req, previousDoc);
+          }
           return doc;
         },
       ],
       afterDelete: [
         ...(collection.hooks?.afterDelete || []),
-        ({ doc, context }) => {
+        async ({ doc, req, context }) => {
           if (context?.skipRevalidation || context?.skipSync) return doc;
           const slug =
             doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
               ? doc.slug
               : undefined;
           revalidateForCollection(collection.slug, slug);
+          if (collection.slug === "case-studies") {
+            await revalidateCaseStudyPage(doc, req);
+          }
           return doc;
         },
       ],

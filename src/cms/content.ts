@@ -1105,11 +1105,27 @@ const fetchHomepageIndustriesPhoto = cmsCache(
         slug: "homepage-industries" as never,
         depth: 1,
       })) as unknown as { image?: unknown; alt?: string | null };
-      const src = safeMediaUrl(doc?.image);
+      let image = doc?.image;
+      const bareId =
+        typeof image === "number" || (typeof image === "string" && /^\d+$/.test(image))
+          ? image
+          : null;
+      if (bareId != null) {
+        try {
+          image = await payload.findByID({
+            collection: "media",
+            id: bareId,
+            depth: 0,
+          });
+        } catch {
+          image = null;
+        }
+      }
+      const src = resolveMediaUrl(image);
       if (!src) return fallbackIndustriesPhoto;
       return {
         src,
-        alt: doc?.alt?.trim() || resolveMediaAlt(doc?.image) || fallbackIndustriesPhoto.alt,
+        alt: doc?.alt?.trim() || resolveMediaAlt(image) || fallbackIndustriesPhoto.alt,
       };
     } catch (error) {
       console.warn("[cms] homepage industries photo fallback", error);
