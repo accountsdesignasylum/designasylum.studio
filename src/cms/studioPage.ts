@@ -245,12 +245,27 @@ const fetchStudioPage = cmsCache(
     }
 
     const studyIds = new Set<number>();
+    const clientsWithoutStudy = new Set<number>();
     for (const row of rawProjects) {
-      const studyId = relationNumber(clientFromRow(row)?.featuredStudy);
+      const client = clientFromRow(row);
+      const studyId = relationNumber(client?.featuredStudy);
       if (studyId != null) studyIds.add(studyId);
+      else {
+        const clientId = relationNumber(client);
+        if (clientId != null) clientsWithoutStudy.add(clientId);
+      }
     }
 
-    const studiesById = new Map<string, { heading: string; image: unknown }>();
+    type StudyText = { heading: string; title: string };
+
+    function studyText(study: { hero?: StudyHero; title?: string | null }): StudyText {
+      return {
+        heading: study.hero?.heading?.trim() || "",
+        title: study.title?.trim() || "",
+      };
+    }
+
+    const studiesById = new Map<string, StudyText & { image: unknown }>();
     if (studyIds.size) {
       try {
         const res = await payload.find({
@@ -262,9 +277,29 @@ const fetchStudioPage = cmsCache(
         for (const study of res.docs) {
           const hero = (study as { hero?: StudyHero }).hero;
           studiesById.set(String(study.id), {
-            heading: hero?.heading?.trim() || "",
+            ...studyText(study as { hero?: StudyHero; title?: string | null }),
             image: studyHeroImage(hero),
           });
+        }
+      } catch {}
+    }
+
+    const studiesByClientId = new Map<string, StudyText>();
+    if (clientsWithoutStudy.size) {
+      try {
+        const res = await payload.find({
+          collection: "case-studies",
+          where: { client: { in: Array.from(clientsWithoutStudy) } },
+          limit: 100,
+          depth: 0,
+        });
+        for (const study of res.docs) {
+          const clientId = relationNumber((study as { client?: unknown }).client);
+          if (clientId == null || studiesByClientId.has(String(clientId))) continue;
+          studiesByClientId.set(
+            String(clientId),
+            studyText(study as { hero?: StudyHero; title?: string | null }),
+          );
         }
       } catch {}
     }
@@ -367,10 +402,14 @@ const fetchStudioPage = cmsCache(
         const typedIsName =
           Boolean(clientName) &&
           typedBody.localeCompare(clientName, undefined, { sensitivity: "accent" }) === 0;
+        const clientId = relationNumber(linkedClient);
+        const textStudy =
+          study ??
+          (clientId != null ? studiesByClientId.get(String(clientId)) : undefined);
         const heroLine =
-          hero?.subheading?.trim() ||
           hero?.heading?.trim() ||
-          study?.heading ||
+          textStudy?.heading ||
+          textStudy?.title ||
           "";
         const body = linkedClient
           ? typedBody && !typedIsName
