@@ -105,16 +105,34 @@ export function CmsMediaFill({
 
   if (autoFit) {
     const fitted = fittedPixels(width, height);
+    if (fitted.width > 0 && fitted.height > 0) {
+      return (
+        <Image quality={90}
+          src={cleanPoster}
+          alt={alt}
+          width={fitted.width}
+          height={fitted.height}
+          priority={priority}
+          unoptimized
+          className="block h-auto w-full object-contain"
+          style={{ width: "100%", height: "auto" }}
+          sizes={sizes}
+          onError={() => {
+            if (!hasError) {
+              setHasError(true);
+            }
+          }}
+        />
+      );
+    }
     return (
-      <Image quality={90}
+      // The file's own ratio sets the height. A 0×0 Image is clipped by the cell.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
         src={cleanPoster}
         alt={alt}
-        width={fitted.width}
-        height={fitted.height}
-        priority={priority}
         className="block h-auto w-full object-contain"
         style={{ width: "100%", height: "auto" }}
-        sizes={sizes}
         onError={() => {
           if (!hasError) {
             setHasError(true);
