@@ -11,23 +11,6 @@ export const Media: CollectionConfig = {
   },
   upload: {
     mimeTypes: ["image/*", "video/mp4", "video/webm", "video/quicktime"],
-    adminThumbnail: "thumbnail",
-    imageSizes: [
-      {
-        name: "thumbnail",
-        width: 400,
-        height: 300,
-        position: "centre",
-        formatOptions: { format: "webp", options: { quality: 80 } },
-      },
-      {
-        name: "card",
-        width: 960,
-        height: undefined,
-        withoutEnlargement: true,
-        formatOptions: { format: "webp", options: { quality: 82 } },
-      },
-    ],
   },
   fields: [
     {
