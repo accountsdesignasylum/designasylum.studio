@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { CtaHoverLabel } from "@/components/ui/CtaHoverLabel";
 import { LiveClock } from "@/components/ui/LiveClock";
 import { PillButton } from "@/components/ui/PillButton";
@@ -11,10 +11,11 @@ import { PillButton } from "@/components/ui/PillButton";
 // Clocks sit in the middle. TEAM · STUDIO sit next to BOOK A CALL.
 const LEFT_NAV_LINKS = ["Works", "Clients"];
 const RIGHT_NAV_LINKS = ["Team", "Studio"];
-const ALL_NAV_LINKS = [...LEFT_NAV_LINKS, ...RIGHT_NAV_LINKS];
+const MOBILE_MENU_LINKS = ["Works", "Clients", "Thinking", "Team", "Studio"];
 const NAV_HREFS: Record<string, string> = {
   Works: "/work",
   Clients: "/clients",
+  Thinking: "/work/thinking",
   Team: "/team",
   Studio: "/studio",
 };
@@ -47,6 +48,32 @@ function NavLink({
     <button type="button" onClick={onClick} className={className}>
       {label}
     </button>
+  );
+}
+
+function MobileMenuLink({
+  label,
+  tone,
+  onClick,
+}: {
+  label: string;
+  tone: "dark" | "light";
+  onClick: () => void;
+}) {
+  const ink = tone === "light" ? "text-black" : "text-white";
+  const rule = tone === "light" ? "border-black/15" : "border-white/20";
+
+  return (
+    <Link
+      href={NAV_HREFS[label]}
+      onClick={onClick}
+      className={`flex items-center justify-between gap-4 border-b py-4 ${ink} ${rule}`}
+    >
+      <span className="font-figtree text-[30px] font-normal leading-none tracking-[-0.02em]">
+        {label}
+      </span>
+      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -174,13 +201,19 @@ const BAR_SURFACE: Record<NavMode, string> = {
   light: "border-[#d1d2d2] bg-black/5 backdrop-blur-[8px]",
 };
 
+const SHEET_SURFACE: Record<NavMode, string> = {
+  dark: "bg-black",
+  transition: "bg-[#2c2c2c]",
+  light: "bg-[#f4f4f4]",
+};
+
 /**
  * Dark areas keep the solid black bar. The frosted bar appears only while
  * the bar crosses from dark onto white. On white it settles into the pale
  * bar with black type and a black Book a call pill.
  *
- * Below 1280px: hamburger + mark left, Book a Call right.
- * Open menu grows this same bar. No second card and no dimmed sheet.
+ * Below 1280px: mark on the left, Book a Call then hamburger on the right.
+ * Open menu is a full-height sheet on that same tone.
  * 1280px and up: full link + clock layout.
  */
 export function NavBar() {
@@ -264,39 +297,26 @@ export function NavBar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 mt-5 w-full px-4 transition-transform duration-300 ease-out ${
-        barHidden ? "pointer-events-none -translate-y-[calc(100%+1.25rem)]" : "translate-y-0"
-      }`}
+      className={
+        menuOpen
+          ? "fixed inset-0 z-50"
+          : `fixed inset-x-0 top-0 z-50 mt-5 w-full px-4 transition-transform duration-300 ease-out ${
+              barHidden ? "pointer-events-none -translate-y-[calc(100%+1.25rem)]" : "translate-y-0"
+            }`
+      }
     >
-      {menuOpen ? (
-        <div className="fixed inset-0 z-40 min-[1280px]:hidden" aria-hidden="true" />
-      ) : null}
       <div
-        className={`mx-auto max-w-[1270px] rounded-[12px] border transition-[background-color,border-color,backdrop-filter] duration-300 ${
-          menuOpen ? "relative z-50" : ""
-        } ${BAR_SURFACE[mode]}`}
+        className={
+          menuOpen
+            ? `flex h-dvh flex-col pt-5 ${SHEET_SURFACE[mode]}`
+            : `mx-auto max-w-[1270px] rounded-[12px] border transition-[background-color,border-color,backdrop-filter] duration-300 ${BAR_SURFACE[mode]}`
+        }
       >
         <div
           data-nav-bar
           className="relative flex h-16 items-center justify-between gap-4 px-4 sm:px-6 min-[1280px]:gap-6"
         >
           <div className="flex items-center gap-3 min-[1280px]:gap-10">
-            <button
-              type="button"
-              className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 min-[1280px]:hidden ${
-                tone === "light" ? "text-black" : "text-white"
-              }`}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              {menuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              )}
-            </button>
-
             <Link href="/" aria-label="Design Asylum home" className="shrink-0">
               <LogoMark tone={tone} />
             </Link>
@@ -330,28 +350,65 @@ export function NavBar() {
               variant={tone === "light" ? "dark" : "invert"}
               size="xs"
               href="/contact#contact-form"
-              className={`shrink-0 ${tone === "light" ? "!border-black" : ""}`}
+              className={`shrink-0 ${menuOpen ? "max-[1279px]:hidden" : ""} ${
+                tone === "light" ? "!border-black" : ""
+              }`}
             >
               Book a call
             </PillButton>
+
+            <button
+              type="button"
+              className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 min-[1280px]:hidden ${
+                tone === "light" ? "text-black" : "text-white"
+              }`}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
 
         {menuOpen ? (
-          <nav
-            className={`flex flex-col gap-6 border-t px-4 py-6 sm:px-6 min-[1280px]:hidden ${
-              tone === "light" ? "border-[#d1d2d2]" : "border-white/10"
-            }`}
+          <div
+            className="flex min-h-0 flex-1 flex-col px-4 pb-6 min-[1280px]:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
           >
-            {ALL_NAV_LINKS.map((link) => (
-              <NavLink key={link} tone={tone} onClick={() => setMenuOpen(false)}>
-                {link}
-              </NavLink>
-            ))}
-          </nav>
+            <nav className="flex flex-col pt-8">
+              {MOBILE_MENU_LINKS.map((link) => (
+                <MobileMenuLink
+                  key={link}
+                  label={link}
+                  tone={tone}
+                  onClick={() => setMenuOpen(false)}
+                />
+              ))}
+            </nav>
+            <div className="mt-auto flex flex-col gap-8 pt-8">
+              <div className="flex items-start justify-between gap-4">
+                <LiveClock label="India" timeZone="Asia/Kolkata" tone={tone} />
+                <LiveClock label="New Jersey, USA" timeZone="America/New_York" tone={tone} />
+              </div>
+              <PillButton
+                variant={tone === "light" ? "dark" : "invert"}
+                size="xs"
+                href="/contact#contact-form"
+                className={`!h-[50px] w-full !px-5 !text-[13px] ${
+                  tone === "light" ? "!border-black" : ""
+                }`}
+              >
+                Book a call
+              </PillButton>
+            </div>
+          </div>
         ) : null}
       </div>
     </header>
