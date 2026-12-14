@@ -93,7 +93,7 @@ function JobCard({ role }: { role: JobRole }) {
           className="group inline-flex h-11 w-fit items-center justify-center gap-2 rounded-full border border-black px-[17px] font-satoshi text-[12px] leading-4 font-medium text-black uppercase lg:hidden"
         >
           <CtaHoverLabel>{role.applyLabel}</CtaHoverLabel>
-          <Image
+          <Image quality={90}
             src="/assets/images/open-roles/apply-arrow.svg"
             alt=""
             width={10}
@@ -112,7 +112,7 @@ function JobCard({ role }: { role: JobRole }) {
                   key={pill.key}
                   className="inline-flex h-10 items-center gap-1 rounded-full bg-[#edecec] px-3.5 font-figtree text-[12px] leading-[10px] font-medium tracking-[0.8px] text-[#4b4b4b] uppercase lg:h-[45px] lg:text-[14px]"
                 >
-                  <Image
+                  <Image quality={90}
                     src={icon.src}
                     alt=""
                     width={icon.width}
@@ -132,7 +132,7 @@ function JobCard({ role }: { role: JobRole }) {
         className="group mt-1 hidden h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-black px-[17px] font-satoshi text-[14px] leading-4 font-medium text-black uppercase lg:inline-flex"
       >
         <CtaHoverLabel>{role.applyLabel}</CtaHoverLabel>
-        <Image
+        <Image quality={90}
           src="/assets/images/open-roles/apply-arrow.svg"
           alt=""
           width={10}

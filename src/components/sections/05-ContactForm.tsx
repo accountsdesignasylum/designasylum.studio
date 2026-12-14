@@ -23,7 +23,7 @@ export function ContactForm() {
       */}
       <div className="pointer-events-none absolute inset-0 frame:hidden" aria-hidden="true">
         <div className="absolute inset-x-0 -top-[20%] h-[75%]">
-          <Image
+          <Image quality={90}
             src="/assets/images/contact-form-bg-top-mobile.png"
             alt=""
             fill
@@ -42,7 +42,7 @@ export function ContactForm() {
           aria-hidden="true"
         />
         <div className="absolute inset-x-0 top-[28%] bottom-0">
-          <Image
+          <Image quality={90}
             src="/assets/images/contact-form-bg-bottom-mobile.png"
             alt=""
             fill
@@ -58,7 +58,7 @@ export function ContactForm() {
           className="absolute inset-x-0 top-0 hidden aspect-[1470/839] overflow-hidden frame:block"
           aria-hidden="true"
         >
-          <Image
+          <Image quality={90}
             src="/assets/images/contact-form-bg-top.png"
             alt=""
             fill
@@ -71,7 +71,7 @@ export function ContactForm() {
           className="absolute inset-x-0 top-[calc(604/1374*100%)] hidden aspect-[1470/770] overflow-hidden frame:block"
           aria-hidden="true"
         >
-          <Image
+          <Image quality={90}
             src="/assets/images/contact-form-bg-bottom.png"
             alt=""
             fill

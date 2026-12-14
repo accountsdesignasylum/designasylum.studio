@@ -26,7 +26,7 @@ function LogoCard({
     <div
       className={`flex aspect-[10/7] w-full items-center justify-center overflow-hidden rounded-[12px] border border-[rgba(0,0,0,0.15)] bg-white lg:aspect-auto lg:h-[140px] lg:w-[200px] lg:shrink-0 ${className}`}
     >
-      <Image
+      <Image quality={90}
         src={logo.image}
         alt={logo.name}
         width={desktopW}

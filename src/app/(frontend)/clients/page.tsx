@@ -49,7 +49,7 @@ export default async function ClientsPage() {
                   <li key={card.id}>
                     <Link href={card.href || "#"} className="group block">
                       <div className="relative aspect-square w-full overflow-hidden rounded-[13px] lg:rounded-xl">
-                        <Image
+                        <Image quality={90}
                           src={card.image}
                           alt={card.name}
                           fill
@@ -59,7 +59,7 @@ export default async function ClientsPage() {
                         {isDirectMedsOverlay ? (
                           <div className="pointer-events-none absolute inset-[40.91%_12.68%_40.91%_12.42%] flex items-center">
                             <div className="relative h-full w-[51.1%]">
-                              <Image
+                              <Image quality={90}
                                 src="/assets/images/clients/logo-left.svg"
                                 alt=""
                                 fill
@@ -68,7 +68,7 @@ export default async function ClientsPage() {
                               />
                             </div>
                             <div className="relative h-full w-[48.9%]">
-                              <Image
+                              <Image quality={90}
                                 src="/assets/images/clients/logo-right.svg"
                                 alt=""
                                 fill
@@ -102,7 +102,7 @@ export default async function ClientsPage() {
                 className="group inline-flex h-11 w-[164px] items-center justify-center gap-2 rounded-pill border border-black bg-black px-5 font-satoshi text-[12px] leading-4 font-medium text-white uppercase lg:h-[50px] lg:w-auto lg:px-[17px] lg:text-[14px]"
               >
                 <CtaHoverLabel>{clientsCta.button}</CtaHoverLabel>
-                <Image
+                <Image quality={90}
                   src="/assets/images/branding-agency/arrow-up-right-white.png"
                   alt=""
                   width={10}

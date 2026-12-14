@@ -66,7 +66,7 @@ export function ClientHubHero({
       <div className="mx-auto flex w-full max-w-[1438px] items-center justify-center px-5 sm:px-8 lg:h-[573px]">
         {imageSrc ? (
           <div className="relative aspect-[1150.4/532] w-full max-w-[1150.4px] overflow-hidden rounded-xl bg-black">
-            <Image
+            <Image quality={90}
               src={imageSrc}
               alt={heading || name}
               fill

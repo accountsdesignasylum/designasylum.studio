@@ -70,7 +70,7 @@ export function LifeOutside({
               className="relative aspect-[326/335] w-[min(326px,82vw)] shrink-0 snap-start overflow-hidden rounded-[11px] bg-[#d9d9d9] lg:aspect-auto lg:h-[377px] lg:w-[calc((100%-2rem)/3)] lg:rounded-xl"
             >
               {src ? (
-                <Image src={src} alt="" fill sizes="366px" className="object-cover" />
+                <Image quality={90} src={src} alt="" fill sizes="366px" className="object-cover" />
               ) : null}
             </li>
           ),

@@ -54,7 +54,7 @@ export function PersonStack({ images }: { images: Array<string | null> }) {
         onClick={() => show("prev")}
         className="absolute left-0 z-40 hidden size-10 items-center justify-center rounded-lg bg-black/8 lg:flex"
       >
-        <Image src="/assets/images/team/chevron-left.svg" alt="" width={16} height={16} />
+        <Image quality={90} src="/assets/images/team/chevron-left.svg" alt="" width={16} height={16} />
       </button>
       <div
         className="relative h-[476px] w-[324px] max-w-full touch-pan-y lg:h-[462px] lg:w-[360px]"
@@ -98,7 +98,7 @@ export function PersonStack({ images }: { images: Array<string | null> }) {
                 transform,
               }}
             >
-              {src ? <Image src={src} alt="" fill sizes="(max-width: 1024px) 300px, 320px" className="object-cover" /> : null}
+              {src ? <Image quality={90} src={src} alt="" fill sizes="(max-width: 1024px) 300px, 320px" className="object-cover" /> : null}
             </div>
           );
         })}
@@ -109,7 +109,7 @@ export function PersonStack({ images }: { images: Array<string | null> }) {
         onClick={() => show("next")}
         className="absolute right-0 z-40 hidden size-10 items-center justify-center rounded-lg bg-black/8 lg:flex"
       >
-        <Image
+        <Image quality={90}
           src="/assets/images/team/chevron-left.svg"
           alt=""
           width={16}

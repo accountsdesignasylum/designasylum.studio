@@ -72,7 +72,7 @@ export async function CaseStudies() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(240px,42%)_minmax(0,1fr)] lg:items-start lg:gap-10 frame:grid-cols-[485px_minmax(0,1fr)] frame:gap-16">
         <div className="w-full lg:sticky lg:top-[100px] lg:self-start">
           <div className="relative aspect-[485/539] w-full overflow-hidden frame:-ml-[0.1px] frame:h-[539px] frame:w-[485px]">
-            <Image
+            <Image quality={90}
               src={industriesPhoto.src}
               alt={industriesPhoto.alt}
               fill

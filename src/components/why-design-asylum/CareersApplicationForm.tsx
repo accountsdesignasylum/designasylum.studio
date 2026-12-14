@@ -320,14 +320,14 @@ export function CareersApplicationForm({
                 onDrop={onDrop}
                 className={`flex h-[188px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border bg-input-bg px-6 text-center lg:h-[221px] ${errors.cv ? "border-[#cc1010]" : "border-transparent"}`}
               >
-                <Image
+                <Image quality={90}
                   src="/assets/images/why-design-asylum/upload-cv-mobile.svg"
                   alt=""
                   width={18}
                   height={22}
                   className="lg:hidden"
                 />
-                <Image
+                <Image quality={90}
                   src="/assets/images/why-design-asylum/upload-cv.svg"
                   alt=""
                   width={23}

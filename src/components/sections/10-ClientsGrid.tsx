@@ -21,7 +21,7 @@ function ClientCard({ item }: { item: ReturningClientCard }) {
   return (
     <div className="flex h-[200px] flex-col overflow-hidden rounded-xl border border-hairline bg-white sm:h-[260px] lg:h-[374px]">
       <div className="flex flex-1 items-center justify-center px-4 sm:px-6 lg:px-10">
-        <Image
+        <Image quality={90}
           src={item.image}
           alt={item.name}
           width={item.width}

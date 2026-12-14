@@ -27,7 +27,7 @@ function ServiceIcon({
   // Website development uses the Carbon development mark (57×57 export).
   if (service.icon === "grid") {
     return (
-      <Image
+      <Image quality={90}
         src="/assets/images/service-development.png"
         alt=""
         width={57}

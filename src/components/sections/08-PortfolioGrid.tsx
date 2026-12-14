@@ -24,7 +24,7 @@ function PortfolioCard({
   const content = (
     <>
       <div className="relative aspect-[663/373] w-full overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
-        <Image
+        <Image quality={90}
           src={item.image}
           alt={item.alt}
           fill

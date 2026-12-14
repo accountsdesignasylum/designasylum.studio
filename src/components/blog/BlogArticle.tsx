@@ -38,7 +38,7 @@ function ArrowList({ items }: { items: { lead?: string; rest: string }[] }) {
       {items.map((item) => (
         <li key={`${item.lead ?? ""}-${item.rest}`} className="flex items-start gap-3 px-3">
           <span className="relative mt-1 h-6 w-6 shrink-0" aria-hidden="true">
-            <Image
+            <Image quality={90}
               src="/assets/images/branding-agency/pointer-shaft.png"
               alt=""
               width={19}
@@ -46,7 +46,7 @@ function ArrowList({ items }: { items: { lead?: string; rest: string }[] }) {
               unoptimized
               className="absolute top-1/2 left-0 h-[2px] w-[19px] -translate-y-1/2"
             />
-            <Image
+            <Image quality={90}
               src="/assets/images/branding-agency/pointer-head.png"
               alt=""
               width={8}
@@ -111,7 +111,7 @@ function BlockView({ block, quoteAvatar }: { block: ArticleBlock; quoteAvatar?: 
     case "image":
       return (
         <div className="relative aspect-[358/201] w-full overflow-hidden rounded-xl sm:aspect-auto sm:h-[360px] lg:h-[515px]">
-          <Image src={block.src} alt={block.alt} fill sizes="(min-width: 1024px) 932px, 100vw" className="object-cover" />
+          <Image quality={90} src={block.src} alt={block.alt} fill sizes="(min-width: 1024px) 932px, 100vw" className="object-cover" />
         </div>
       );
     case "gallery":
@@ -119,7 +119,7 @@ function BlockView({ block, quoteAvatar }: { block: ArticleBlock; quoteAvatar?: 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {block.srcs.map((src) => (
             <div key={src} className="relative aspect-[358/232] overflow-hidden rounded-xl sm:aspect-auto sm:h-[195px]">
-              <Image src={src} alt={block.alt} fill sizes="300px" className="object-cover" />
+              <Image quality={90} src={src} alt={block.alt} fill sizes="300px" className="object-cover" />
             </div>
           ))}
         </div>
@@ -132,7 +132,7 @@ function BlockView({ block, quoteAvatar }: { block: ArticleBlock; quoteAvatar?: 
           </blockquote>
           <figcaption className="flex items-center gap-2">
             {quoteAvatar ? (
-              <Image src={quoteAvatar} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+              <Image quality={90} src={quoteAvatar} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
             ) : null}
             <span className="flex flex-col gap-1">
               <span className="font-satoshi text-[14px] leading-[1.2] font-medium tracking-[-0.5px] text-black capitalize">
@@ -232,7 +232,7 @@ export function BlogArticle({
           ) : null}
           <p className="flex items-center gap-1 font-satoshi text-[14px] leading-[1.2] tracking-[-0.5px] text-black capitalize">
             {bylineAvatar ? (
-              <Image src={bylineAvatar} alt="" width={24} height={24} className="size-6 rounded-full object-cover" />
+              <Image quality={90} src={bylineAvatar} alt="" width={24} height={24} className="size-6 rounded-full object-cover" />
             ) : null}
             {bylineName}
             {bylineDate ? <span className="text-black/50">• {bylineDate}</span> : null}
@@ -240,7 +240,7 @@ export function BlogArticle({
         </div>
         <div className="relative mx-auto mt-8 aspect-[358/201] w-full max-w-[1150px] overflow-hidden rounded-[8.6px] bg-black sm:aspect-auto sm:h-[420px] lg:mt-8 lg:h-[647px]">
           {heroImage ? (
-            <Image
+            <Image quality={90}
               src={heroImage}
               alt=""
               fill
@@ -309,7 +309,7 @@ export function ArticleTopics({
               className="inline-flex items-center gap-2 rounded-xl border border-black/30 px-3"
             >
               {iconSrc ? (
-                <Image
+                <Image quality={90}
                   src={iconSrc}
                   alt=""
                   width={24}
@@ -349,7 +349,7 @@ export function ArticleAuthor({
     <section className="bg-white px-5 pb-8 sm:px-8 lg:px-[60px]">
       <div className="mx-auto flex w-full max-w-[1081px] flex-col items-start gap-6 rounded-2xl bg-[#D5D5D533] p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
         {image ? (
-          <Image
+          <Image quality={90}
             src={image}
             alt=""
             width={250}

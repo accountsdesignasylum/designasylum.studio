@@ -68,7 +68,7 @@ export async function ClientHubTransformation({
                   left: "52.23%",
                 }}
               >
-                <Image
+                <Image quality={90}
                   src={transformation.before.src}
                   alt={transformation.before.alt}
                   fill
@@ -93,7 +93,7 @@ export async function ClientHubTransformation({
                   left: "-33.33%",
                 }}
               >
-                <Image
+                <Image quality={90}
                   src={transformation.after.src}
                   alt={transformation.after.alt}
                   fill

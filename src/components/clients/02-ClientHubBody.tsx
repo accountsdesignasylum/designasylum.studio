@@ -176,7 +176,7 @@ export async function ClientHubBody({ clientSlug = "sevenloop" }: { clientSlug?:
                     label={`${logoDesign.italic} ${logoDesign.rest}`}
                     className="relative aspect-[300/195] w-full overflow-hidden rounded-xl"
                   >
-                    <Image
+                    <Image quality={90}
                       src={image.src}
                       alt={image.alt}
                       fill
@@ -204,7 +204,7 @@ export async function ClientHubBody({ clientSlug = "sevenloop" }: { clientSlug?:
                 label={`${websiteDesign.italic} ${websiteDesign.rest}`}
                 className="relative aspect-[932/515] w-full overflow-hidden rounded-xl"
               >
-                <Image
+                <Image quality={90}
                   src={websiteDesign.image.src}
                   alt={websiteDesign.image.alt}
                   fill
@@ -234,7 +234,7 @@ export async function ClientHubBody({ clientSlug = "sevenloop" }: { clientSlug?:
                     label={`${projectBrochure.rest} ${projectBrochure.italic}`}
                     className="relative aspect-[458/515] w-full overflow-hidden rounded-xl"
                   >
-                    <Image
+                    <Image quality={90}
                       src={image.src}
                       alt={image.alt}
                       fill
@@ -285,7 +285,7 @@ export async function ClientHubBody({ clientSlug = "sevenloop" }: { clientSlug?:
                     key={`${image.src}-${i}`}
                     className="relative aspect-[299/358] w-full overflow-hidden rounded-xl"
                   >
-                    <Image
+                    <Image quality={90}
                       src={image.src}
                       alt={image.alt}
                       fill

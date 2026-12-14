@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Arrow({ src }: { src: string }) {
   return (
-    <Image
+    <Image quality={90}
       src={src}
       alt=""
       width={9}
@@ -45,7 +45,7 @@ function PersonCard({ member }: { member: TeamMember }) {
     <article>
       <a href={member.href || "#"} className="group flex w-full flex-col gap-3 lg:gap-4">
         <div className="relative aspect-square w-full overflow-hidden rounded-[13px] lg:rounded-xl">
-          <Image
+          <Image quality={90}
             src={member.image}
             alt=""
             fill

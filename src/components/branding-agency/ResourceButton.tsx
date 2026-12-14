@@ -41,7 +41,7 @@ export function ResourceButton({
       ].join(" ")}
     >
       <CtaHoverLabel>{children}</CtaHoverLabel>
-      <Image
+      <Image quality={90}
         src={solid ? ICONS.light : ICONS.dark}
         alt=""
         width={9}

@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Arrow({ src }: { src: string }) {
   return (
-    <Image
+    <Image quality={90}
       src={src}
       alt=""
       width={9}
@@ -59,7 +59,7 @@ export default async function StudioPage() {
               />
             </h1>
           </div>
-          <Image
+          <Image quality={90}
             src={page.heroImage}
             alt=""
             width={1470}
@@ -93,7 +93,7 @@ export default async function StudioPage() {
                   {page.quoteName}
                 </p>
                 <p className="flex items-center gap-1 font-figtree text-[16px] leading-[1.2] tracking-[-1.5px] text-black/70 lg:gap-2 lg:font-satoshi lg:text-[20px] lg:tracking-normal lg:text-black/80">
-                  <Image src="/assets/images/studio/masify.svg" alt="" width={24} height={24} className="size-6" />
+                  <Image quality={90} src="/assets/images/studio/masify.svg" alt="" width={24} height={24} className="size-6" />
                   {page.quoteRole}
                 </p>
               </div>
@@ -110,7 +110,7 @@ export default async function StudioPage() {
               <li key={project.id} className="border-b border-black/30 py-10 lg:py-14">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-[60px]">
                   {project.image ? (
-                    <Image
+                    <Image quality={90}
                       src={project.image}
                       alt={project.alt}
                       width={496}
@@ -192,7 +192,7 @@ export default async function StudioPage() {
                 const chip = (
                   <>
                     {person.image ? (
-                      <Image src={person.image} alt="" width={24} height={24} className="size-6 rounded object-cover" />
+                      <Image quality={90} src={person.image} alt="" width={24} height={24} className="size-6 rounded object-cover" />
                     ) : null}
                     <span className="font-figtree text-[18px] leading-[40px] tracking-[-0.8px] text-black lg:text-[20px] lg:leading-[45px] lg:tracking-[-1.5px]">
                       {person.name}

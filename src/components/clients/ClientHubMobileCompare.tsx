@@ -91,7 +91,7 @@ export function ClientHubMobileCompare({
       >
         {/* After (full base) */}
         <div className="absolute inset-0">
-          <Image
+          <Image quality={90}
             src={after.src}
             alt={after.alt}
             fill
@@ -106,7 +106,7 @@ export function ClientHubMobileCompare({
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <Image
+          <Image quality={90}
             src={before.src}
             alt={before.alt}
             fill

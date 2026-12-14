@@ -40,7 +40,7 @@ export function EditorialParagraph({ children }: { children: ReactNode }) {
 function PointerIcon() {
   return (
     <span className="relative mt-0.5 h-6 w-6 shrink-0" aria-hidden="true">
-      <Image
+      <Image quality={90}
         src="/assets/images/branding-agency/pointer-shaft.png"
         alt=""
         width={19}
@@ -48,7 +48,7 @@ function PointerIcon() {
         unoptimized
         className="absolute top-1/2 left-0 h-[2px] w-[19px] -translate-y-1/2"
       />
-      <Image
+      <Image quality={90}
         src="/assets/images/branding-agency/pointer-head.png"
         alt=""
         width={8}

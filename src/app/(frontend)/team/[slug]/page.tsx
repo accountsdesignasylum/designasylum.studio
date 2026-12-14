@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function Arrow() {
   return (
-    <Image
+    <Image quality={90}
       src="/assets/images/branding-agency/arrow-up-right-black.png"
       alt=""
       width={9}
@@ -61,7 +61,7 @@ function Arrow() {
 
 function WhiteArrow() {
   return (
-    <Image
+    <Image quality={90}
       src="/assets/images/branding-agency/arrow-up-right-white.png"
       alt=""
       width={9}
@@ -98,7 +98,7 @@ function Chips({ items }: { items: PersonChip[] }) {
           className="flex h-12 items-center gap-2 rounded-xl border border-black/30 px-3"
         >
           {chip.icon ? (
-            <Image
+            <Image quality={90}
               src={chip.icon}
               alt=""
               width={24}
@@ -196,7 +196,7 @@ export default async function TeamPersonPage({ params }: Props) {
                       {page.logos.length === 1 && (
                         <div className="mx-auto flex w-full max-w-[200px] justify-center">
                           <div className="relative flex aspect-[10/7] h-auto w-full items-center justify-center rounded-xl border border-black/15 px-3">
-                            <Image src={page.logos[0]} alt="" width={160} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                            <Image quality={90} src={page.logos[0]} alt="" width={160} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                           </div>
                         </div>
                       )}
@@ -204,7 +204,7 @@ export default async function TeamPersonPage({ params }: Props) {
                         <div className="mx-auto flex w-full max-w-[358px] justify-center gap-4">
                           {page.logos.map((logo, index) => (
                             <div key={`m-${logo}-${index}`} className="flex aspect-[10/7] h-auto w-[calc(50%-0.5rem)] max-w-[160px] items-center justify-center rounded-xl border border-black/15 px-3">
-                              <Image src={logo} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                              <Image quality={90} src={logo} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                             </div>
                           ))}
                         </div>
@@ -212,14 +212,14 @@ export default async function TeamPersonPage({ params }: Props) {
                       {page.logos.length === 3 && (
                         <div className="mx-auto flex w-full max-w-[358px] flex-col items-center gap-4">
                           <div className="flex aspect-[10/7] h-auto w-[calc(50%-0.5rem)] max-w-[160px] items-center justify-center rounded-xl border border-black/15 px-3">
-                            <Image src={page.logos[0]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                            <Image quality={90} src={page.logos[0]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                           </div>
                           <div className="flex w-full justify-center gap-4">
                             <div className="flex aspect-[10/7] h-auto w-[calc(50%-0.5rem)] max-w-[160px] items-center justify-center rounded-xl border border-black/15 px-3">
-                              <Image src={page.logos[1]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                              <Image quality={90} src={page.logos[1]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                             </div>
                             <div className="flex aspect-[10/7] h-auto w-[calc(50%-0.5rem)] max-w-[160px] items-center justify-center rounded-xl border border-black/15 px-3">
-                              <Image src={page.logos[2]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                              <Image quality={90} src={page.logos[2]} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                             </div>
                           </div>
                         </div>
@@ -233,7 +233,7 @@ export default async function TeamPersonPage({ params }: Props) {
                                 index === page.logos.length - 1 && page.logos.length % 2 === 1 ? "col-span-2 mx-auto w-1/2" : ""
                               }`}
                             >
-                              <Image src={logo} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
+                              <Image quality={90} src={logo} alt="" width={140} height={70} unoptimized className="max-h-[70px] w-full object-contain" />
                             </li>
                           ))}
                         </ul>
@@ -248,7 +248,7 @@ export default async function TeamPersonPage({ params }: Props) {
                               key={`r1-${logo}-${index}`}
                               className="flex h-[140px] w-[200px] shrink-0 items-center justify-center rounded-xl border border-black/15 px-3"
                             >
-                              <Image src={logo} alt="" width={176} height={101} unoptimized className="max-h-[101px] w-full object-contain" />
+                              <Image quality={90} src={logo} alt="" width={176} height={101} unoptimized className="max-h-[101px] w-full object-contain" />
                             </li>
                           ))}
                         </ul>
@@ -260,7 +260,7 @@ export default async function TeamPersonPage({ params }: Props) {
                               key={`r2-${logo}-${index}`}
                               className="flex h-[140px] w-[200px] shrink-0 items-center justify-center rounded-xl border border-black/15 px-3"
                             >
-                              <Image src={logo} alt="" width={176} height={101} unoptimized className="max-h-[101px] w-full object-contain" />
+                              <Image quality={90} src={logo} alt="" width={176} height={101} unoptimized className="max-h-[101px] w-full object-contain" />
                             </li>
                           ))}
                         </ul>
@@ -285,7 +285,7 @@ export default async function TeamPersonPage({ params }: Props) {
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-[60px]">
                       {project.image ? (
                       <div className="relative aspect-[358/201] h-auto w-full overflow-hidden lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0">
-                        <Image
+                        <Image quality={90}
                           src={project.image}
                           alt={project.name}
                           fill
@@ -335,7 +335,7 @@ export default async function TeamPersonPage({ params }: Props) {
                       <span className="max-w-[305px] font-figtree text-[20px] leading-[1.2] font-normal tracking-[-1px] text-black lg:max-w-none lg:text-[24px] lg:leading-8">
                         {post.title}
                       </span>
-                      <Image
+                      <Image quality={90}
                         src="/assets/images/team/arrow-right.svg"
                         alt=""
                         width={26}

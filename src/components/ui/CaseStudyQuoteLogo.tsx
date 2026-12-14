@@ -33,7 +33,7 @@ export function CaseStudyQuoteLogo({
 
   if (isRectangle) {
     return (
-      <Image
+      <Image quality={90}
         src={cleanSrc}
         alt={alt || "Client logo"}
         width={114}
@@ -45,7 +45,7 @@ export function CaseStudyQuoteLogo({
   }
 
   return (
-    <Image
+    <Image quality={90}
       src={cleanSrc}
       alt={alt || "Client logo"}
       width={54}

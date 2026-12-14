@@ -65,7 +65,7 @@ export function ServiceResourceHero({
       {imageSrc ? (
       <div className="mx-auto w-full max-w-[1470px] px-4 pb-12 sm:px-8 sm:pb-16 lg:px-[60px] lg:pb-20">
         <div className="relative mx-auto aspect-[358/201] w-full max-w-[1150px] overflow-hidden rounded-[8.63px] lg:aspect-[1150/647]">
-          <Image
+          <Image quality={90}
             src={imageSrc}
             alt={title}
             fill

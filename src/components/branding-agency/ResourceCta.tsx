@@ -15,7 +15,7 @@ function CtaArtwork() {
   return (
     <>
       <div className="absolute inset-x-0 top-0 aspect-[1470/839]">
-        <Image
+        <Image quality={90}
           src="/assets/images/contact-form-bg-top.png"
           alt=""
           fill
@@ -24,7 +24,7 @@ function CtaArtwork() {
         />
       </div>
       <div className="absolute inset-x-0 top-[calc(604/1374*100%)] aspect-[1470/770]">
-        <Image
+        <Image quality={90}
           src="/assets/images/contact-form-bg-bottom.png"
           alt=""
           fill

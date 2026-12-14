@@ -102,7 +102,7 @@ export function ClientBrandingSection({
               className="flex w-full flex-col gap-4"
             >
               <div className="relative aspect-[358/201] w-full overflow-hidden bg-[#f4f4f4] lg:aspect-[663/373]">
-                <Image
+                <Image quality={90}
                   src={project.image}
                   alt=""
                   fill

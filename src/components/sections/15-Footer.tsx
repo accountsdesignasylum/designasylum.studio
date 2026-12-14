@@ -32,7 +32,7 @@ export function Footer({
       className="relative overflow-hidden bg-black"
       style={{ colorScheme: "light" }}
     >
-      <Image
+      <Image quality={90}
         src="/assets/images/footer-gradient.png"
         alt=""
         fill

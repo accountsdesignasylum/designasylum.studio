@@ -20,7 +20,7 @@ export function StudioPortrait({ src, isVideo }: { src: string; isVideo: boolean
           onEnded={() => setPlaying(false)}
         />
       ) : (
-        <Image src={src} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+        <Image quality={90} src={src} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
       )}
       {isVideo && !playing ? (
         <button
@@ -34,10 +34,10 @@ export function StudioPortrait({ src, isVideo }: { src: string; isVideo: boolean
           }}
           className="relative"
         >
-          <Image src="/assets/images/studio/play.svg" alt="" width={96} height={96} className="size-24" />
+          <Image quality={90} src="/assets/images/studio/play.svg" alt="" width={96} height={96} className="size-24" />
         </button>
       ) : null}
-      {!isVideo ? <Image src="/assets/images/studio/play.svg" alt="" width={96} height={96} className="relative size-24" /> : null}
+      {!isVideo ? <Image quality={90} src="/assets/images/studio/play.svg" alt="" width={96} height={96} className="relative size-24" /> : null}
     </div>
   );
 }

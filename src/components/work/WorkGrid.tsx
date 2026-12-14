@@ -50,7 +50,7 @@ export function WorkGrid({
           <li key={project.id}>
             <a href={project.href || "#"} className="group block">
               <div className="relative aspect-[358/201] w-full overflow-hidden lg:aspect-[663/373]">
-                <Image
+                <Image quality={90}
                   src={project.image}
                   alt=""
                   fill
@@ -67,7 +67,7 @@ export function WorkGrid({
                     {project.service}
                   </p>
                 </div>
-                <Image
+                <Image quality={90}
                   src="/assets/images/work/arrow.svg"
                   alt=""
                   width={27}

@@ -4,7 +4,7 @@ import Image from "next/image";
 function CheckRow({ width }: { width: string }) {
   return (
     <div className="flex h-12 items-center gap-2 border-b border-black/10 last:border-b-0">
-      <Image src="/assets/images/studio/check.svg" alt="" width={17} height={17} unoptimized className="size-[17px] shrink-0" />
+      <Image quality={90} src="/assets/images/studio/check.svg" alt="" width={17} height={17} unoptimized className="size-[17px] shrink-0" />
       <span className={`h-5 rounded bg-[rgba(58,133,227,0.2)] ${width}`} />
     </div>
   );
@@ -42,7 +42,7 @@ export function FitIllustration({ index, tone }: { index: number; tone: "right" 
       {index === 0 && tone === "right" ? (
         <Panel>
           <div className="flex h-9 items-center gap-2 border-b border-black/10">
-            <Image src="/assets/images/studio/plus.svg" alt="" width={16} height={16} unoptimized className="size-4" />
+            <Image quality={90} src="/assets/images/studio/plus.svg" alt="" width={16} height={16} unoptimized className="size-4" />
             <span className="font-satoshi text-[15px] font-medium text-black">Your project</span>
           </div>
           <CheckRow width="w-36" />
@@ -56,7 +56,7 @@ export function FitIllustration({ index, tone }: { index: number; tone: "right" 
           <div className="border-b border-black/10 py-2">
             <p className="font-satoshi text-[13px] font-medium text-black/50">Team Lead</p>
             <div className="mt-1 flex items-center gap-2">
-              <Image src="/assets/images/studio/viaan.png" alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
+              <Image quality={90} src="/assets/images/studio/viaan.png" alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
               <span className="font-satoshi text-[14px] font-medium">Viaan</span>
             </div>
           </div>
@@ -65,7 +65,7 @@ export function FitIllustration({ index, tone }: { index: number; tone: "right" 
             <div className="mt-1 flex items-center gap-2">
               <span className="flex">
                 {["team-a", "team-b", "team-c"].map((name) => (
-                  <Image
+                  <Image quality={90}
                     key={name}
                     src={`/assets/images/studio/${name}.png`}
                     alt=""
@@ -88,7 +88,7 @@ export function FitIllustration({ index, tone }: { index: number; tone: "right" 
               <span className="font-satoshi text-[11px] text-black/50">4:33 PM</span>
             </div>
             <div className="flex items-start gap-2">
-              <Image src="/assets/images/studio/cohen.png" alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
+              <Image quality={90} src="/assets/images/studio/cohen.png" alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
               <div>
                 <p className="font-satoshi text-[12px] font-medium">Mr. Cohen</p>
                 <p className="mt-1 max-w-[180px] rounded-2xl rounded-tl-sm bg-white px-3 py-2 font-satoshi text-[12px] leading-4 text-black">
@@ -141,7 +141,7 @@ export function FitIllustration({ index, tone }: { index: number; tone: "right" 
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Image src="/assets/images/studio/mrs.png" alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
+            <Image quality={90} src="/assets/images/studio/mrs.png" alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
             <div>
               <p className="font-satoshi text-[12px] font-medium">
                 Mrs. XXX <span className="ml-2 font-normal text-black/40">4:33 PM</span>

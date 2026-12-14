@@ -40,7 +40,7 @@ export async function ClientHubProjectTeam({
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-black/5">
                 {member.photo.src && (
-                  <Image
+                  <Image quality={90}
                     src={member.photo.src}
                     alt={member.photo.alt}
                     fill

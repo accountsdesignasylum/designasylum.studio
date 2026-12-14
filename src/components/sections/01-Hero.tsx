@@ -18,7 +18,7 @@ export function Hero() {
         className="absolute inset-x-0 top-0 h-[58%] rotate-180 overflow-hidden frame:top-[calc(-160/1225*100%)] frame:aspect-[1470/831] frame:h-auto"
         aria-hidden="true"
       >
-        <Image
+        <Image quality={90}
           src="/assets/images/hero.png"
           alt=""
           fill
@@ -42,7 +42,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-[40%] aspect-[390/636] w-full frame:hidden"
         aria-hidden="true"
       >
-        <Image
+        <Image quality={90}
           src="/assets/images/hero-fade-overlay-mobile.png"
           alt=""
           fill
@@ -55,7 +55,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-[calc(429/1225*100%)] hidden h-[calc(636/1225*100%)] frame:block"
         aria-hidden="true"
       >
-        <Image
+        <Image quality={90}
           src="/assets/images/hero-fade-overlay.png"
           alt=""
           fill

@@ -17,7 +17,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
     <article className="w-full">
       <Link href={post.href} className="group flex flex-col gap-4">
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#eef2f8]">
-          <Image
+          <Image quality={90}
             src={post.image}
             alt=""
             fill
@@ -26,7 +26,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
           />
           {post.badge && icon ? (
             <span className="absolute top-3 right-3 inline-flex h-10 items-center gap-1 rounded-full bg-white px-4">
-              <Image
+              <Image quality={90}
                 src={icon.src}
                 alt=""
                 width={icon.width}

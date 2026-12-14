@@ -65,7 +65,7 @@ export default async function OpenRolePage({ params }: PageProps) {
               className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-black bg-black px-5 font-satoshi text-[12px] leading-4 font-medium text-white uppercase lg:h-14 lg:text-[14px]"
             >
               <CtaHoverLabel>{role.applyNowLabel}</CtaHoverLabel>
-              <Image
+              <Image quality={90}
                 src="/assets/images/open-roles/apply-now-arrow.svg"
                 alt=""
                 width={10}

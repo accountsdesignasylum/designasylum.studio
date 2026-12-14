@@ -37,7 +37,7 @@ function CtaArtwork() {
   return (
     <>
       <div className="absolute inset-x-0 top-0 aspect-[1470/839]">
-        <Image
+        <Image quality={90}
           src="/assets/images/contact-form-bg-top.png"
           alt=""
           fill
@@ -46,7 +46,7 @@ function CtaArtwork() {
         />
       </div>
       <div className="absolute inset-x-0 top-[calc(604/1374*100%)] aspect-[1470/770]">
-        <Image
+        <Image quality={90}
           src="/assets/images/contact-form-bg-bottom.png"
           alt=""
           fill
@@ -82,7 +82,7 @@ export default async function WhyDesignAsylumPage() {
           </div>
           <div className="relative mx-auto mt-10 aspect-[389/220] w-full max-w-[1470px] overflow-hidden bg-black lg:mt-16 lg:aspect-[16/9] lg:h-auto frame:aspect-auto frame:h-[831px]">
             {page.heroImage ? (
-              <Image src={page.heroImage} alt="" fill sizes="1470px" className="object-cover" />
+              <Image quality={90} src={page.heroImage} alt="" fill sizes="1470px" className="object-cover" />
             ) : null}
           </div>
         </header>
@@ -99,7 +99,7 @@ export default async function WhyDesignAsylumPage() {
                 />
               </h2>
               <div className="relative hidden h-[398px] w-[358px] overflow-hidden lg:block">
-                <Image
+                <Image quality={90}
                   src={page.studioImage}
                   alt=""
                   fill
@@ -141,7 +141,7 @@ export default async function WhyDesignAsylumPage() {
                     <div className="flex items-center gap-4">
                       <div className="relative size-[76px] shrink-0 overflow-hidden rounded-xl bg-[#d9d9d9]">
                         {person.image ? (
-                          <Image src={person.image} alt="" fill sizes="76px" className="object-cover" />
+                          <Image quality={90} src={person.image} alt="" fill sizes="76px" className="object-cover" />
                         ) : null}
                       </div>
                       <div>
@@ -219,7 +219,7 @@ export default async function WhyDesignAsylumPage() {
                 className="group inline-flex h-14 w-[189px] items-center justify-center gap-2 rounded-pill border border-black bg-black px-5 font-satoshi text-[14px] font-medium leading-4 tracking-[-0.5px] text-white uppercase"
               >
                 <CtaHoverLabel>{page.rolesButton}</CtaHoverLabel>
-                <Image
+                <Image quality={90}
                   src="/assets/images/branding-agency/arrow-up-right-white.png"
                   alt=""
                   width={9}

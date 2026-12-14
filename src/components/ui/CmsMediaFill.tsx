@@ -106,7 +106,7 @@ export function CmsMediaFill({
   if (autoFit) {
     const fitted = fittedPixels(width, height);
     return (
-      <Image
+      <Image quality={90}
         src={cleanPoster}
         alt={alt}
         width={fitted.width}
@@ -125,7 +125,7 @@ export function CmsMediaFill({
   }
 
   return (
-    <Image
+    <Image quality={90}
       src={cleanPoster}
       alt={alt}
       fill

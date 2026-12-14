@@ -151,7 +151,7 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
         ) : null}
 
         {!playing && item.image ? (
-          <Image
+          <Image quality={90}
             src={item.image}
             alt=""
             fill

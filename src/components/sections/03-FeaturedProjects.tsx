@@ -16,7 +16,7 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
   return (
     <div className="flex flex-col gap-5 border-b border-hairline px-5 py-10 sm:gap-6 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-10 lg:px-8 frame:gap-[58.86px] frame:px-[60px] frame:pt-[56px] frame:pb-[90px]">
       <div className="relative aspect-[16/9] w-full overflow-hidden lg:w-[46%] lg:max-w-[496px] lg:shrink frame:aspect-auto frame:h-[279px] frame:w-full frame:max-w-[496px] frame:shrink-0">
-        <Image
+        <Image quality={90}
           src={project.image}
           alt={project.alt}
           fill

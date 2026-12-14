@@ -56,7 +56,7 @@ export function BrandingExperts({
               className={cardClasses}
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#e7e7e7]">
-                <Image
+                <Image quality={90}
                   src={member.image}
                   alt=""
                   fill

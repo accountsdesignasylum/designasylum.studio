@@ -37,7 +37,7 @@ export function BenefitCarousel({
               {Icon ? (
                 <Icon className="size-12 shrink-0 text-black sm:size-14 lg:size-16" />
               ) : (
-                <Image
+                <Image quality={90}
                   src="/assets/images/why-design-asylum/benefit-icon.svg"
                   alt=""
                   width={64}

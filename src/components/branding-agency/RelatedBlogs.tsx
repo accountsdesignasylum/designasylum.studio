@@ -43,7 +43,7 @@ export function RelatedBlogs({
             <article key={post.key} className={cardClasses}>
               <Link href={post.href} className="group flex flex-col gap-4">
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#eef2f8]">
-                  <Image
+                  <Image quality={90}
                     src={post.image}
                     alt=""
                     fill

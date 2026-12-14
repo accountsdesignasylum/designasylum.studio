@@ -38,7 +38,7 @@ export function CaseStudyFooter({
   const caseStudyColumns = columns.filter((col) => col.title !== "Sales");
   return (
     <footer className="relative overflow-hidden bg-black">
-      <Image
+      <Image quality={90}
         src="/assets/images/footer-gradient.png"
         alt=""
         fill

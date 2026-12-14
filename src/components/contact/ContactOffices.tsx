@@ -37,7 +37,7 @@ export function ContactOffices({
         {offices.map((office) => (
           <article key={office.city} className="flex w-full max-w-[470px] flex-col gap-4">
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
-              <Image
+              <Image quality={90}
                 src={office.image}
                 alt=""
                 fill

@@ -49,7 +49,7 @@ export function VideoEmbed() {
       className="relative aspect-[1470/831] w-full overflow-hidden bg-black"
     >
       {!shouldLoad ? (
-        <Image
+        <Image quality={90}
           src="/assets/images/video-poster.png"
           alt=""
           fill

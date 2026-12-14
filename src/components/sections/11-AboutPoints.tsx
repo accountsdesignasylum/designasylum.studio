@@ -43,7 +43,7 @@ export function AboutPoints() {
       className="relative w-full overflow-hidden frame:aspect-[1470/913]"
     >
       <div className="absolute inset-0 frame:hidden" aria-hidden="true">
-        <Image
+        <Image quality={90}
           src="/assets/images/about-points-photo.png"
           alt=""
           fill
@@ -62,7 +62,7 @@ export function AboutPoints() {
         }}
         aria-hidden="true"
       >
-        <Image
+        <Image quality={90}
           src="/assets/images/about-points-photo.png"
           alt=""
           fill
