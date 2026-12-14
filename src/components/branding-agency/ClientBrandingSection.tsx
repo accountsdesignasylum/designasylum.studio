@@ -122,7 +122,7 @@ export function ClientBrandingSection({
                   tone="outline"
                   className="!w-auto self-start"
                 >
-                  {project.ctaText || "View"}
+                  {project.ctaText || "View Project"}
                 </ResourceButton>
               </div>
             </article>

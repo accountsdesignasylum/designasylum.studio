@@ -6,6 +6,7 @@ import {
   type LinkedClient as BlueprintLinkedClient,
 } from "@/cms/blueprintPages";
 import { relatedSlug, resolvedClientHref } from "@/cms/urls";
+import { workCoverForName } from "@/cms/workPage";
 import {
   brandingProjects,
   relatedBlogs,
@@ -335,8 +336,9 @@ export const getLocationPageBySlug = cache(
             }
           }
 
-          const projects = projectRows
-            .map((project, index) => {
+          const projects = (
+            await Promise.all(
+              projectRows.map(async (project, index) => {
                 let linkedClient =
                   project?.client && typeof project.client === "object"
                     ? project.client
@@ -365,12 +367,25 @@ export const getLocationPageBySlug = cache(
                   "";
                 if (!name || !description) return null;
 
-                const image = storedImage(
+                const ownImage = storedImage(
                   project?.image || linkedClient?.hero?.image,
-                  isAhmedabad && brandingProjects[index]?.image
-                    ? brandingProjects[index].image
-                    : defaultHeroImage,
+                  "",
                 );
+                let image = ownImage;
+                if (!image) {
+                  image = await workCoverForName(name);
+                  if (!image && linkedClient?.name) {
+                    image = await workCoverForName(linkedClient.name);
+                  }
+                }
+                if (!image) {
+                  image = storedImage(
+                    null,
+                    isAhmedabad && brandingProjects[index]?.image
+                      ? brandingProjects[index].image
+                      : defaultHeroImage,
+                  );
+                }
                 const explicitHref = project?.href?.trim();
                 const studySlug =
                   linkedClient?.projectType === "direct"
@@ -405,13 +420,14 @@ export const getLocationPageBySlug = cache(
                   description,
                   image,
                   href,
-                  ctaText: "View",
+                  ctaText: "View Project",
                   key: `project-${index}`,
                   tab,
                   order: project?.order ?? index,
                 };
-            })
-            .filter((project): project is NonNullable<typeof project> => Boolean(project))
+              }),
+            )
+          ).filter((project): project is NonNullable<typeof project> => Boolean(project))
             .sort((a, b) => a.order - b.order);
 
           const faqs = (doc.faqs || [])

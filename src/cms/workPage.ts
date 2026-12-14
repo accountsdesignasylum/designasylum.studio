@@ -156,3 +156,14 @@ const fetchWorkPage = cmsCache(
 );
 
 export const getWorkPage = cache(async () => fetchWorkPage());
+
+/** Cover already shown for this client on the Work page, if that card resolved one. */
+export async function workCoverForName(name: string): Promise<string> {
+  const trimmed = name.trim().toLowerCase();
+  if (!trimmed) return "";
+  const page = await getWorkPage();
+  return (
+    page.projects.find((project) => project.name.trim().toLowerCase() === trimmed)?.image ||
+    ""
+  );
+}

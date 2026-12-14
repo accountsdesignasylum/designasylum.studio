@@ -71,10 +71,10 @@ export function AboutPoints() {
         />
       </div>
 
-      <div className="relative z-10 flex min-h-[658px] flex-col px-5 pb-14 pt-20 sm:min-h-[720px] sm:px-6 sm:pb-16 sm:pt-24 frame:hidden">
-        <ol className="flex max-w-[300px] flex-col gap-10 md:max-w-none md:grid md:grid-cols-3 md:gap-8">
+      <div className="relative z-10 flex min-h-[658px] flex-col items-center px-5 pb-14 pt-20 sm:min-h-[720px] sm:px-6 sm:pb-16 sm:pt-24 md:items-stretch frame:hidden">
+        <ol className="flex w-full max-w-[300px] flex-col items-center gap-10 text-center md:max-w-none md:grid md:grid-cols-3 md:items-stretch md:gap-8 md:text-left">
           {ABOUT_POINTS.map((point) => (
-            <li key={point.number} className="flex flex-col gap-[7px]">
+            <li key={point.number} className="flex flex-col items-center gap-[7px] md:items-start">
               <span className="font-figtree text-[28px] font-medium leading-none tracking-[-0.5px] text-white">
                 {point.number}
               </span>
@@ -88,7 +88,7 @@ export function AboutPoints() {
         <PillButton
           variant="invert"
           href="/contact"
-          className="mt-12 h-12 w-full max-w-[318px] self-start !border-white !bg-white !text-black"
+          className="mt-12 h-12 w-full max-w-[318px] self-center !border-white !bg-white !text-black md:self-start"
         >
           Book a brand strategy session
         </PillButton>

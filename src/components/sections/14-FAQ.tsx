@@ -39,7 +39,7 @@ export function FAQ({
               </>
             )}
           </SectionHeading>
-          <p className="max-w-[420px] font-satoshi text-[15px] leading-[26px] text-muted">
+          <p className="max-w-[420px] font-satoshi text-[15px] leading-[22px] text-muted lg:leading-[26px]">
             This is different we get that, you may have questions, here are
             some answers.
           </p>

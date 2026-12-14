@@ -16,8 +16,8 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
   // right, and the tag pills directly beneath that description.
   return (
     <div className="flex flex-col gap-4 border-b border-hairline py-8 first:pt-0 last:border-b-0 frame:flex-row frame:items-start frame:justify-between frame:gap-8 frame:py-10">
-      <div className="relative min-h-[142px] w-full frame:w-[281px] frame:shrink-0">
-        <div className="flex h-[45px] items-center gap-6">
+      <div className="contents frame:relative frame:block frame:min-h-[142px] frame:w-[281px] frame:shrink-0">
+        <div className="order-1 flex h-[45px] w-full items-center gap-6 frame:order-none">
           <span className="font-satoshi text-sm text-muted">{displayListNumber(study.number)}</span>
           <h3 className="font-figtree text-[28px] font-medium tracking-[-0.5px] text-black sm:text-[36px] lg:text-[44px] lg:leading-[45px] lg:tracking-[-1px]">
             {study.name}
@@ -26,14 +26,14 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
         <PillButton
           variant="outline"
           size="sm"
-          className="mt-6 h-[50px] w-fit !px-4 frame:absolute frame:top-[91.28px] frame:left-0 frame:mt-0"
+          className="order-3 mt-0 h-[50px] w-fit !px-4 frame:absolute frame:top-[91.28px] frame:left-0 frame:order-none frame:mt-0"
           href={study.href}
         >
           View Project
         </PillButton>
       </div>
 
-      <div className="w-full max-w-[326px] frame:w-[326px] frame:shrink-0">
+      <div className="order-2 w-full max-w-[326px] frame:order-none frame:w-[326px] frame:shrink-0">
         <p className="font-satoshi text-sm leading-relaxed text-black frame:h-[73px]">
           {study.description}
         </p>

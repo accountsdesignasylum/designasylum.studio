@@ -189,7 +189,7 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
       </div>
 
       {item.quote && !expanded ? (
-        <div className="flex h-[96px] w-full flex-col gap-[10px] overflow-hidden rounded-[12px] border border-[#0000004D] p-[10px]">
+        <div className="flex h-[96px] w-full flex-col gap-[10px] overflow-hidden rounded-[12px] border border-[#0000004D] p-[10px] lg:border-black/10">
           <p className="font-satoshi text-sm leading-relaxed text-black">{item.quote}</p>
         </div>
       ) : null}

@@ -5,6 +5,7 @@ import { getPayloadClient } from "@/cms/getPayload";
 import { isVideoMedia, isVideoSrc } from "@/cms/media";
 import { storedImage } from "@/cms/storedImage";
 import { relatedId, resolvedClientHref } from "@/cms/urls";
+import { workCoverForName } from "@/cms/workPage";
 import {
   studioFit,
   studioHero,
@@ -384,8 +385,9 @@ const fetchStudioPage = cmsCache(
       } catch {}
     }
 
-    const projects = rawProjects
-      .map((row, index) => {
+    const projects = (
+      await Promise.all(
+        rawProjects.map(async (row, index) => {
         const linkedClient = clientFromRow(row);
 
         const designed = fallback.projects[index];
@@ -398,9 +400,14 @@ const fetchStudioPage = cmsCache(
         const rowImage = uploadSrc(row?.image, mediaById);
         const heroImage = uploadSrc(linkedClient?.hero?.image, mediaById);
         const studyImage = uploadSrc(study?.image, mediaById);
-        const image = linkedClient
+        let image = linkedClient
           ? rowImage || heroImage || studyImage
           : rowImage || storedImage(row?.image, designedImage);
+        if (!image) {
+          image =
+            (await workCoverForName(name)) ||
+            (linkedClient?.name ? await workCoverForName(linkedClient.name) : "");
+        }
 
         const clientName = linkedClient?.name?.trim() || "";
         const typedBody = row?.body?.trim() || "";
@@ -439,8 +446,9 @@ const fetchStudioPage = cmsCache(
           href,
           alt: row?.alt?.trim() || "",
         };
-      })
-      .filter((row): row is StudioProject => Boolean(row));
+        }),
+      )
+    ).filter((row): row is StudioProject => Boolean(row));
 
     const captions = (rows: Array<{ caption?: string | null } | null> | null | undefined, designed: string[]) => {
       const next = (rows || [])

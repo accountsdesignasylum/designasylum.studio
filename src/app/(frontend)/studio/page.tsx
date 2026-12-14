@@ -119,11 +119,11 @@ export default async function StudioPage() {
                       sizes="(max-width: 1023px) 100vw, 496px"
                     />
                   ) : null}
-                  <div className="flex flex-1 flex-col gap-6 lg:h-[279px] lg:flex-row lg:items-start lg:justify-between">
-                    <p className="font-figtree text-[32px] leading-none font-normal tracking-[-1.5px] text-black lg:text-[38px] lg:leading-[45px]">
+                  <div className="flex flex-1 flex-col gap-6 lg:h-[279px] lg:flex-row lg:items-start lg:gap-10">
+                    <p className="font-figtree text-[32px] leading-none font-normal tracking-[-1.5px] text-black lg:w-[240px] lg:shrink-0 lg:text-[38px] lg:leading-[45px]">
                       {project.name}
                     </p>
-                    <div className="flex max-w-[330px] flex-col items-start gap-8 lg:h-full lg:justify-between">
+                    <div className="flex max-w-[330px] flex-col items-start gap-8 lg:w-[330px] lg:shrink-0">
                       <p className="font-satoshi text-[18px] leading-[26px] font-normal tracking-[-0.5px] text-black lg:text-[20px]">
                         {project.body}
                       </p>
@@ -131,7 +131,7 @@ export default async function StudioPage() {
                         href={project.href || "#"}
                         className="group inline-flex items-center gap-2 rounded-pill border border-black px-[17px] py-[17px] font-satoshi text-[14px] leading-4 font-medium text-black uppercase"
                       >
-                        <CtaHoverLabel>View</CtaHoverLabel>
+                        <CtaHoverLabel>View Project</CtaHoverLabel>
                         <Arrow src="/assets/images/branding-agency/arrow-up-right-black.png" />
                       </a>
                     </div>

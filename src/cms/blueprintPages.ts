@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getPayloadClient } from "@/cms/getPayload";
 import { resolveMediaUrl } from "@/cms/media";
 import { distributeLogosTriangle } from "@/cms/content";
+import { workCoverForName } from "@/cms/workPage";
 import { relatedSlug, resolvedClientHref } from "@/cms/urls";
 import type { ClientLogo } from "@/data/clients";
 import type { BrandingStrategyContent } from "@/cms/brandingStrategy";
@@ -350,7 +351,8 @@ async function resolveBlueprintProjects(
     }
   }
 
-  const resolved = rows.map((project, index) => {
+  const resolved = await Promise.all(
+    rows.map(async (project, index) => {
     let linked =
       project?.client && typeof project.client === "object" ? project.client : null;
 
@@ -368,10 +370,16 @@ async function resolveBlueprintProjects(
       project?.heading?.trim() || project?.name?.trim() || linked?.name?.trim() || "";
     if (!name) return null;
 
-    const image = mediaSrc(
+    const ownImage = mediaSrc(
       project?.image || linked?.hero?.image || linked?.heroImage,
-      DEFAULT_HERO_IMAGE,
+      "",
     );
+    let image = ownImage;
+    if (!image) {
+      image = await workCoverForName(name);
+      if (!image && linked?.name) image = await workCoverForName(linked.name);
+    }
+    if (!image) image = DEFAULT_HERO_IMAGE;
     const trimmedExplicit = project?.href?.trim();
     const studySlug =
       linked?.projectType === "direct"
@@ -400,12 +408,13 @@ async function resolveBlueprintProjects(
       name,
       description,
       href,
-      ctaText: "View",
+      ctaText: "View Project",
       key: `${keyPrefix}-proj-${index}`,
       tab: project?.category?.trim() || project?.tab?.trim() || undefined,
       order,
     };
-  });
+    }),
+  );
 
   return resolved
     .filter((p): p is NonNullable<typeof p> => Boolean(p))

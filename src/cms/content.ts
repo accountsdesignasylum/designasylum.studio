@@ -29,6 +29,7 @@ import {
   type Testimonial,
 } from "@/data/testimonials";
 import { faqItems as fallbackFaq, type FaqItem } from "@/data/faq";
+import { workCoverForName } from "@/cms/workPage";
 import {
   FOOTER_COLUMNS as fallbackFooterColumns,
   AI_LINKS as fallbackAiLinks,
@@ -583,23 +584,36 @@ const fetchFeaturedProjects = cmsCache(
         payload,
         result.docs.map((doc) => doc.client),
       );
-      const mapped = result.docs
-        .map((doc, index) => {
-          const src =
-            safeMediaUrl(doc.image) ||
-            fallbackProjects[index % fallbackProjects.length]?.image ||
-            fallbackProjects[0].image;
-          return {
-            name: String(doc.name),
-            description: String(doc.description),
-            metric: String(doc.metric || ""),
-            metricLabel: String(doc.metricLabel || ""),
-            image: src,
-            alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} preview`),
-            href: hrefFromClientField(lookups, doc.client, "#"),
-          };
-        })
-        .filter((row): row is FeaturedProject => Boolean(row));
+      const mapped = (
+        await Promise.all(
+          result.docs.map(async (doc, index) => {
+            const own = safeMediaUrl(doc.image);
+            let fromWork = "";
+            if (!own) {
+              fromWork = await workCoverForName(String(doc.name || ""));
+              const clientName =
+                doc.client && typeof doc.client === "object" && "name" in doc.client
+                  ? String((doc.client as { name?: string | null }).name || "")
+                  : "";
+              if (!fromWork && clientName) fromWork = await workCoverForName(clientName);
+            }
+            const src =
+              own ||
+              fromWork ||
+              fallbackProjects[index % fallbackProjects.length]?.image ||
+              fallbackProjects[0].image;
+            return {
+              name: String(doc.name),
+              description: String(doc.description),
+              metric: String(doc.metric || ""),
+              metricLabel: String(doc.metricLabel || ""),
+              image: src,
+              alt: String(doc.alt || resolveMediaAlt(doc.image) || `${doc.name} preview`),
+              href: hrefFromClientField(lookups, doc.client, "#"),
+            };
+          }),
+        )
+      ).filter((row): row is FeaturedProject => Boolean(row));
       return mapped.length ? mapped : fallbackProjects;
     } catch (error) {
       console.warn("[cms] featured projects fallback", error);

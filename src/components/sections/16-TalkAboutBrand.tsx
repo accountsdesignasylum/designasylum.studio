@@ -236,13 +236,13 @@ export function TalkAboutBrand() {
             </p>
           ) : null}
 
-          <div className="pt-2">
+          <div className="flex justify-center pt-2 lg:justify-start">
             <PillButton
               variant="dark"
               size="lg"
               type="submit"
               disabled={status === "submitting"}
-              className="h-[56px] w-full max-w-[290px] justify-between !border-black !px-[19.84px] font-satoshi text-[14px] font-medium leading-4 tracking-normal disabled:opacity-50"
+              className="mx-auto h-[56px] w-full max-w-[290px] justify-between !border-black !px-[19.84px] font-satoshi text-[14px] font-medium leading-4 tracking-normal disabled:opacity-50 lg:mx-0"
             >
               {status === "submitting" ? "Sending" : "Submit"}
             </PillButton>

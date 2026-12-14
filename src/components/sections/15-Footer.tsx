@@ -10,6 +10,70 @@ import { FitWordmark } from "@/components/ui/FitWordmark";
 import { AiSummaryLinks } from "@/components/ui/AiSummaryLinks";
 import { FOOTER_COLUMNS, AI_LINKS, FOOTER_SOCIAL_LINKS, footerLinkHref, type FooterColumn } from "@/data/footer";
 
+function FooterLinkColumn({ col }: { col: FooterColumn }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
+        {col.title}
+      </h3>
+      <ul className="flex flex-col gap-[9px]">
+        {col.links.map((link) => (
+          <li key={link.label}>
+            {link.href !== null ? (
+              <a
+                href={link.href && link.href !== "#" ? link.href : footerLinkHref(link.label)}
+                className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize transition-opacity hover:opacity-70"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <span className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize">
+                {link.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function FooterFollowColumn() {
+  return (
+    <div className="flex flex-col gap-4">
+      <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
+        Follow Us
+      </h3>
+      <div className="flex gap-4 text-[#1D1D1D]">
+        <a
+          href={FOOTER_SOCIAL_LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <SocialLinkedIn className="h-5 w-5" />
+        </a>
+        <a
+          href={FOOTER_SOCIAL_LINKS.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <SocialInstagram className="h-5 w-5" />
+        </a>
+        <a
+          href={FOOTER_SOCIAL_LINKS.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+        >
+          <SocialYouTube className="h-5 w-5" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Full Homepage footer:
  * 1) Contact + AI pills
@@ -67,64 +131,31 @@ export function Footer({
 
       {/* Link columns */}
       <div className="relative mx-auto max-w-[1470px] px-5 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6">
+        <div className="flex gap-x-6 md:hidden">
+          {(() => {
+            const mobileItems = [
+              ...columns.map((col) => (
+                <FooterLinkColumn key={col.title} col={col} />
+              )),
+              <FooterFollowColumn key="follow" />,
+            ];
+            return (
+              <>
+                <div className="flex min-w-0 flex-1 flex-col gap-8">
+                  {mobileItems.filter((_, index) => index % 2 === 0)}
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-8">
+                  {mobileItems.filter((_, index) => index % 2 === 1)}
+                </div>
+              </>
+            );
+          })()}
+        </div>
+        <div className="hidden gap-x-6 gap-y-8 md:grid md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6">
           {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-4">
-              <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
-                {col.title}
-              </h3>
-              <ul className="flex flex-col gap-[9px]">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    {link.href !== null ? (
-                      <a
-                        href={link.href && link.href !== "#" ? link.href : footerLinkHref(link.label)}
-                        className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize transition-opacity hover:opacity-70"
-                      >
-                        {link.label}
-                      </a>
-                    ) : (
-                      <span className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize">
-                        {link.label}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <FooterLinkColumn key={col.title} col={col} />
           ))}
-
-          <div className="flex flex-col gap-4">
-            <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
-              Follow Us
-            </h3>
-            <div className="flex gap-4 text-[#1D1D1D]">
-              <a
-                href={FOOTER_SOCIAL_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <SocialLinkedIn className="h-5 w-5" />
-              </a>
-              <a
-                href={FOOTER_SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <SocialInstagram className="h-5 w-5" />
-              </a>
-              <a
-                href={FOOTER_SOCIAL_LINKS.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-              >
-                <SocialYouTube className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
+          <FooterFollowColumn />
         </div>
       </div>
 

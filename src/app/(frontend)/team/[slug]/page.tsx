@@ -304,9 +304,9 @@ export default async function TeamPersonPage({ params }: Props) {
                           </p>
                           <a
                             href={project.href || "#"}
-                            className="group inline-flex h-11 w-[154px] items-center justify-center gap-2 rounded-pill border border-black font-satoshi text-[12px] leading-4 font-medium text-black uppercase lg:h-[50px] lg:text-[14px]"
+                            className="group inline-flex h-11 w-auto items-center justify-center gap-2 rounded-pill border border-black px-4 font-satoshi text-[12px] leading-4 font-medium text-black uppercase lg:h-[50px] lg:text-[14px]"
                           >
-                            <CtaHoverLabel>View</CtaHoverLabel>
+                            <CtaHoverLabel>View Project</CtaHoverLabel>
                             <Arrow />
                           </a>
                         </div>

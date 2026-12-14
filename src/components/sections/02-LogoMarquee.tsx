@@ -157,17 +157,28 @@ export async function LogoMarquee({
                 : "max-w-[358px] sm:max-w-[480px] md:max-w-[680px] gap-3 sm:gap-4"
               }`}
           >
-            {allLogos.map((logo, i) => (
-              <LogoCard
-                key={`m-${logo.name}-${i}-${logo.image}`}
-                logo={logo}
-                className={
-                  i === allLogos.length - 1 && allLogos.length % 2 === 1
-                    ? "col-span-2 mx-auto w-1/2"
-                    : ""
-                }
-              />
-            ))}
+            {allLogos.map((logo, i) => {
+              const isLastOdd = i === allLogos.length - 1 && allLogos.length % 2 === 1;
+              if (isLastOdd && !service && !location) {
+                return (
+                  <div
+                    key={`m-${logo.name}-${i}-${logo.image}`}
+                    className="col-span-2 flex justify-center"
+                  >
+                    <div className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1rem)/2)]">
+                      <LogoCard logo={logo} />
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <LogoCard
+                  key={`m-${logo.name}-${i}-${logo.image}`}
+                  logo={logo}
+                  className={isLastOdd ? "col-span-2 mx-auto w-1/2" : ""}
+                />
+              );
+            })}
           </div>
         )}
       </div>
