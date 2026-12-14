@@ -11,11 +11,10 @@ import { PillButton } from "@/components/ui/PillButton";
 // Clocks sit in the middle. TEAM · STUDIO sit next to BOOK A CALL.
 const LEFT_NAV_LINKS = ["Works", "Clients"];
 const RIGHT_NAV_LINKS = ["Team", "Studio"];
-const MOBILE_MENU_LINKS = ["Works", "Clients", "Thinking", "Team", "Studio"];
+const MOBILE_MENU_LINKS = ["Works", "Clients", "Team", "Studio"];
 const NAV_HREFS: Record<string, string> = {
   Works: "/work",
   Clients: "/clients",
-  Thinking: "/work/thinking",
   Team: "/team",
   Studio: "/studio",
 };
