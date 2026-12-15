@@ -42,7 +42,17 @@ export function AboutPoints() {
       data-nav="dark"
       className="relative w-full overflow-hidden frame:aspect-[1470/913]"
     >
-      <div className="absolute inset-0 frame:hidden" aria-hidden="true">
+      <div className="absolute inset-0 md:hidden" aria-hidden="true">
+        <Image quality={90}
+          src="/assets/images/about-points-photo.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[58%_center]"
+        />
+      </div>
+
+      <div className="absolute inset-0 hidden md:block frame:hidden" aria-hidden="true">
         <Image quality={90}
           src="/assets/images/about-points-photo.png"
           alt=""
@@ -71,10 +81,19 @@ export function AboutPoints() {
         />
       </div>
 
+      <Image
+        quality={90}
+        src="/assets/images/about-points-asterisk.png"
+        alt=""
+        width={50}
+        height={50}
+        className="pointer-events-none absolute top-5 right-5 z-10 md:hidden"
+      />
+
       <div className="relative z-10 flex min-h-[658px] flex-col items-center px-5 pb-14 pt-20 sm:min-h-[720px] sm:px-6 sm:pb-16 sm:pt-24 md:items-stretch frame:hidden">
-        <ol className="flex w-full max-w-[300px] flex-col items-center gap-10 text-center md:max-w-none md:grid md:grid-cols-3 md:items-stretch md:gap-8 md:text-left">
+        <ol className="flex w-full flex-col items-start gap-10 text-left md:max-w-none md:grid md:grid-cols-3 md:items-stretch md:gap-8 md:text-left">
           {ABOUT_POINTS.map((point) => (
-            <li key={point.number} className="flex flex-col items-center gap-[7px] md:items-start">
+            <li key={point.number} className="flex flex-col items-start gap-[7px] md:items-start">
               <span className="font-figtree text-[28px] font-medium leading-none tracking-[-0.5px] text-white">
                 {point.number}
               </span>
