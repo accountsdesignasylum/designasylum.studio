@@ -14,6 +14,10 @@ type CmsMediaFillProps = {
   sizes: string;
   priority?: boolean;
   autoFit?: boolean;
+  /** Skip the image resizer and use the uploaded file. */
+  unoptimized?: boolean;
+  /** `cover` crops to the cell. `contain` keeps the whole file. */
+  fit?: "cover" | "contain";
 };
 
 function fittedPixels(width?: number, height?: number): { width: number; height: number } {
@@ -38,6 +42,8 @@ export function CmsMediaFill({
   sizes,
   priority = false,
   autoFit = false,
+  unoptimized = false,
+  fit = "cover",
 }: CmsMediaFillProps) {
   const videoSrc =
     (video && typeof video === "string" && isVideoSrc(video) && video.trim() ? video.trim() : null) ||
@@ -91,7 +97,7 @@ export function CmsMediaFill({
         className={
           autoFit
             ? "block h-auto w-full object-contain"
-            : "absolute inset-0 h-full w-full object-cover"
+            : `absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`
         }
         style={autoFit ? { width: "100%", height: "auto" } : undefined}
         onError={() => {
@@ -148,7 +154,8 @@ export function CmsMediaFill({
       alt={alt}
       fill
       priority={priority}
-      className="object-cover"
+      unoptimized={unoptimized}
+      className={fit === "contain" ? "object-contain" : "object-cover"}
       sizes={sizes}
       onError={() => {
         if (!hasError) {
