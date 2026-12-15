@@ -175,7 +175,13 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
         </span>
 
         {caption.name ? (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black from-35% via-black/95 to-transparent px-4 pt-16 pb-4">
+          <div
+            className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end px-4 pb-4"
+            style={{
+              background:
+                "linear-gradient(0.6deg, #000000 -4.02%, rgba(102, 102, 102, 0) 30.05%)",
+            }}
+          >
             <p className="font-satoshi text-[16px] font-medium leading-[19px] whitespace-nowrap text-white">
               {caption.name}
             </p>

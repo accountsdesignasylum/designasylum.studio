@@ -12,8 +12,9 @@ function displayListNumber(value: string) {
 }
 
 function CaseStudyRow({ study }: { study: CaseStudy }) {
-  // Header (281×45) with View under it. Description (326×73) on the
-  // right, and the tag pills directly beneath that description.
+  // Phone: heading, description, View Project, then tags.
+  // Frame: heading with the button under it on the left; description
+  // (326×73) and the tag pills on the right.
   return (
     <div className="flex flex-col gap-4 border-b border-hairline py-8 first:pt-0 last:border-b-0 frame:flex-row frame:items-start frame:justify-between frame:gap-8 frame:py-10">
       <div className="contents frame:relative frame:block frame:min-h-[142px] frame:w-[281px] frame:shrink-0">
@@ -33,11 +34,11 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
         </PillButton>
       </div>
 
-      <div className="order-2 w-full max-w-[326px] frame:order-none frame:w-[326px] frame:shrink-0">
-        <p className="font-satoshi text-sm leading-relaxed text-black frame:h-[73px]">
+      <div className="contents frame:block frame:w-[326px] frame:shrink-0">
+        <p className="order-2 w-full max-w-[326px] font-satoshi text-sm leading-relaxed text-black frame:order-none frame:h-[73px]">
           {study.description}
         </p>
-        <div className="flex flex-wrap content-start gap-2 pt-3.5 frame:h-[98px] frame:pt-[14px]">
+        <div className="order-4 flex w-full max-w-[326px] flex-wrap content-start gap-2 pt-0 frame:order-none frame:h-[98px] frame:pt-[14px]">
           {study.tags.map((tag) => (
             <span
               key={tag}

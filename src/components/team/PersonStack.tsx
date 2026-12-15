@@ -16,27 +16,31 @@ const SLOTS = [
  */
 export function PersonStack({ images }: { images: Array<string | null> }) {
   const slides = [0, 1, 2].map((index) => images[index] || null);
-  const frontRef = useRef(0);
+  const stepRef = useRef(0);
   const [front, setFront] = useState(0);
+  const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState<"next" | "prev" | null>(null);
   const [drag, setDrag] = useState(0);
   const startX = useRef<number | null>(null);
   const reduced = useRef(false);
 
   useEffect(() => {
-    frontRef.current = front;
-  }, [front]);
+    stepRef.current = step;
+  }, [step]);
 
   const show = useCallback(
     (direction: "next" | "prev") => {
       if (leaving) return;
-      if (direction === "prev" && frontRef.current === 0) return;
+      if (direction === "prev" && stepRef.current === 0) return;
+      const delta = direction === "next" ? 1 : -1;
       if (reduced.current) {
+        setStep((current) => Math.max(0, current + delta));
         setFront((current) => (current + (direction === "next" ? 1 : 2)) % 3);
         return;
       }
       setLeaving(direction);
       window.setTimeout(() => {
+        setStep((current) => Math.max(0, current + delta));
         setFront((current) => (current + (direction === "next" ? 1 : 2)) % 3);
         setLeaving(null);
         setDrag(0);
@@ -57,7 +61,7 @@ export function PersonStack({ images }: { images: Array<string | null> }) {
       <button
         type="button"
         aria-label="Previous photo"
-        disabled={front === 0}
+        disabled={step === 0}
         onClick={() => show("prev")}
         className="absolute left-0 z-40 hidden size-10 cursor-pointer items-center justify-center rounded-lg bg-black/8 disabled:cursor-not-allowed disabled:opacity-40 lg:flex"
       >
@@ -78,7 +82,7 @@ export function PersonStack({ images }: { images: Array<string | null> }) {
           const delta = event.clientX - startX.current;
           startX.current = null;
           if (delta <= -48) show("next");
-          else if (delta >= 48 && front !== 0) show("prev");
+          else if (delta >= 48 && step !== 0) show("prev");
           else setDrag(0);
         }}
         onPointerCancel={() => {
