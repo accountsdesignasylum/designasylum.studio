@@ -10,11 +10,31 @@ import { DesignAsylumWordmark } from "@/components/ui/DesignAsylumWordmark";
  * Shared by the Homepage/Client Hub footer and the Case Study footer.
  * The `text` prop is retained for call-site compatibility but unused.
  */
-export function FitWordmark({}: { text?: string } = {}) {
+export function FitWordmark({
+  fullBleedFrom = "lg",
+}: {
+  text?: string;
+  /** Homepage waits until the 1470px frame. Every other footer stays on lg. */
+  fullBleedFrom?: "lg" | "frame";
+} = {}) {
+  const frameBleed = fullBleedFrom === "frame";
+
   return (
-    <div className="mt-14 flex w-full justify-center lg:mt-[109px] lg:block">
+    <div
+      className={
+        frameBleed
+          ? "mt-14 flex w-full justify-center frame:mt-[109px] frame:block"
+          : "mt-14 flex w-full justify-center lg:mt-[109px] lg:block"
+      }
+    >
       {/* Mobile artboard: 351.8 × 43.91. Desktop fills the 1402px frame. */}
-      <DesignAsylumWordmark className="block h-[43.906px] w-[351.799px] max-w-full text-white lg:h-auto lg:w-full" />
+      <DesignAsylumWordmark
+        className={
+          frameBleed
+            ? "block h-[43.906px] w-[351.799px] max-w-full text-white frame:h-auto frame:w-full"
+            : "block h-[43.906px] w-[351.799px] max-w-full text-white lg:h-auto lg:w-full"
+        }
+      />
     </div>
   );
 }

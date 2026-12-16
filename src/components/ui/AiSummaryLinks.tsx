@@ -25,20 +25,54 @@ function AiPill({ name }: { name: string }) {
   );
 }
 
-export function AiSummaryLinks({ links = AI_LINKS }: { links?: string[] }) {
+export function AiSummaryLinks({
+  links = AI_LINKS,
+  alignFrom = "lg",
+}: {
+  links?: string[];
+  /** Homepage keeps the left stack until 1470px. Default matches the lg footer. */
+  alignFrom?: "lg" | "frame";
+}) {
   const rows: string[][] = [];
   for (let i = 0; i < links.length; i += 2) {
     rows.push(links.slice(i, i + 2));
   }
 
+  const frameAlign = alignFrom === "frame";
+
   return (
-    <div className="flex w-full flex-col items-start gap-5 lg:items-end">
-      <p className="h-[15px] max-w-full text-left font-satoshi text-[12px] leading-[15px] font-bold tracking-[-0.4px] whitespace-nowrap text-black uppercase lg:w-[290px] lg:text-right lg:font-figtree lg:text-[11px] lg:font-medium lg:tracking-[0.14em] lg:text-[#1D1D1D]">
+    <div
+      className={
+        frameAlign
+          ? "flex w-full flex-col items-start gap-5 frame:items-end"
+          : "flex w-full flex-col items-start gap-5 lg:items-end"
+      }
+    >
+      <p
+        className={
+          frameAlign
+            ? "h-[15px] max-w-full text-left font-satoshi text-[12px] leading-[15px] font-bold tracking-[-0.4px] whitespace-nowrap text-black uppercase frame:w-[290px] frame:text-right frame:font-figtree frame:text-[11px] frame:font-medium frame:tracking-[0.14em] frame:text-[#1D1D1D]"
+            : "h-[15px] max-w-full text-left font-satoshi text-[12px] leading-[15px] font-bold tracking-[-0.4px] whitespace-nowrap text-black uppercase lg:w-[290px] lg:text-right lg:font-figtree lg:text-[11px] lg:font-medium lg:tracking-[0.14em] lg:text-[#1D1D1D]"
+        }
+      >
         Ask AI for a summary of Design Asylum
       </p>
-      <div className="flex flex-col items-start gap-2 lg:items-end">
+      <div
+        className={
+          frameAlign
+            ? "flex flex-col items-start gap-2 frame:items-end"
+            : "flex flex-col items-start gap-2 lg:items-end"
+        }
+      >
         {rows.map((row) => (
-          <div key={row.join("-")} className="flex justify-start gap-2 lg:justify-end">
+          <div
+            key={row.join("-")}
+            className={
+              frameAlign
+                ? "flex justify-start gap-2 frame:justify-end"
+                : "flex justify-start gap-2 lg:justify-end"
+            }
+          >
             {row.map((name) => (
               <AiPill key={name} name={name} />
             ))}

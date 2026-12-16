@@ -11,11 +11,11 @@ import { Accent } from "@/components/ui/SectionHeading";
  */
 export function Hero() {
   return (
-    <section className="relative z-0 h-[720px] w-full overflow-visible bg-white sm:h-[780px] frame:aspect-[1470/1225] frame:h-auto frame:min-h-0">
+    <section className="relative z-0 h-[720px] w-full overflow-x-clip bg-white sm:h-[780px] frame:aspect-[1470/1225] frame:h-auto frame:min-h-0">
       {/* Rectangle 1 — hero photograph, rotated 180° */}
       <div
         data-nav="dark"
-        className="absolute inset-x-0 top-0 h-[58%] rotate-180 overflow-hidden frame:top-[calc(-160/1225*100%)] frame:aspect-[1470/831] frame:h-auto"
+        className="absolute inset-x-0 top-0 h-[58%] rotate-180 overflow-hidden md:h-full frame:top-[calc(-160/1225*100%)] frame:aspect-[1470/831] frame:h-auto"
         aria-hidden="true"
       >
         <Image quality={90}
@@ -30,41 +30,23 @@ export function Hero() {
       </div>
 
       {/*
-        Rectangle 6 — fade overlays (Figma exports), not CSS gradients.
-        Mobile: 390×636 Figma crop at native aspect (no vertical stretch).
-        Previous h-[135%] + object-cover stretched the asset so the white
-        band landed below the logo cards and left cyan at the Hero edge.
-        Natural height keeps blue→cyan through the quote and near-white
-        before LogoMarquee. Desktop (lg+): unchanged.
+        Rectangle 6 — Figma radial on the same 1470×636 box.
+        Center sits at 97.6% of the box: white at the bottom, cyan/blue
+        in the middle, transparent top over the hero photo.
+        Phones: start 80px above the photo’s bottom edge so the
+        transparent stop covers the photo and no white band shows.
+        768–1469px: start at 70% so the solid blue sits below the head.
+        Frame: top 429, full width of the 1470 hero.
       */}
       <div
         data-nav="light"
-        className="pointer-events-none absolute inset-x-0 top-[40%] aspect-[390/636] w-full frame:hidden"
         aria-hidden="true"
-      >
-        <Image quality={90}
-          src="/assets/images/hero-fade-overlay-mobile.png"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="(max-width: 1469px) 100vw, 1px"
-          className="object-fill"
-        />
-      </div>
-      <div
-        data-nav="light"
-        className="pointer-events-none absolute inset-x-0 top-[calc(429/1225*100%)] hidden h-[calc(636/1225*100%)] frame:block"
-        aria-hidden="true"
-      >
-        <Image quality={90}
-          src="/assets/images/hero-fade-overlay.png"
-          alt=""
-          fill
-          sizes="(min-width: 1470px) 100vw, 1px"
-          className="object-fill"
-        />
-      </div>
+        className="pointer-events-none absolute top-[calc(58%-80px)] left-1/2 h-[636px] w-[1470px] -translate-x-1/2 md:top-[70%] frame:top-[429px] frame:left-0 frame:w-full frame:translate-x-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 175.7% 95.66% at 50% 97.6%, #FFFFFF 25.89%, #7BCFE9 62.98%, #3481F4 89.9%, rgba(52, 129, 244, 0) 100%)",
+        }}
+      />
 
       <div className="contents md:relative md:z-10 md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:items-start md:gap-x-8 md:gap-y-10 md:px-8 md:pt-28 frame:contents">
         <h1 className="relative z-10 max-w-[20ch] px-5 pt-28 font-figtree text-[32px] font-medium leading-[1.05] tracking-[-1.5px] text-white sm:px-6 sm:text-3xl sm:tracking-[-2px] md:static md:max-w-none md:px-0 md:pt-0 frame:absolute frame:top-[15.35%] frame:left-[4.08%] frame:w-[592px] frame:max-w-[40.27%] frame:px-0 frame:pt-0 frame:text-hero frame:leading-none">

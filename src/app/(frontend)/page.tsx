@@ -96,5 +96,5 @@ async function HomeFaq() {
 
 async function HomeFooter() {
   const footer = await getFooter();
-  return <Footer columns={footer.columns} aiLinks={footer.aiLinks} />;
+  return <Footer columns={footer.columns} aiLinks={footer.aiLinks} layout="home" />;
 }

@@ -82,14 +82,18 @@ function FooterFollowColumn() {
  *
  * Mobile: stacked contact, AI 2×2, links 2-col.
  * Desktop (lg+): original 2-col contact/AI + 8-col links.
+ * Homepage (`layout="home"`) keeps the stacked footer until the 1470px frame.
  */
 export function Footer({
   columns = FOOTER_COLUMNS,
   aiLinks = AI_LINKS,
+  layout = "default",
 }: {
   columns?: FooterColumn[];
   aiLinks?: string[];
+  layout?: "default" | "home";
 }) {
+  const home = layout === "home";
   return (
     <footer
       data-nav="dark"
@@ -108,7 +112,13 @@ export function Footer({
       />
 
       {/* Contact + AI */}
-      <div className="relative mx-auto grid max-w-[1470px] grid-cols-1 gap-10 px-5 pt-12 pb-8 sm:px-6 sm:pt-14 lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-12 lg:pt-14 lg:pb-24">
+      <div
+        className={
+          home
+            ? "relative mx-auto grid max-w-[1470px] grid-cols-1 gap-10 px-5 pt-12 pb-8 sm:px-6 sm:pt-14 frame:grid-cols-2 frame:items-start frame:gap-8 frame:px-12 frame:pt-14 frame:pb-24"
+            : "relative mx-auto grid max-w-[1470px] grid-cols-1 gap-10 px-5 pt-12 pb-8 sm:px-6 sm:pt-14 lg:grid-cols-2 lg:items-start lg:gap-8 lg:px-12 lg:pt-14 lg:pb-24"
+        }
+      >
         <div className="flex flex-col">
           <a
             href="mailto:accounts@designasylum.in"
@@ -124,14 +134,14 @@ export function Footer({
           </a>
         </div>
 
-        <div className="flex flex-col items-start lg:items-end">
-          <AiSummaryLinks links={aiLinks} />
+        <div className={home ? "flex flex-col items-start frame:items-end" : "flex flex-col items-start lg:items-end"}>
+          <AiSummaryLinks links={aiLinks} alignFrom={home ? "frame" : "lg"} />
         </div>
       </div>
 
       {/* Link columns */}
       <div className="relative mx-auto max-w-[1470px] px-5 sm:px-6 lg:px-12">
-        <div className="flex gap-x-6 md:hidden">
+        <div className={home ? "flex gap-x-6 frame:hidden" : "flex gap-x-6 md:hidden"}>
           {(() => {
             const mobileItems = [
               ...columns.map((col) => (
@@ -151,7 +161,13 @@ export function Footer({
             );
           })()}
         </div>
-        <div className="hidden gap-x-6 gap-y-8 md:grid md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6">
+        <div
+          className={
+            home
+              ? "hidden gap-x-6 gap-y-8 frame:grid frame:grid-cols-8 frame:gap-x-6"
+              : "hidden gap-x-6 gap-y-8 md:grid md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6"
+          }
+        >
           {columns.map((col) => (
             <FooterLinkColumn key={col.title} col={col} />
           ))}
@@ -161,7 +177,7 @@ export function Footer({
 
       {/* Desktop wordmark: 1470 frame, left 33.4px. Mobile logo is 351.8×43.9, centered. */}
       <div className="relative mx-auto w-full max-w-[1470px] px-[19.1px] lg:px-[33.4px]">
-        <FitWordmark text="Design_ Asylum" />
+        <FitWordmark text="Design_ Asylum" fullBleedFrom={home ? "frame" : "lg"} />
       </div>
 
       <div className="relative mx-auto max-w-[1470px] px-5 pb-8 sm:px-6 lg:px-[60px]">
