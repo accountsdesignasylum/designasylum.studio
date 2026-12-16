@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Doto, Figtree, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import {
   GoogleTagManager,
   GoogleTagManagerNoscript,
@@ -29,6 +30,27 @@ const doto = Doto({
   variable: "--font-doto",
   subsets: ["latin"],
   weight: "900",
+});
+
+// Same Satoshi Regular (400) and Medium (500) the page already used.
+// Self-hosted so the family no longer waits on the Fontshare stylesheet.
+const satoshi = localFont({
+  src: [
+    {
+      path: "./fonts/Satoshi-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Satoshi-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export const viewport: Viewport = {
@@ -70,23 +92,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${playfairDisplay.variable} ${doto.variable} h-full scroll-smooth antialiased`}
+      className={`${figtree.variable} ${playfairDisplay.variable} ${doto.variable} ${satoshi.variable} h-full scroll-smooth antialiased`}
     >
       <GoogleTagManager />
-      <head>
-        {/*
-          Satoshi (design.md: font-family Satoshi, weight 400, style Regular)
-          is not available on Google Fonts, so it can't go through next/font/google.
-          It is loaded here via Fontshare's hosted CSS API (its official distributor).
-          TODO: once licensed font files are supplied, migrate to next/font/local
-          for full self-hosting/optimization parity with Figtree and Playfair Display.
-        */}
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="flex min-h-full flex-col bg-white">
         <GoogleTagManagerNoscript />
         <div className="mx-auto flex min-h-full w-full max-w-[1470px] flex-1 flex-col bg-white">

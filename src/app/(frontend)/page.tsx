@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import { NavBar } from "@/components/layout/NavBar";
 import { Hero } from "@/components/sections/01-Hero";
@@ -46,32 +47,54 @@ const TalkAboutBrand = dynamic(
 
 /**
  * Homepage composition only (ignore Updated Homepage UI frames).
+ * Hero is outside the suspense boundary so it can be sent before the
+ * FAQ and footer CMS reads. The sections below keep their components.
  */
-export default async function Home() {
-  const [faqItems, footer] = await Promise.all([getFaqItems(), getFooter()]);
-
+export default function Home() {
   return (
     <>
       <NavBar />
       <main data-nav="light" className="bg-white">
         <Hero />
-        <LogoMarquee />
-        <FeaturedProjects />
-        <Services />
-        <ContactForm />
-        <PortfolioGrid />
-        <VideoEmbed />
-        <ArticleCta />
-        <PainPoints />
-        <ClientsGrid />
-        <AboutPoints />
-        <CaseStudies />
-        <BookStrategyCta />
-        <TestimonialVideos />
-        <FAQ items={faqItems} />
-        <TalkAboutBrand />
+        <Suspense fallback={null}>
+          <HomeAfterHero />
+        </Suspense>
       </main>
-      <Footer columns={footer.columns} aiLinks={footer.aiLinks} />
+      <Suspense fallback={null}>
+        <HomeFooter />
+      </Suspense>
     </>
   );
+}
+
+function HomeAfterHero() {
+  return (
+    <>
+      <LogoMarquee />
+      <FeaturedProjects />
+      <Services />
+      <ContactForm />
+      <PortfolioGrid />
+      <VideoEmbed />
+      <ArticleCta />
+      <PainPoints />
+      <ClientsGrid />
+      <AboutPoints />
+      <CaseStudies />
+      <BookStrategyCta />
+      <TestimonialVideos />
+      <HomeFaq />
+      <TalkAboutBrand />
+    </>
+  );
+}
+
+async function HomeFaq() {
+  const faqItems = await getFaqItems();
+  return <FAQ items={faqItems} />;
+}
+
+async function HomeFooter() {
+  const footer = await getFooter();
+  return <Footer columns={footer.columns} aiLinks={footer.aiLinks} />;
 }

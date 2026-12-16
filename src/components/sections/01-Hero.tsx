@@ -46,6 +46,8 @@ export function Hero() {
           src="/assets/images/hero-fade-overlay-mobile.png"
           alt=""
           fill
+          priority
+          fetchPriority="high"
           sizes="(max-width: 1469px) 100vw, 1px"
           className="object-fill"
         />
