@@ -92,6 +92,8 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
   const [playing, setPlaying] = useState(false);
   const caption = overlayText(item);
   const hasVideo = Boolean(item.video);
+  const still = item.image || undefined;
+  const videoSrc = still ? item.video : `${item.video}#t=0.1`;
 
   function onOpen() {
     if (!hasVideo) {
@@ -136,10 +138,10 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
           <video
             ref={videoRef}
             className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
-            src={item.video}
-            poster={item.image || undefined}
+            src={videoSrc}
+            poster={still}
             playsInline
-            preload="none"
+            preload={still ? "none" : "metadata"}
             aria-label={item.alt}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
