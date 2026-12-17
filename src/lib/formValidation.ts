@@ -27,6 +27,10 @@ export function validMobile(value: string, minDigits = 4): boolean {
   return digits.length >= minDigits && digits.length <= 15;
 }
 
+export function digitsOnly(value: string, maxDigits = 15): string {
+  return value.replace(/\D/g, "").slice(0, maxDigits);
+}
+
 export function validWebsite(value: string): boolean {
   const raw = value.trim();
   if (!raw) return false;

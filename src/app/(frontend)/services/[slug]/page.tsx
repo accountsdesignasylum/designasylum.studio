@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlueprintPageView } from "@/components/branding-agency/BlueprintPageView";
 import { getFooter } from "@/cms/content";
-import { getServicePageBySlug, isDesignedServiceSlug } from "@/cms/servicePages";
+import { getServicePageBySlug } from "@/cms/servicePages";
 import { getCollectionStaticParams } from "@/cms/staticParams";
 import { buildMetadata } from "@/cms/seo";
 
@@ -48,6 +48,6 @@ export default async function ServiceDynamicPage({ params }: Props) {
   }
 
   return (
-    <BlueprintPageView page={page} footer={footer} showOffer={isDesignedServiceSlug(slug)} />
+    <BlueprintPageView page={page} footer={footer} />
   );
 }

@@ -460,6 +460,16 @@ async function ensureCascadeForeignKeys(client: QueryClient): Promise<void> {
       parentTable: "industry_pages_sections",
     },
     {
+      table: "industry_pages_sections_blocks_paragraphs",
+      constraint: "industry_pages_sections_blocks_paragraphs_parent_fk",
+      parentTable: "industry_pages_sections_blocks",
+    },
+    {
+      table: "industry_pages_sections_blocks",
+      constraint: "industry_pages_sections_blocks_parent_fk",
+      parentTable: "industry_pages_sections",
+    },
+    {
       table: "industry_pages_sections_pointers",
       constraint: "industry_pages_sections_pointers_parent_fk",
       parentTable: "industry_pages_sections",

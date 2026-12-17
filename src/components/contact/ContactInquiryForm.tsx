@@ -9,6 +9,7 @@ import { SplitHeading } from "@/components/ui/SectionHeading";
 import { submitContactLead } from "@/lib/submitContactLead";
 import {
   COMPANY_TYPE_OPTIONS,
+  digitsOnly,
   validateContactFields,
   type ContactFieldErrors,
 } from "@/lib/formValidation";
@@ -165,7 +166,10 @@ export function ContactInquiryForm({
                 placeholder="1234567890"
                 aria-invalid={Boolean(errors.mobileNumber)}
                 aria-describedby={errors.mobileNumber ? "contact-mobile-error" : undefined}
-                onChange={() => clearField("mobileNumber")}
+                onChange={(event) => {
+                  event.currentTarget.value = digitsOnly(event.currentTarget.value);
+                  clearField("mobileNumber");
+                }}
                 className={`${controlClass(Boolean(errors.mobileNumber))} min-w-0 flex-1`}
               />
             </CountryCodeSelect>
