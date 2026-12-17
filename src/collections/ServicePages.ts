@@ -159,7 +159,12 @@ export const ServicePages: CollectionConfig = {
                       "Optionally pick a logo from Collections > Client Logos. Leave image upload and name empty to use it automatically.",
                   },
                 },
-                imageUpload,
+                {
+                  name: "image",
+                  type: "upload",
+                  relationTo: "media",
+                  admin: { description: "Leave empty to use image from selected client logo." },
+                },
                 {
                   name: "name",
                   type: "text",

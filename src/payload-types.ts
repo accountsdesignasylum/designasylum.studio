@@ -1651,6 +1651,9 @@ export interface ServicePage {
          * Optionally pick a logo from Collections > Client Logos. Leave image upload and name empty to use it automatically.
          */
         clientLogo?: (number | null) | ClientLogo;
+        /**
+         * Leave empty to use image from selected client logo.
+         */
         image?: (number | null) | Media;
         /**
          * Leave empty to use client logo name.
@@ -1873,6 +1876,9 @@ export interface SolutionPage {
          * Optionally pick a logo from Collections > Client Logos. Leave image upload and name empty to use it automatically.
          */
         clientLogo?: (number | null) | ClientLogo;
+        /**
+         * Leave empty to use image from selected client logo.
+         */
         image?: (number | null) | Media;
         /**
          * Leave empty to use client logo name.
@@ -2095,6 +2101,9 @@ export interface WorkServicePage {
          * Optionally pick a logo from Collections > Client Logos. Leave image upload and name empty to use it automatically.
          */
         clientLogo?: (number | null) | ClientLogo;
+        /**
+         * Leave empty to use image from selected client logo.
+         */
         image?: (number | null) | Media;
         /**
          * Leave empty to use client logo name.
@@ -2364,6 +2373,9 @@ export interface LocationPage {
          * Optionally pick a logo from Collections > Client Logos. Leave image upload and name empty to use it automatically.
          */
         clientLogo?: (number | null) | ClientLogo;
+        /**
+         * Leave empty to use image from selected client logo.
+         */
         image?: (number | null) | Media;
         /**
          * Leave empty to use client logo name.

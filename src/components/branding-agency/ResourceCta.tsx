@@ -46,6 +46,10 @@ const defaultHeading = (
 const defaultBody =
   "From strategy and design to development and marketing, we're ready when you are.";
 
+/** Same radial as the homepage contact wash. White pools at the bottom of an unrotated box. */
+const SERVICE_WASH =
+  "radial-gradient(ellipse 175.7% 95.66% at 50% 97.6%, #FFFFFF 25.89%, #249BF0 62.98%, #0863ED 89.9%, rgba(52, 129, 244, 0) 100%)";
+
 /** Stops from the Location CTA frame 1454:119356. Both radial layers share them. */
 const LOCATION_RADIAL_STOPS =
   "rgb(255,255,255) 25.895%, rgb(200,230,251) 35.166%, rgb(145,205,248) 44.438%, rgb(91,180,244) 53.709%, rgb(63,168,242) 58.345%, rgb(36,155,240) 62.981%, rgb(22,127,238) 76.442%, rgb(8,99,237) 89.904%, rgba(52,129,244,0) 100%";
@@ -114,31 +118,62 @@ export function ResourceCta({
         </>
       ) : (
         <div
-          className="pointer-events-none absolute inset-0 overflow-hidden lg:-top-[150px]"
+          className="pointer-events-none absolute inset-0 overflow-hidden min-[1033px]:-top-[150px]"
           aria-hidden="true"
         >
-          <div className="absolute bottom-0 left-1/2 h-full w-auto -translate-x-1/2 aspect-[1470/1374] lg:inset-x-0 lg:h-auto lg:w-full lg:translate-x-0">
-            <CtaArtwork />
+          {/*
+            Under 1033px: the two desktop layers, scaled to this section.
+            The rotated layer fades white at the top, the other at the bottom,
+            and the dark blue is the overlap in the middle.
+          */}
+          <div className="absolute inset-0 min-[1033px]:hidden">
+            <div
+              className="absolute top-0 overflow-hidden"
+              style={{
+                left: "calc(-732 / 390 * 100%)",
+                width: "calc(1892 / 390 * 100%)",
+                height: "calc(839 / 1374 * 100%)",
+              }}
+            >
+              <div className="absolute inset-0 rotate-180" style={{ background: SERVICE_WASH }} />
+            </div>
+            <div
+              className="absolute overflow-hidden"
+              style={{
+                top: "calc(604 / 1374 * 100%)",
+                left: "calc(-732 / 390 * 100%)",
+                width: "calc(1892 / 390 * 100%)",
+                height: "calc(770 / 1374 * 100%)",
+              }}
+            >
+              <div className="absolute inset-0" style={{ background: SERVICE_WASH }} />
+            </div>
           </div>
-          {/* Dissolves the top of the artwork into the white above the logos.
-              The bottom of the artwork already fades to white on its own. */}
-          <div
-            className="absolute inset-x-0 top-0 h-[300px] lg:h-[380px]"
-            style={{
-              background:
-                "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.94) 22%, rgba(255,255,255,0.62) 50%, rgba(255,255,255,0.22) 78%, rgba(255,255,255,0) 100%)",
-            }}
-          />
+          {/* From 1033px: the two homepage layers inside the 1470×1374 frame. */}
+          <div className="absolute inset-x-0 bottom-0 hidden aspect-[1470/1374] w-full min-[1033px]:block">
+            <div className="absolute inset-x-0 top-0 aspect-[1470/839] overflow-hidden">
+              <div className="absolute inset-0 rotate-180" style={{ background: SERVICE_WASH }} />
+            </div>
+            <div className="absolute inset-x-0 top-[calc(604/1374*100%)] aspect-[1470/770] overflow-hidden">
+              <div className="absolute inset-0" style={{ background: SERVICE_WASH }} />
+            </div>
+          </div>
         </div>
       )}
 
-      <div className="relative z-10 mx-auto aspect-[390/1030] w-full max-w-[1470px] lg:aspect-[1470/1029]">
+      <div
+        className={`relative z-10 mx-auto w-full max-w-[1470px] ${
+          location
+            ? "aspect-[390/1030] lg:aspect-[1470/1029]"
+            : "aspect-[390/1030] min-[1033px]:aspect-[1470/1029]"
+        }`}
+      >
 
         <div
           className={
             location
               ? "absolute top-1/2 left-1/2 z-10 flex w-[min(360px,calc(100%-1.5rem))] -translate-x-1/2 -translate-y-[calc(50%+1.5rem)] flex-col items-center gap-10 text-center lg:top-[calc(394/1029*100%)] lg:w-[545px] lg:translate-y-0 lg:gap-[39px]"
-              : "absolute top-[calc(50.44%-86px)] left-1/2 z-10 flex w-[min(360px,calc(100%-1.5rem))] -translate-x-1/2 flex-col items-center gap-10 text-center lg:top-[calc(33.82%-109px)] lg:w-[545px] lg:gap-[39px]"
+              : "absolute top-[44%] left-1/2 z-10 flex w-[min(360px,calc(100%-1.5rem))] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-10 text-center min-[1033px]:top-[calc(33.82%-109px)] min-[1033px]:w-[545px] min-[1033px]:translate-y-0 min-[1033px]:gap-[39px]"
           }
         >
           <div className="flex w-full flex-col items-center gap-3 lg:gap-6">

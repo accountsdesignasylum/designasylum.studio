@@ -169,9 +169,9 @@ export default async function WhyDesignAsylumPage() {
           </div>
         </section>
 
-        <section data-nav="dark" className="relative isolate mt-16 bg-white lg:mt-[120px]">
+        <section data-nav="dark" className="relative isolate mt-16 flex min-h-[100svh] items-center justify-center bg-white lg:mt-[120px] frame:block frame:min-h-0">
           <div className="pointer-events-none absolute inset-0 overflow-hidden frame:hidden" aria-hidden="true">
-            <div className="absolute bottom-0 left-1/2 h-full w-auto -translate-x-1/2 aspect-[1470/1374]">
+            <div className="absolute top-1/2 left-1/2 h-full min-h-full w-auto min-w-full -translate-x-1/2 -translate-y-1/2 aspect-[1470/1374]">
               <CtaArtwork />
             </div>
             <div
@@ -199,8 +199,8 @@ export default async function WhyDesignAsylumPage() {
               }}
             />
           </div>
-          <div className="relative z-10 mx-auto aspect-[390/885] w-full max-w-[1470px] frame:aspect-[1470/1029]">
-            <div className="absolute top-[25%] left-1/2 flex w-[min(360px,calc(100%-2rem))] -translate-x-1/2 flex-col items-center gap-6 text-center md:w-[min(100%,822px)] frame:top-[calc(404/1029*100%)] frame:w-[545px] frame:translate-y-0 frame:gap-[39px]">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1470px] items-center justify-center frame:block frame:aspect-[1470/1029]">
+            <div className="flex w-[min(360px,calc(100%-2rem))] flex-col items-center gap-6 text-center md:w-[min(100%,822px)] frame:absolute frame:top-[calc(404/1029*100%)] frame:left-1/2 frame:w-[545px] frame:-translate-x-1/2 frame:translate-y-0 frame:gap-[39px]">
               <div className="flex w-full max-w-[822px] flex-col items-center gap-4 frame:w-[822px] frame:gap-6">
                 <h2 className="font-figtree text-[32px] leading-[1.2] font-medium tracking-[-2px] text-white lg:text-[44px] lg:tracking-[-2px] frame:h-[44px] frame:min-h-0 frame:leading-[44px] frame:whitespace-nowrap">
                   <SplitHeading

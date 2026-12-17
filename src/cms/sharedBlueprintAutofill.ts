@@ -70,7 +70,10 @@ export async function autofillBlueprintLogos(
     const logoId = relationId(item.clientLogo);
     const logoDoc = logoId != null ? byId.get(String(logoId)) : undefined;
     if (!logoDoc) continue;
-    if (!item.image && logoDoc.image) item.image = logoDoc.image;
+    if (!item.image && logoDoc.image) {
+      const imageId = relationId(logoDoc.image);
+      if (imageId != null) item.image = imageId;
+    }
     if (!item.name && logoDoc.name) item.name = logoDoc.name;
   }
 }

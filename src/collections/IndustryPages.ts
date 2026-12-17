@@ -167,7 +167,9 @@ export const IndustryPages: CollectionConfig = {
                   },
                 },
                 {
-                  ...imageUpload,
+                  name: "image",
+                  type: "upload",
+                  relationTo: "media",
                   admin: { description: "Leave empty to use image from selected client logo." },
                 },
                 {
