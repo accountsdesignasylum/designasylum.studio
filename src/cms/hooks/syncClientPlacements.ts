@@ -2,6 +2,7 @@ import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
   CollectionBeforeDeleteHook,
+  Where,
 } from "payload";
 import { caseStudies as placeholderCaseStudies } from "../../data/caseStudies";
 
@@ -103,6 +104,225 @@ function parseOrder(value: unknown, defaultVal = 0): number {
   return defaultVal;
 }
 
+function isExplicitlyOff(section: unknown): boolean {
+  return (
+    section != null &&
+    typeof section === "object" &&
+    (section as { enabled?: unknown }).enabled === false
+  );
+}
+
+async function deletePainPointsForClient(req: PlacementReq, clientId: number) {
+  const existing = await req.payload.find({
+    collection: "pain-points",
+    where: { client: { equals: clientId } },
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  for (const row of existing.docs) {
+    await req.payload.delete({
+      collection: "pain-points",
+      id: row.id,
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
+
+async function caseStudyIdsForClient(req: PlacementReq, clientId: number): Promise<number[]> {
+  const studies = await req.payload.find({
+    collection: "case-studies",
+    where: { client: { equals: clientId } },
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  return studies.docs
+    .map((row) => extractId(row.id))
+    .filter((id): id is number => id != null);
+}
+
+/**
+ * Homepage rows for this client, plus rows with no client that point at this
+ * client's case study. Rows owned by a different client are left in place.
+ */
+async function deleteHomepageCaseStudiesForClient(req: PlacementReq, clientId: number) {
+  const studyIds = await caseStudyIdsForClient(req, clientId);
+  const or: Where[] = [{ client: { equals: clientId } }];
+  if (studyIds.length) {
+    or.push({ caseStudy: { in: studyIds } });
+  }
+  const existing = await req.payload.find({
+    collection: "homepage-case-studies",
+    where: { or },
+    limit: 100,
+    depth: 0,
+    req,
+  });
+  for (const row of existing.docs) {
+    const owner = extractId((row as { client?: unknown }).client);
+    if (owner != null && owner !== clientId) continue;
+    await req.payload.delete({
+      collection: "homepage-case-studies",
+      id: row.id,
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
+
+function globalRowMatchesClient(
+  row: Record<string, unknown>,
+  clientId: number,
+  clientName: string,
+  clientPath: string,
+): boolean {
+  const rowClient = extractId(row.client);
+  const rowHref = String(row.href || "");
+  const rowName = String(row.name || "").toLowerCase();
+  return (
+    (rowClient != null && rowClient === clientId) ||
+    (Boolean(clientPath) && rowHref === clientPath) ||
+    (Boolean(clientName) && rowName === clientName.toLowerCase())
+  );
+}
+
+async function removeClientFromGlobalList(
+  req: PlacementReq,
+  slug: "clients-index" | "work-page",
+  field: "cards" | "projects",
+  clientId: number,
+  clientName: string,
+  clientPath: string,
+) {
+  const globalDoc = (await req.payload.findGlobal({
+    slug,
+    depth: 0,
+    req,
+  })) as unknown as Record<string, unknown>;
+  const current = Array.isArray(globalDoc?.[field])
+    ? [...(globalDoc[field] as Array<Record<string, unknown>>)]
+    : [];
+  const filtered = current.filter(
+    (row) => !globalRowMatchesClient(row, clientId, clientName, clientPath),
+  );
+  if (filtered.length !== current.length) {
+    await req.payload.updateGlobal({
+      slug,
+      data: { [field]: filtered },
+      context: { skipSync: true, skipRevalidation: true },
+      req,
+    });
+  }
+}
+
+type PlacementFlags = {
+  featuredProject?: unknown;
+  portfolioItem?: unknown;
+  painPoint?: unknown;
+  homepageCaseStudy?: unknown;
+  clientsPage?: unknown;
+  workPage?: unknown;
+};
+
+/**
+ * Drops section rows only where the checkbox was saved as off.
+ * Undefined is ignored so an unrelated save cannot clear a section that was
+ * never explicitly turned off.
+ */
+async function removeExplicitlyDisabledPlacements(
+  req: PlacementReq,
+  args: {
+    clientId: number;
+    clientName: string;
+    clientPath: string;
+    placements: PlacementFlags;
+  },
+) {
+  const { clientId, clientName, clientPath, placements } = args;
+
+  if (isExplicitlyOff(placements.featuredProject)) {
+    try {
+      await deleteFeaturedProjectsForClient(req, clientId);
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove Featured Project for client ${clientId}`,
+      });
+    }
+  }
+
+  if (isExplicitlyOff(placements.portfolioItem)) {
+    try {
+      await deletePortfolioItemsForClient(req, clientId);
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove Portfolio Item for client ${clientId}`,
+      });
+    }
+  }
+
+  if (isExplicitlyOff(placements.painPoint)) {
+    try {
+      await deletePainPointsForClient(req, clientId);
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove Pain Point for client ${clientId}`,
+      });
+    }
+  }
+
+  if (isExplicitlyOff(placements.homepageCaseStudy)) {
+    try {
+      await deleteHomepageCaseStudiesForClient(req, clientId);
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove Homepage Case Study for client ${clientId}`,
+      });
+    }
+  }
+
+  if (isExplicitlyOff(placements.clientsPage)) {
+    try {
+      await removeClientFromGlobalList(
+        req,
+        "clients-index",
+        "cards",
+        clientId,
+        clientName,
+        clientPath,
+      );
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove client ${clientId} from the Clients directory`,
+      });
+    }
+  }
+
+  if (isExplicitlyOff(placements.workPage)) {
+    try {
+      await removeClientFromGlobalList(
+        req,
+        "work-page",
+        "projects",
+        clientId,
+        clientName,
+        clientPath,
+      );
+    } catch (err) {
+      req.payload.logger.error({
+        err,
+        msg: `Could not remove client ${clientId} from the Work portfolio`,
+      });
+    }
+  }
+}
+
 /**
  * Triggered after a Client document changes.
  * Syncs the configured placements to their respective collections & globals.
@@ -122,6 +342,18 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
   const clientName = String(doc.name || "");
   const clientSlug = String(doc.slug || "");
   const clientPath = clientSlug ? `/clients/${clientSlug}` : "";
+  const numericClientId = extractId(clientId);
+
+  // Already-unchecked sections still have leftover rows. Remove those even when
+  // this save did not change placements. Enabled sections are not touched here.
+  if (numericClientId != null) {
+    await removeExplicitlyDisabledPlacements(req, {
+      clientId: numericClientId,
+      clientName,
+      clientPath,
+      placements,
+    });
+  }
 
   // If this is an update and none of the fields affecting placements changed, skip completely.
   if (previousDoc) {
@@ -384,13 +616,8 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
           req,
         });
       }
-    } else if (ppDoc && previousDoc?.placements?.painPoint?.enabled) {
-      await req.payload.delete({
-        collection: "pain-points",
-        id: ppDoc.id,
-        context: { skipSync: true, skipRevalidation: true },
-        req,
-      });
+    } else if (isExplicitlyOff(ppConfig) && numericClientId != null) {
+      await deletePainPointsForClient(req, numericClientId);
     }
   } catch (err) {
     req.payload.logger.error({
@@ -443,13 +670,8 @@ export const syncClientPlacementsAfterChange: CollectionAfterChangeHook = async 
           });
 
       await deletePlaceholderHomepageCaseStudies(req, saved.id);
-    } else if (hcsDoc && previousDoc?.placements?.homepageCaseStudy?.enabled) {
-      await req.payload.delete({
-        collection: "homepage-case-studies",
-        id: hcsDoc.id,
-        context: { skipSync: true, skipRevalidation: true },
-        req,
-      });
+    } else if (isExplicitlyOff(hcsConfig) && numericClientId != null) {
+      await deleteHomepageCaseStudiesForClient(req, numericClientId);
     }
   } catch (err) {
     req.payload.logger.error({
