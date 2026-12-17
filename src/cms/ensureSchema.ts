@@ -79,6 +79,9 @@ async function addMissingColumns(payload: Payload): Promise<void> {
   const client = (await db.pool.connect()) as QueryClient;
 
   try {
+    // These two keys are not part of the column fingerprint, so a matching
+    // fingerprint would otherwise skip them on deploy. Existing pages stay.
+    await ensureIndustrySectionBlockCascades(client);
     if ((await readFingerprint(client, FINGERPRINT_KEY)) === fingerprint) return;
 
     await client.query("BEGIN");
@@ -251,6 +254,54 @@ function quoteIdent(name: string): string {
 
 function quoteLiteral(value: string): string {
   return `'${value.replace(/'/g, "''")}'`;
+}
+
+async function ensureIndustrySectionBlockCascades(client: QueryClient): Promise<void> {
+  const cascades = [
+    {
+      table: "industry_pages_sections_blocks_paragraphs",
+      constraint: "industry_pages_sections_blocks_paragraphs_parent_fk",
+      parentTable: "industry_pages_sections_blocks",
+    },
+    {
+      table: "industry_pages_sections_blocks",
+      constraint: "industry_pages_sections_blocks_parent_fk",
+      parentTable: "industry_pages_sections",
+    },
+  ];
+
+  for (const item of cascades) {
+    const tableExists = await client.query(
+      `SELECT 1 FROM information_schema.tables WHERE table_name = $1`,
+      [item.table],
+    );
+    if (tableExists.rows.length === 0) continue;
+
+    const parentTableExists = await client.query(
+      `SELECT 1 FROM information_schema.tables WHERE table_name = $1`,
+      [item.parentTable],
+    );
+    if (parentTableExists.rows.length === 0) continue;
+
+    await client.query(`
+      DELETE FROM ${quoteIdent(item.table)}
+      WHERE _parent_id IS NOT NULL
+        AND _parent_id NOT IN (SELECT id FROM ${quoteIdent(item.parentTable)})
+    `);
+
+    const { rows } = await client.query(
+      `SELECT 1 FROM pg_constraint WHERE conname = $1`,
+      [item.constraint],
+    );
+    if (rows.length === 0) {
+      await client.query(
+        `ALTER TABLE ${quoteIdent(item.table)}
+         ADD CONSTRAINT ${quoteIdent(item.constraint)}
+         FOREIGN KEY (_parent_id) REFERENCES ${quoteIdent(item.parentTable)}(id)
+         ON DELETE CASCADE`,
+      );
+    }
+  }
 }
 
 async function ensureCascadeForeignKeys(client: QueryClient): Promise<void> {
