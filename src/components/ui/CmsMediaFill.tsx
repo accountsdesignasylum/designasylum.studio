@@ -119,7 +119,7 @@ export function CmsMediaFill({
           width={fitted.width}
           height={fitted.height}
           priority={priority}
-          unoptimized
+          unoptimized={unoptimized}
           className="block h-auto w-full object-contain"
           style={{ width: "100%", height: "auto" }}
           sizes={sizes}
