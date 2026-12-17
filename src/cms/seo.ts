@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { resolveMediaUrl } from "./media";
+
+const SHARE_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 678,
+  alt: "Design Asylum",
+} as const;
 
 export type SeoInput = {
   metaTitle?: string | null;
@@ -13,14 +19,12 @@ export type SeoInput = {
 export function buildMetadata({
   metaTitle,
   metaDescription,
-  ogImage,
   noIndex,
   fallbackTitle,
   fallbackDescription,
 }: SeoInput): Metadata {
   const title = metaTitle?.trim() || fallbackTitle;
   const description = metaDescription?.trim() || fallbackDescription;
-  const imageUrl = resolveMediaUrl(ogImage);
 
   const metadata: Metadata = {};
 
@@ -32,18 +36,18 @@ export function buildMetadata({
     metadata.description = description;
   }
 
-  if (title || description || imageUrl) {
+  if (title || description) {
     metadata.openGraph = {
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
-      ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
+      images: [SHARE_IMAGE],
     };
 
     metadata.twitter = {
       card: "summary_large_image",
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
-      ...(imageUrl ? { images: [imageUrl] } : {}),
+      images: [SHARE_IMAGE.url],
     };
   }
 

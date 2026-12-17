@@ -74,9 +74,18 @@ export const metadata: Metadata = {
     description:
       "Design Asylum is a strategic branding and digital design studio crafting high-impact identity systems and high-converting B2B websites.",
     type: "website",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 678,
+        alt: "Design Asylum",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og.jpg"],
   },
 };
 
