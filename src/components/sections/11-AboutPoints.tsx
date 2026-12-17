@@ -71,6 +71,8 @@ export function AboutPoints() {
         />
       </div>
 
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-black/20" aria-hidden="true" />
+
       <Image
         quality={90}
         src="/assets/images/about-points-asterisk.png"
