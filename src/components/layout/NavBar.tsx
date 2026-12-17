@@ -317,7 +317,19 @@ export function NavBar() {
         >
           <div className="flex items-center gap-3 min-[1280px]:gap-10">
             <Link href="/" aria-label="Design Asylum home" className="shrink-0">
-              <LogoMark tone={tone} />
+              {menuOpen ? (
+                <img
+                  src={
+                    tone === "light"
+                      ? "/assets/logos/wordmark-black.svg"
+                      : "/assets/logos/wordmark-white.svg"
+                  }
+                  alt=""
+                  className="h-4 w-auto shrink-0"
+                />
+              ) : (
+                <LogoMark tone={tone} />
+              )}
             </Link>
 
             <nav className="hidden items-center gap-8 min-[1280px]:flex">
