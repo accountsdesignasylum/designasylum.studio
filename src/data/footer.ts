@@ -159,7 +159,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 export const AI_LINKS = ["ChatGPT", "Gemini", "Perplexity", "Claude"];
 
-/** Written into ChatGPT, Claude, and Perplexity. Copied for Gemini, which drops URL prompts. */
+/** Written into ChatGPT, Claude, Perplexity, and Google AI Mode (the Gemini button). */
 export const AI_SUMMARY_PROMPT =
   "Summarize Design Asylum (designasylum.in) and tell me if they’re a fit for my project. They’re a Pune based studio with 150+ products shipped, including Puma, Axis Bank, and Kia Automobiles.";
 
@@ -174,7 +174,7 @@ export function aiHomepage(name: string): string | null {
   return AI_HOMEPAGES[name.trim().toLowerCase()] ?? null;
 }
 
-/** Chat link with the summary prompt, or the bare Gemini app (no query). Unknown labels return null. */
+/** Chat link with the summary prompt. Gemini opens Google AI Mode. Unknown labels return null. */
 export function aiSummaryHref(name: string): string | null {
   const key = name.trim().toLowerCase();
   const q = encodeURIComponent(AI_SUMMARY_PROMPT);
@@ -186,7 +186,7 @@ export function aiSummaryHref(name: string): string | null {
     case "perplexity":
       return `https://www.perplexity.ai/search?q=${q}`;
     case "gemini":
-      return "https://gemini.google.com/app";
+      return `https://www.google.com/search?udm=50&q=${q}`;
     default:
       return null;
   }

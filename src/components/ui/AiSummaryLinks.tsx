@@ -1,36 +1,18 @@
-"use client";
-
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CtaHoverLabel, ctaArrowClass } from "@/components/ui/CtaHoverLabel";
-import { AI_LINKS, AI_SUMMARY_PROMPT, aiButtonWidth, aiSummaryHref } from "@/data/footer";
+import { AI_LINKS, aiButtonWidth, aiSummaryHref } from "@/data/footer";
 
 /**
  * Heading, then two right-aligned rows.
  * 20px under the heading, 8px between the pills in a row and between the rows.
  */
 
-function AiPill({ name, onCopied }: { name: string; onCopied: () => void }) {
-  const href = aiSummaryHref(name) ?? "#";
-  const copiesPrompt = name.trim().toLowerCase() === "gemini";
-
+function AiPill({ name }: { name: string }) {
   return (
     <a
-      href={href}
+      href={aiSummaryHref(name) ?? "#"}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={
-        copiesPrompt
-          ? (event) => {
-              event.preventDefault();
-              void navigator.clipboard.writeText(AI_SUMMARY_PROMPT).then(
-                () => onCopied(),
-                () => {},
-              );
-              window.open(href, "_blank", "noopener,noreferrer");
-            }
-          : undefined
-      }
       className={`group inline-flex h-12 shrink-0 items-center justify-between rounded-pill border border-black px-4 font-satoshi text-[13px] font-medium leading-[16px] tracking-[-0.26px] text-black uppercase ${aiButtonWidth(name)}`}
     >
       <CtaHoverLabel>{name}</CtaHoverLabel>
@@ -51,20 +33,12 @@ export function AiSummaryLinks({
   /** Homepage keeps the left stack until 1470px. Default matches the lg footer. */
   alignFrom?: "lg" | "frame";
 }) {
-  const [copyStatus, setCopyStatus] = useState("");
   const rows: string[][] = [];
   for (let i = 0; i < links.length; i += 2) {
     rows.push(links.slice(i, i + 2));
   }
 
   const frameAlign = alignFrom === "frame";
-
-  function announceCopied() {
-    setCopyStatus("");
-    window.setTimeout(() => {
-      setCopyStatus("Prompt copied — paste it into Gemini");
-    }, 0);
-  }
 
   return (
     <div
@@ -100,14 +74,11 @@ export function AiSummaryLinks({
             }
           >
             {row.map((name) => (
-              <AiPill key={name} name={name} onCopied={announceCopied} />
+              <AiPill key={name} name={name} />
             ))}
           </div>
         ))}
       </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {copyStatus}
-      </p>
     </div>
   );
 }
