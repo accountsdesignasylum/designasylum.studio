@@ -159,6 +159,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 export const AI_LINKS = ["ChatGPT", "Gemini", "Perplexity", "Claude"];
 
+/** Written into ChatGPT, Claude, and Perplexity. Copied for Gemini, which drops URL prompts. */
+export const AI_SUMMARY_PROMPT =
+  "Summarize Design Asylum (designasylum.in) and tell me if they’re a fit for my project. They’re a Pune based studio with 150+ products shipped, including Puma, Axis Bank, and Kia Automobiles.";
+
 const AI_HOMEPAGES: Record<string, string> = {
   chatgpt: "https://chatgpt.com/",
   gemini: "https://gemini.google.com/",
@@ -168,6 +172,24 @@ const AI_HOMEPAGES: Record<string, string> = {
 
 export function aiHomepage(name: string): string | null {
   return AI_HOMEPAGES[name.trim().toLowerCase()] ?? null;
+}
+
+/** Chat link with the summary prompt, or the bare Gemini app (no query). Unknown labels return null. */
+export function aiSummaryHref(name: string): string | null {
+  const key = name.trim().toLowerCase();
+  const q = encodeURIComponent(AI_SUMMARY_PROMPT);
+  switch (key) {
+    case "chatgpt":
+      return `https://chatgpt.com/?q=${q}`;
+    case "claude":
+      return `https://claude.ai/new?q=${q}`;
+    case "perplexity":
+      return `https://www.perplexity.ai/search?q=${q}`;
+    case "gemini":
+      return "https://gemini.google.com/app";
+    default:
+      return null;
+  }
 }
 
 /** Compact pill widths from the footer design (height is 48px for all). */
