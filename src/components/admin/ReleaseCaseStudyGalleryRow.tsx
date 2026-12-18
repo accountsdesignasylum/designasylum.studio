@@ -4,62 +4,93 @@ import { useForm, useFormFields } from "@payloadcms/ui";
 import type { FormState } from "payload";
 import { useEffect, useRef } from "react";
 
+const COMPLETE_FIELDS = ["image", "alt"] as const;
+const COLUMN_FIELDS = ["left", "left.image", "left.alt", "right", "right.image", "right.alt"] as const;
+
 /**
- * A new gallery row stays blank until form-state returns. This opens that
- * row immediately. It only touches rows that are still loading, and only
- * fills layout when that row has no layout yet.
+ * Opens a new gallery row immediately, then shows Complete media or the two
+ * columns from that row's layout. File ids and alt text are left untouched.
  */
 export function ReleaseCaseStudyGalleryRow() {
   const { dispatchFields, getFields } = useForm();
-  const pending = useFormFields(([fields]) => loadingGalleryKey(fields));
+  const signature = useFormFields(([fields]) => gallerySignature(fields));
   const prevStateRef = useRef<FormState>({});
-  const released = useRef("");
+  const appliedLayout = useRef(new Map<string, "full" | "split">());
+  const handledSignature = useRef("");
 
   useEffect(() => {
-    if (!pending || released.current === pending) return;
+    if (signature === handledSignature.current) return;
+    handledSignature.current = signature;
     const fields = getFields();
     const rows = fields.gallery?.rows;
-    if (!rows?.some((row) => row.isLoading)) return;
+    if (!rows?.length) return;
 
-    released.current = pending;
-    const serverState: FormState = {
-      gallery: {
-        rows: rows.map((row) => (row.isLoading ? { ...row, isLoading: false } : row)),
-      },
-    };
+    const serverState: FormState = {};
+    let changed = false;
 
     rows.forEach((row, index) => {
-      if (!row.isLoading) return;
-      const layout = fields[`gallery.${index}.layout`]?.value;
-      if (layout != null && layout !== "") return;
-      serverState[`gallery.${index}.layout`] = {
-        addedByServer: true,
-        initialValue: "full",
-        valid: true,
-        value: "full",
-      };
+      const raw = fields[`gallery.${index}.layout`]?.value;
+      const hasLayout = raw != null && raw !== "";
+      const layout: "full" | "split" = raw === "split" ? "split" : "full";
+      const previous = appliedLayout.current.get(row.id);
+
+      if (!row.isLoading && previous === undefined) {
+        appliedLayout.current.set(row.id, layout);
+        return;
+      }
+      if (previous === layout && !row.isLoading) return;
+
+      appliedLayout.current.set(row.id, layout);
+      changed = true;
+
+      if (row.isLoading) {
+        serverState.gallery = {
+          rows: rows.map((item) => (item.isLoading ? { ...item, isLoading: false } : item)),
+        };
+      }
+      if (!hasLayout) {
+        serverState[`gallery.${index}.layout`] = {
+          addedByServer: true,
+          initialValue: "full",
+          valid: true,
+          value: "full",
+        };
+      }
+
+      const split = layout === "split";
+      for (const name of COMPLETE_FIELDS) {
+        serverState[`gallery.${index}.${name}`] = visibilityEntry(fields, `gallery.${index}.${name}`, !split);
+      }
+      for (const name of COLUMN_FIELDS) {
+        serverState[`gallery.${index}.${name}`] = visibilityEntry(fields, `gallery.${index}.${name}`, split);
+      }
     });
 
+    if (!changed) return;
     dispatchFields({
       type: "MERGE_SERVER_STATE",
       prevStateRef,
       serverState,
     });
-  }, [pending, dispatchFields, getFields]);
+  }, [signature, dispatchFields, getFields]);
 
   return null;
 }
 
-function loadingGalleryKey(fields: FormState): string {
+function visibilityEntry(fields: FormState, path: string, show: boolean): FormState[string] {
+  return {
+    ...(path in fields ? {} : { addedByServer: true as const }),
+    passesCondition: show,
+  };
+}
+
+function gallerySignature(fields: FormState): string {
   const rows = fields.gallery?.rows;
   if (!rows?.length) return "";
   return rows
-    .map((row, index) => (row.isLoading ? `${row.id}:${layoutEmpty(fields, index)}` : ""))
-    .filter(Boolean)
+    .map((row, index) => {
+      const layout = fields[`gallery.${index}.layout`]?.value;
+      return `${row.id}:${row.isLoading ? 1 : 0}:${layout === "split" ? "split" : layout ? "full" : ""}`;
+    })
     .join(",");
-}
-
-function layoutEmpty(fields: FormState, index: number): "0" | "1" {
-  const layout = fields[`gallery.${index}.layout`]?.value;
-  return layout == null || layout === "" ? "1" : "0";
 }
