@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import { after } from "next/server";
 import type { PayloadRequest } from "payload";
 
 export const CMS_CACHE_TAGS = {
@@ -285,12 +286,52 @@ export async function revalidateCaseStudyPage(
   previousDoc?: CaseStudyPathDoc,
 ): Promise<void> {
   try {
-    const current = await caseStudyPagePath(doc, req);
-    if (current) revalidatePath(current);
-    if (!previousDoc) return;
-    const previous = await caseStudyPagePath(previousDoc, req);
-    if (previous && previous !== current) revalidatePath(previous);
+    for (const path of await caseStudyPagePaths(doc, req, previousDoc)) {
+      revalidatePath(path);
+    }
   } catch (error) {
     console.warn("[revalidate] Skipping case study page revalidation:", error);
+  }
+}
+
+/**
+ * Resolves the case study URL during the save, then clears the same paths
+ * after the response. The lookup uses the request. The cache clear does not.
+ */
+export async function scheduleCaseStudyRevalidation(
+  doc: CaseStudyPathDoc,
+  req: PayloadRequest,
+  docSlug?: string,
+  previousDoc?: CaseStudyPathDoc,
+): Promise<void> {
+  const paths = await caseStudyPagePaths(doc, req, previousDoc);
+  after(() => {
+    revalidateForCollection("case-studies", docSlug);
+    for (const path of paths) {
+      try {
+        revalidatePath(path);
+      } catch (error) {
+        console.warn("[revalidate] Skipping case study page revalidation:", error);
+      }
+    }
+  });
+}
+
+async function caseStudyPagePaths(
+  doc: CaseStudyPathDoc,
+  req: PayloadRequest,
+  previousDoc?: CaseStudyPathDoc,
+): Promise<string[]> {
+  try {
+    const current = await caseStudyPagePath(doc, req);
+    const paths: string[] = [];
+    if (current) paths.push(current);
+    if (!previousDoc) return paths;
+    const previous = await caseStudyPagePath(previousDoc, req);
+    if (previous && previous !== current) paths.push(previous);
+    return paths;
+  } catch (error) {
+    console.warn("[revalidate] Skipping case study page revalidation:", error);
+    return [];
   }
 }

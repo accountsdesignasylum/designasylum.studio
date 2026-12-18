@@ -49,9 +49,9 @@ const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
 import type { CollectionConfig, GlobalConfig } from "payload";
 import {
-  revalidateCaseStudyPage,
   revalidateForCollection,
   revalidateForGlobal,
+  scheduleCaseStudyRevalidation,
 } from "./cms/revalidate";
 
 function withRevalidation(collection: CollectionConfig): CollectionConfig {
@@ -67,10 +67,11 @@ function withRevalidation(collection: CollectionConfig): CollectionConfig {
             doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
               ? doc.slug
               : undefined;
-          revalidateForCollection(collection.slug, slug);
           if (collection.slug === "case-studies") {
-            await revalidateCaseStudyPage(doc, req, previousDoc);
+            await scheduleCaseStudyRevalidation(doc, req, slug, previousDoc);
+            return doc;
           }
+          revalidateForCollection(collection.slug, slug);
           return doc;
         },
       ],
@@ -82,10 +83,11 @@ function withRevalidation(collection: CollectionConfig): CollectionConfig {
             doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
               ? doc.slug
               : undefined;
-          revalidateForCollection(collection.slug, slug);
           if (collection.slug === "case-studies") {
-            await revalidateCaseStudyPage(doc, req);
+            await scheduleCaseStudyRevalidation(doc, req, slug);
+            return doc;
           }
+          revalidateForCollection(collection.slug, slug);
           return doc;
         },
       ],
