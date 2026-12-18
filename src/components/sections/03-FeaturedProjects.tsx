@@ -11,10 +11,10 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
       ? ""
       : project.metricLabel.trim();
 
-  // Desktop: Frame 2095587764 row — unchanged at lg+.
+  // Desktop: Frame 2095587764 spacing from lg (inset) and frame (columns).
   // Mobile: vertical stack — image → title → description → CTA → metric.
   return (
-    <div className="flex flex-col gap-5 border-b border-hairline px-5 py-10 sm:gap-6 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-10 lg:px-8 frame:gap-[58.86px] frame:px-[60px] frame:pt-[56px] frame:pb-[90px]">
+    <div className="flex flex-col gap-5 border-b border-hairline px-5 py-10 sm:gap-6 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-x-[60px] lg:px-[60px] lg:pt-[56px] lg:pb-[69px]">
       <div className="relative aspect-[16/9] w-full overflow-hidden lg:w-[46%] lg:max-w-[496px] lg:shrink frame:aspect-auto frame:h-[279px] frame:w-full frame:max-w-[496px] frame:shrink-0">
         <Image quality={90}
           src={project.image}
@@ -25,7 +25,7 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
         />
       </div>
 
-      <div className="flex w-full flex-col items-start gap-4 lg:min-w-0 lg:flex-1 frame:w-[198px] frame:flex-none frame:shrink-0 frame:gap-8">
+      <div className="flex w-full flex-col items-start gap-4 lg:min-w-0 lg:flex-1 frame:w-[198px] frame:flex-none frame:shrink-0 frame:gap-[68px]">
         <h3 className="font-figtree text-[28px] font-medium leading-[1.15] tracking-[-0.5px] text-black sm:text-[32px] lg:text-[40px] lg:leading-[46px] lg:tracking-[-1px]">
           {project.name}
         </h3>
@@ -60,7 +60,7 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
       </div>
 
       {/* Desktop copy + metric column */}
-      <div className="hidden flex-col justify-between frame:flex frame:h-[279px]">
+      <div className="hidden flex-col justify-between frame:ml-auto frame:flex frame:h-[279px] frame:w-[330px] frame:shrink-0">
         <p className="max-w-[330px] font-satoshi text-base leading-relaxed text-black">
           {project.description}
         </p>
@@ -83,14 +83,14 @@ function ProjectRow({ project }: { project: FeaturedProject }) {
 
 /**
  * Featured Projects — Frame 2095587764 / Homepage.
- * Desktop: unchanged. Mobile: stacked project cards per Homepagemobile.
+ * Desktop spacing matches Frame 2095587764. Mobile stays stacked.
  */
 export async function FeaturedProjects() {
   const featuredProjects = await getFeaturedProjects();
 
   return (
     <section className="mx-auto flex w-full max-w-[1471px] flex-col gap-px bg-white">
-      <SectionHeading className="px-5 text-[32px] font-normal leading-[1.2] tracking-[-1.5px] text-[#05201F] sm:px-6 sm:text-[36px] lg:px-[60px] lg:text-[44px] lg:leading-[62.6px] lg:tracking-[-2.09px]">
+      <SectionHeading className="px-5 text-[32px] font-normal leading-[1.2] tracking-[-1.5px] text-[#05201F] sm:px-6 sm:text-[36px] lg:mb-[45px] lg:px-[60px] lg:text-[44px] lg:leading-[62.6px] lg:tracking-[-2.09px]">
         Featured <Accent>Projects</Accent>
       </SectionHeading>
 

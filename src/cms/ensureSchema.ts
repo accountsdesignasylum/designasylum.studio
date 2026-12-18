@@ -79,10 +79,11 @@ async function addMissingColumns(payload: Payload): Promise<void> {
   const client = (await db.pool.connect()) as QueryClient;
 
   try {
-    // These two keys are not part of the column fingerprint, so a matching
-    // fingerprint would otherwise skip them on deploy. Existing pages stay.
-    await ensureIndustrySectionBlockCascades(client);
     if ((await readFingerprint(client, FINGERPRINT_KEY)) === fingerprint) return;
+
+    // A schema change still adds the industry-page cascade. A warm boot,
+    // whose fingerprint already matches, does not repeat that cleanup.
+    await ensureIndustrySectionBlockCascades(client);
 
     await client.query("BEGIN");
     const existingColumns = await loadColumns(client);

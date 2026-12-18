@@ -1,5 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
+import { after } from "next/server";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
@@ -47,12 +48,51 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 
-import type { CollectionConfig, GlobalConfig } from "payload";
+import type { CollectionConfig, GlobalConfig, PayloadRequest } from "payload";
 import {
-  revalidateCaseStudyPage,
+  caseStudyPagePaths,
   revalidateForCollection,
   revalidateForGlobal,
+  revalidateResolvedPaths,
 } from "./cms/revalidate";
+
+function scheduleCacheClear(run: () => void) {
+  const safe = () => {
+    try {
+      run();
+    } catch (error) {
+      console.warn("[revalidate] Skipping deferred revalidation:", error);
+    }
+  };
+  try {
+    after(safe);
+  } catch (error) {
+    console.warn("[revalidate] Cache clear ran during the save:", error);
+    safe();
+  }
+}
+
+function docSlug(doc: unknown): string | undefined {
+  if (!doc || typeof doc !== "object" || !("slug" in doc)) return undefined;
+  return typeof doc.slug === "string" ? doc.slug : undefined;
+}
+
+async function clearCollectionCache(
+  collectionSlug: string,
+  doc: unknown,
+  req: PayloadRequest,
+  previousDoc?: unknown,
+) {
+  const slug = docSlug(doc);
+  const caseStudyPaths =
+    collectionSlug === "case-studies"
+      ? await caseStudyPagePaths(doc, req, previousDoc)
+      : [];
+  scheduleCacheClear(() => {
+    revalidateForCollection(collectionSlug, slug);
+    revalidateResolvedPaths(caseStudyPaths);
+  });
+}
 
 function withRevalidation(collection: CollectionConfig): CollectionConfig {
   return {
@@ -63,14 +103,7 @@ function withRevalidation(collection: CollectionConfig): CollectionConfig {
         ...(collection.hooks?.afterChange || []),
         async ({ doc, req, context, previousDoc }) => {
           if (context?.skipRevalidation || context?.skipSync) return doc;
-          const slug =
-            doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
-              ? doc.slug
-              : undefined;
-          revalidateForCollection(collection.slug, slug);
-          if (collection.slug === "case-studies") {
-            await revalidateCaseStudyPage(doc, req, previousDoc);
-          }
+          await clearCollectionCache(collection.slug, doc, req, previousDoc);
           return doc;
         },
       ],
@@ -78,14 +111,7 @@ function withRevalidation(collection: CollectionConfig): CollectionConfig {
         ...(collection.hooks?.afterDelete || []),
         async ({ doc, req, context }) => {
           if (context?.skipRevalidation || context?.skipSync) return doc;
-          const slug =
-            doc && typeof doc === "object" && "slug" in doc && typeof doc.slug === "string"
-              ? doc.slug
-              : undefined;
-          revalidateForCollection(collection.slug, slug);
-          if (collection.slug === "case-studies") {
-            await revalidateCaseStudyPage(doc, req);
-          }
+          await clearCollectionCache(collection.slug, doc, req);
           return doc;
         },
       ],
@@ -102,7 +128,9 @@ function withGlobalRevalidation(global: GlobalConfig): GlobalConfig {
         ...(global.hooks?.afterChange || []),
         ({ doc, context }) => {
           if (context?.skipRevalidation || context?.skipSync) return doc;
-          revalidateForGlobal(global.slug);
+          scheduleCacheClear(() => {
+            revalidateForGlobal(global.slug);
+          });
           return doc;
         },
       ],
