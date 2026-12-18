@@ -276,33 +276,6 @@ async function caseStudyPagePath(
 }
 
 /**
- * The public case study URL, plus the previous URL when the client or study
- * slug changed. The lookup runs during the save. The path clear does not.
- */
-export async function caseStudyPagePaths(
-  doc: unknown,
-  req: PayloadRequest,
-  previousDoc?: unknown,
-): Promise<string[]> {
-  try {
-    const paths: string[] = [];
-    const current = await caseStudyPagePath(doc as CaseStudyPathDoc, req);
-    if (current) paths.push(current);
-    if (!previousDoc) return paths;
-    const previous = await caseStudyPagePath(previousDoc as CaseStudyPathDoc, req);
-    if (previous && previous !== current) paths.push(previous);
-    return paths;
-  } catch (error) {
-    console.warn("[revalidate] Skipping case study page revalidation:", error);
-    return [];
-  }
-}
-
-export function revalidateResolvedPaths(paths: string[]) {
-  for (const path of paths) revalidatePath(path);
-}
-
-/**
  * Clears the public case study page. Appended after the collection-wide
  * revalidation, which only knows the study slug and cannot build this URL.
  */
@@ -311,5 +284,13 @@ export async function revalidateCaseStudyPage(
   req: PayloadRequest,
   previousDoc?: CaseStudyPathDoc,
 ): Promise<void> {
-  revalidateResolvedPaths(await caseStudyPagePaths(doc, req, previousDoc));
+  try {
+    const current = await caseStudyPagePath(doc, req);
+    if (current) revalidatePath(current);
+    if (!previousDoc) return;
+    const previous = await caseStudyPagePath(previousDoc, req);
+    if (previous && previous !== current) revalidatePath(previous);
+  } catch (error) {
+    console.warn("[revalidate] Skipping case study page revalidation:", error);
+  }
 }
