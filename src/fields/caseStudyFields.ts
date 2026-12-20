@@ -227,11 +227,6 @@ export const caseStudyFields: Field[] = [
   {
     name: "gallery",
     type: "array",
-    admin: {
-      components: {
-        afterInput: ["./components/admin/ReleaseCaseStudyGalleryRow#ReleaseCaseStudyGalleryRow"],
-      },
-    },
     fields: galleryMediaFields,
   },
   {

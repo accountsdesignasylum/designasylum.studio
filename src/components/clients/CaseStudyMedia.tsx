@@ -32,6 +32,7 @@ export function CaseStudyMedia({
       sizes={sizes}
       priority={priority && !video}
       autoFit={autoFit}
+      unoptimized
       fit="contain"
     />
   );
