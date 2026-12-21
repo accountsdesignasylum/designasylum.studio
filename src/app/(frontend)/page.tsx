@@ -91,7 +91,7 @@ function HomeAfterHero() {
 
 async function HomeFaq() {
   const faqItems = await getFaqItems();
-  return <FAQ items={faqItems} />;
+  return <FAQ items={faqItems} stickyIntro />;
 }
 
 async function HomeFooter() {

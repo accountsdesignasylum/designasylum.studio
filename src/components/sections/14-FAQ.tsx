@@ -17,10 +17,13 @@ export function FAQ({
   items,
   heading,
   showCta = true,
+  stickyIntro = false,
 }: {
   items?: FaqItem[];
   heading?: ReactNode;
   showCta?: boolean;
+  /** Homepage only: keep the heading column still on desktop while the questions scroll. */
+  stickyIntro?: boolean;
 }) {
   const sourceItems = items ?? fallbackFaqItems;
   const resolvedItems = sourceItems.filter((item) => Boolean(item?.question?.trim()));
@@ -31,7 +34,13 @@ export function FAQ({
   return (
     <section className="bg-white px-5 py-14 sm:px-6 sm:py-20 lg:px-[60px]">
       <div className="mx-auto grid max-w-[1332px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,440px)_1fr] lg:gap-16 xl:gap-20">
-        <div className="flex flex-col items-start gap-4 lg:gap-6">
+        <div
+          className={
+            stickyIntro
+              ? "flex flex-col items-start gap-4 lg:sticky lg:top-[100px] lg:gap-6 lg:self-start"
+              : "flex flex-col items-start gap-4 lg:gap-6"
+          }
+        >
           <SectionHeading className="max-w-[720px] font-figtree text-[32px] font-medium leading-[1.15] tracking-[-0.8px] text-ink break-words sm:text-[36px] lg:text-[40px]">
             {heading ?? (
               <>
