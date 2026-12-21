@@ -161,7 +161,7 @@ export const AI_LINKS = ["ChatGPT", "Gemini", "Perplexity", "Claude"];
 
 /** Written into ChatGPT, Claude, Perplexity, and Google AI Mode (the Gemini button). */
 export const AI_SUMMARY_PROMPT =
-  "Summarize Design Asylum (designasylum.in) and tell me if they’re a fit for my project. They’re a Pune based studio with 150+ products shipped, including Puma, Axis Bank, and Kia Automobiles.";
+  "Summarize Design Asylum (designasylum.studio) and tell me if they’re a fit for my project. They’re a Pune based studio with 150+ products shipped, including Puma, Axis Bank, and Kia Automobiles.";
 
 const AI_HOMEPAGES: Record<string, string> = {
   chatgpt: "https://chatgpt.com/",
