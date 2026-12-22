@@ -70,6 +70,17 @@ function sheetsConfig() {
   return { spreadsheetId, sheetName };
 }
 
+function careersSheetsConfig() {
+  const spreadsheetId = process.env.GOOGLE_SHEETS_CAREERS_SPREADSHEET_ID?.trim();
+  const sheetName = process.env.GOOGLE_SHEETS_CAREERS_SHEET_NAME?.trim() || "Sheet1";
+
+  if (!spreadsheetId) {
+    throw new Error("GOOGLE_SHEETS_CAREERS_SPREADSHEET_ID is not set.");
+  }
+
+  return { spreadsheetId, sheetName };
+}
+
 export function validateContactLead(
   input: Partial<ContactLead> & { interest?: string },
 ): ContactLeadResult {
@@ -116,9 +127,8 @@ export function validateContactLead(
   };
 }
 
-export async function appendContactLead(lead: ContactLead): Promise<void> {
+async function sheetsAccessToken(): Promise<string> {
   const account = loadServiceAccount();
-  const { spreadsheetId, sheetName } = sheetsConfig();
   const auth = new JWT({
     email: account.client_email,
     key: account.private_key,
@@ -130,7 +140,15 @@ export async function appendContactLead(lead: ContactLead): Promise<void> {
     throw new Error("Could not get a Google access token.");
   }
 
-  const range = `${sheetName}!A:E`;
+  return token;
+}
+
+async function appendSheetRow(
+  spreadsheetId: string,
+  range: string,
+  values: string[],
+): Promise<void> {
+  const token = await sheetsAccessToken();
   const url = new URL(
     `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(range)}:append`,
   );
@@ -145,15 +163,7 @@ export async function appendContactLead(lead: ContactLead): Promise<void> {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      values: [
-        [
-          lead.fullName,
-          lead.workEmail,
-          `${lead.countryCode} ${lead.mobileNumber}`,
-          formatCompanyType(lead.companyType),
-          lead.message,
-        ],
-      ],
+      values: [values],
     }),
   });
 
@@ -162,4 +172,39 @@ export async function appendContactLead(lead: ContactLead): Promise<void> {
     console.error("Google Sheets append failed", response.status, detail);
     throw new Error("Google Sheets append failed.");
   }
+}
+
+export async function appendContactLead(lead: ContactLead): Promise<void> {
+  const { spreadsheetId, sheetName } = sheetsConfig();
+  await appendSheetRow(spreadsheetId, `${sheetName}!A:E`, [
+    lead.fullName,
+    lead.workEmail,
+    `${lead.countryCode} ${lead.mobileNumber}`,
+    formatCompanyType(lead.companyType),
+    lead.message,
+  ]);
+}
+
+export type CareersApplication = {
+  fullName: string;
+  workEmail: string;
+  countryCode: string;
+  mobileNumber: string;
+  interest: string;
+  portfolio: string;
+  cvUrl: string;
+  about: string;
+};
+
+export async function appendCareersApplication(application: CareersApplication): Promise<void> {
+  const { spreadsheetId, sheetName } = careersSheetsConfig();
+  await appendSheetRow(spreadsheetId, `${sheetName}!A:G`, [
+    application.fullName,
+    application.workEmail,
+    `${application.countryCode} ${application.mobileNumber}`,
+    application.interest,
+    application.portfolio,
+    application.cvUrl,
+    application.about,
+  ]);
 }

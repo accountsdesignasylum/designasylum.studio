@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { upload } from "@vercel/blob/client";
 import { X } from "lucide-react";
 import { CountryCodeSelect } from "@/components/ui/CountryCodeSelect";
 import { CustomSelect } from "@/components/ui/CustomSelect";
@@ -9,6 +10,7 @@ import { FormSubmissionToast } from "@/components/ui/FormSubmissionToast";
 import { PillButton } from "@/components/ui/PillButton";
 import { SplitHeading } from "@/components/ui/SectionHeading";
 import { careersForm } from "@/data/whyDesignAsylumPage";
+import { careersCvContentType, careersCvPathname } from "@/lib/careersCv";
 import {
   validEmail,
   validMobile,
@@ -166,20 +168,26 @@ export function CareersApplicationForm({
 
     if (cv.status !== "done") return;
 
-    const payload = new FormData();
-    payload.set("fullName", String(data.get("fullName") ?? ""));
-    payload.set("workEmail", String(data.get("workEmail") ?? ""));
-    payload.set("countryCode", String(data.get("countryCode") ?? ""));
-    payload.set("mobileNumber", String(data.get("mobileNumber") ?? ""));
-    payload.set("interest", String(data.get("interest") ?? ""));
-    payload.set("portfolio", String(data.get("portfolio") ?? ""));
-    payload.set("about", String(data.get("about") ?? ""));
-    payload.set("cv", cv.file);
-
     setStatus("submitting");
     setMessage("");
 
     try {
+      const blob = await upload(careersCvPathname(cv.file.name), cv.file, {
+        access: "public",
+        handleUploadUrl: "/api/careers-cv-upload",
+        contentType: careersCvContentType(cv.file),
+      });
+
+      const payload = new FormData();
+      payload.set("fullName", String(data.get("fullName") ?? ""));
+      payload.set("workEmail", String(data.get("workEmail") ?? ""));
+      payload.set("countryCode", String(data.get("countryCode") ?? ""));
+      payload.set("mobileNumber", String(data.get("mobileNumber") ?? ""));
+      payload.set("interest", String(data.get("interest") ?? ""));
+      payload.set("portfolio", String(data.get("portfolio") ?? ""));
+      payload.set("about", String(data.get("about") ?? ""));
+      payload.set("cvUrl", blob.url);
+
       const response = await fetch("/api/careers-application", {
         method: "POST",
         body: payload,

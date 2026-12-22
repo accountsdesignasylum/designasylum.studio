@@ -1,19 +1,39 @@
+import { head } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { validWebsite } from "@/lib/formValidation";
-import { validateContactLead } from "@/lib/googleSheets";
+import {
+  CV_CONTENT_TYPES,
+  MAX_CV_BYTES,
+  isCareersCvUrl,
+} from "@/lib/careersCv";
+import {
+  appendCareersApplication,
+  validateContactLead,
+} from "@/lib/googleSheets";
 
 export const runtime = "nodejs";
 
-const MAX_CV_BYTES = 10 * 1024 * 1024;
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
+const CV_CONTENT_TYPE_SET = new Set<string>(CV_CONTENT_TYPES);
 
-function isAllowedCv(file: File): boolean {
-  if (ALLOWED_MIME_TYPES.has(file.type)) return true;
-  return /\.(pdf|doc|docx)$/i.test(file.name);
+async function verifiedCvUrl(cvUrl: string): Promise<string | null> {
+  if (!isCareersCvUrl(cvUrl)) return null;
+
+  try {
+    const metadata = await head(cvUrl);
+    if (metadata.size <= 0 || metadata.size > MAX_CV_BYTES) return null;
+    if (
+      metadata.contentType &&
+      !CV_CONTENT_TYPE_SET.has(metadata.contentType) &&
+      metadata.contentType !== "application/octet-stream"
+    ) {
+      return null;
+    }
+    if (!isCareersCvUrl(metadata.url) && !isCareersCvUrl(cvUrl)) return null;
+    return metadata.url || cvUrl;
+  } catch (error) {
+    console.error("Careers CV lookup failed", error);
+    return null;
+  }
 }
 
 export async function POST(request: Request) {
@@ -35,7 +55,7 @@ export async function POST(request: Request) {
   const interest = String(formData.get("interest") ?? "");
   const portfolio = String(formData.get("portfolio") ?? "").trim();
   const about = String(formData.get("about") ?? "").trim();
-  const cvEntry = formData.get("cv");
+  const cvUrl = String(formData.get("cvUrl") ?? "").trim();
 
   const validated = validateContactLead({
     fullName,
@@ -61,26 +81,38 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!(cvEntry instanceof File) || cvEntry.size === 0) {
+  if (!cvUrl) {
     return NextResponse.json(
       { ok: false, error: "Please upload your CV (.pdf, .doc, or .docx)." },
       { status: 400 },
     );
   }
 
-  if (!isAllowedCv(cvEntry)) {
+  const storedCvUrl = await verifiedCvUrl(cvUrl);
+  if (!storedCvUrl) {
     return NextResponse.json(
-      { ok: false, error: "Only .pdf, .doc, and .docx files are accepted." },
+      { ok: false, error: "Please upload a valid CV (.pdf, .doc, or .docx)." },
       { status: 400 },
     );
   }
 
-  if (cvEntry.size > MAX_CV_BYTES) {
+  try {
+    await appendCareersApplication({
+      fullName: validated.lead.fullName,
+      workEmail: validated.lead.workEmail,
+      countryCode: validated.lead.countryCode,
+      mobileNumber: validated.lead.mobileNumber,
+      interest: validated.lead.companyType,
+      portfolio,
+      cvUrl: storedCvUrl,
+      about: validated.lead.message,
+    });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Careers application submit failed", error);
     return NextResponse.json(
-      { ok: false, error: "CV file must be 10 MB or smaller." },
-      { status: 400 },
+      { ok: false, error: "Could not submit your application. Please try again." },
+      { status: 500 },
     );
   }
-
-  return NextResponse.json({ ok: true });
 }
