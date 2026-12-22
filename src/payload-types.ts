@@ -136,6 +136,7 @@ export interface Config {
     'team-page': TeamPage;
     'clients-grid': ClientsGrid;
     'homepage-industries': HomepageIndustry;
+    'homepage-hero': HomepageHero;
   };
   globalsSelect: {
     'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
@@ -150,6 +151,7 @@ export interface Config {
     'team-page': TeamPageSelect<false> | TeamPageSelect<true>;
     'clients-grid': ClientsGridSelect<false> | ClientsGridSelect<true>;
     'homepage-industries': HomepageIndustriesSelect<false> | HomepageIndustriesSelect<true>;
+    'homepage-hero': HomepageHeroSelect<false> | HomepageHeroSelect<true>;
   };
   locale: null;
   widgets: {
@@ -4920,6 +4922,27 @@ export interface HomepageIndustry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-hero".
+ */
+export interface HomepageHero {
+  id: number;
+  /**
+   * Desktop homepage hero. Use 2940×2450 px, or 1470×1225 px. The file must already include the photograph, blue fade, and white bottom. Leave empty to keep the current desktop banner.
+   */
+  desktopImage?: (number | null) | Media;
+  /**
+   * Mobile homepage hero. Use 780×1972 px, or 390×986 px. The file must already include the photograph, blue fade, and white bottom. Leave empty to keep the current mobile banner.
+   */
+  mobileImage?: (number | null) | Media;
+  /**
+   * Short description for screen readers. Leave empty to use the media alt, or keep the hero decorative.
+   */
+  alt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-footer_select".
  */
 export interface SiteFooterSelect<T extends boolean = true> {
@@ -5428,6 +5451,18 @@ export interface ClientsGridSelect<T extends boolean = true> {
  */
 export interface HomepageIndustriesSelect<T extends boolean = true> {
   image?: T;
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-hero_select".
+ */
+export interface HomepageHeroSelect<T extends boolean = true> {
+  desktopImage?: T;
+  mobileImage?: T;
   alt?: T;
   updatedAt?: T;
   createdAt?: T;

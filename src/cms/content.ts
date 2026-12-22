@@ -1165,6 +1165,68 @@ const fetchHomepageIndustriesPhoto = cmsCache(
 
 export const getHomepageIndustriesPhoto = cache(async () => fetchHomepageIndustriesPhoto());
 
+const fallbackHomepageHero = {
+  desktopSrc: "/assets/images/homepage-hero-desktop.png",
+  mobileSrc: "/assets/images/homepage-hero-mobile.png",
+  alt: "",
+};
+
+async function resolveHomepageHeroUpload(
+  payload: PayloadApi,
+  value: unknown,
+): Promise<unknown> {
+  const bareId =
+    typeof value === "number" || (typeof value === "string" && /^\d+$/.test(value))
+      ? value
+      : null;
+  if (bareId == null) return value;
+  try {
+    return await payload.findByID({
+      collection: "media",
+      id: bareId,
+      depth: 0,
+    });
+  } catch {
+    return null;
+  }
+}
+
+const fetchHomepageHero = cmsCache(
+  async (): Promise<{ desktopSrc: string; mobileSrc: string; alt: string }> => {
+    const payload = await getPayloadClient();
+    if (!payload) return fallbackHomepageHero;
+
+    try {
+      const doc = (await payload.findGlobal({
+        slug: "homepage-hero" as never,
+        depth: 1,
+      })) as unknown as {
+        desktopImage?: unknown;
+        mobileImage?: unknown;
+        alt?: string | null;
+      };
+      const desktopImage = await resolveHomepageHeroUpload(payload, doc?.desktopImage);
+      const mobileImage = await resolveHomepageHeroUpload(payload, doc?.mobileImage);
+      return {
+        desktopSrc: resolveMediaUrl(desktopImage) || fallbackHomepageHero.desktopSrc,
+        mobileSrc: resolveMediaUrl(mobileImage) || fallbackHomepageHero.mobileSrc,
+        alt:
+          doc?.alt?.trim() ||
+          resolveMediaAlt(desktopImage) ||
+          resolveMediaAlt(mobileImage) ||
+          fallbackHomepageHero.alt,
+      };
+    } catch (error) {
+      console.warn("[cms] homepage hero fallback", error);
+      return fallbackHomepageHero;
+    }
+  },
+  ["homepage-hero"],
+  [CMS_CACHE_TAGS.home],
+);
+
+export const getHomepageHero = cache(async () => fetchHomepageHero());
+
 const fetchTestimonials = cmsCache(
   async (): Promise<Testimonial[]> => {
     const payload = await getPayloadClient();

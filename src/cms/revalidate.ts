@@ -164,6 +164,7 @@ export function revalidateForGlobal(globalSlug: string) {
         revalidatePath("/clients");
         break;
       case "homepage-industries":
+      case "homepage-hero":
         invalidateTag(CMS_CACHE_TAGS.home);
         revalidatePath("/");
         break;

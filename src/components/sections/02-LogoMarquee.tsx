@@ -107,7 +107,7 @@ export async function LogoMarquee({
           ? "relative z-10 bg-white px-4 py-[120px] lg:px-0 lg:py-[200px]"
           : service
             ? "relative z-10 bg-white px-4 pb-0 lg:px-0 min-[1440px]:bg-transparent min-[1440px]:pb-[300px]"
-            : "relative z-10 mt-0 bg-transparent px-5 pb-12 sm:px-6 sm:pb-16 lg:px-0 lg:pb-20 frame:-mt-[calc(116/1470*100%)]"
+            : "relative z-10 mt-0 bg-transparent px-5 pb-12 pt-[calc(min(1100px,100vw*986/390)*11/986)] sm:px-6 sm:pb-16 md:pt-0 md:-mt-[calc(116/1470*100%)] lg:px-0 lg:pb-20"
       }
     >
       {/* Mobile (<lg) */}
