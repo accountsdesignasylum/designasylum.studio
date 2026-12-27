@@ -78,6 +78,12 @@ const nextConfig: NextConfig = {
         destination: "/blogs",
         permanent: true,
       },
+      // The trends article was rewritten for 2027 and its address changed.
+      {
+        source: "/blogs/ux-design-trends-2025-what-truly-matters-today",
+        destination: "/blogs/ux-design-trends-2027",
+        permanent: true,
+      },
     ];
   },
   experimental: {
