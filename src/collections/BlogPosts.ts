@@ -78,7 +78,7 @@ export const BlogPosts: CollectionConfig = {
       unique: true,
       admin: {
         description:
-          "URL slug, e.g. 'sevenloop-brand-website-redesign' (accessible at /blogs/[slug]).",
+          "URL slug, e.g. 'ux-design-trends-2025' (accessible at /blogs/[slug]).",
       },
     },
     {

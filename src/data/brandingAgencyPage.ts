@@ -1,3 +1,6 @@
+import { publishedBlogs } from "./publishedBlogs";
+
+
 export const BRANDING_AGENCY_PATH = "/services/brand-systems";
 
 export const breadcrumbs = [{ label: "Home", href: "/" }] as const;
@@ -232,12 +235,12 @@ export const relatedBlogsHeading = {
   accent: "blogs",
 };
 
-export const relatedBlogs = Array.from({ length: 6 }, (_, index) => ({
-  image: "/assets/images/branding-agency/related-blog.png",
-  date: "September 7, 2026",
-  readTime: "10 min read",
-  title: "Top 10 Branding Agencies in Bangalore (2026 Shortlist)",
-  href: BRANDING_AGENCY_PATH,
+export const relatedBlogs = publishedBlogs.slice(0, 3).map((post, index) => ({
+  image: post.image as string,
+  date: post.date as string,
+  readTime: post.readTime as string,
+  title: post.title as string,
+  href: `/blogs/${post.slug}`,
   key: `related-${index}`,
 }));
 

@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import type { Payload } from "payload";
 
 import { readFingerprint, writeFingerprint, type QueryClient } from "@/cms/kvFingerprint";
-import type { BlogPost } from "@/payload-types";
 import { pageEntries } from "./pageEntries";
 import { faqDetails } from "../data/faqDetailPage";
 import { faqEntries } from "../data/faqPage";
@@ -34,21 +33,13 @@ import {
   manufacturingPreface,
   manufacturingSections,
 } from "../data/manufacturingIndustryPage";
-import {
-  sevenloopFaqItems,
-  sevenloopLead,
-  sevenloopSections,
-  sevenloopTopics,
-  type ArticleBlock,
-} from "../data/sevenloopArticle";
 
 const FINGERPRINT_KEY = "cms-page-entries";
 const COLLECTIONS_FINGERPRINT_KEY = "cms-collections-prefill";
+// Changing this string re-runs the prefill on the live database.
 const COLLECTIONS_FINGERPRINT = createHash("sha256")
   .update("v1:faq-details|location-pages:ahmedabad|blog-posts:sevenloop-brand-website-redesign|industry-pages:manufacturing|service-pages:brand-systems")
   .digest("hex");
-
-type CmsBlogBlock = NonNullable<NonNullable<BlogPost["sections"]>[number]["blocks"]>[number];
 
 /**
  * Writes the public page copy into a CMS global only when that global has
@@ -67,83 +58,6 @@ export async function prefillPageEntries(payload: Payload): Promise<void> {
       err: error,
       msg: "Could not fill empty CMS page entries. Existing content was not changed.",
     });
-  }
-}
-
-export function mapBlogBlock(block: ArticleBlock): CmsBlogBlock | null {
-  switch (block.kind) {
-    case "paragraphs":
-      return {
-        blockType: "paragraphs",
-        items: block.items.map((text) => ({ text })),
-      };
-    case "rich":
-      return {
-        blockType: "rich",
-        parts: block.parts.map((p) =>
-          typeof p === "string"
-            ? { text: p, strong: false }
-            : { text: p.strong, strong: true },
-        ),
-      };
-    case "subhead":
-      return {
-        blockType: "subhead",
-        title: block.title,
-        body: block.body,
-      };
-    case "arrows":
-      return {
-        blockType: "arrows",
-        items: block.items.map((item) => ({
-          lead: item.lead,
-          rest: item.rest,
-        })),
-      };
-    case "rows":
-      return {
-        blockType: "rows",
-        items: block.items.map((item) => ({
-          label: item.label,
-          value: item.value,
-        })),
-      };
-    case "image":
-      return {
-        blockType: "image",
-        src: block.src,
-        alt: block.alt,
-      };
-    case "gallery":
-      return {
-        blockType: "gallery",
-        alt: block.alt,
-        images: block.srcs.map((src) => ({ src })),
-      };
-    case "quote":
-      return {
-        blockType: "quote",
-        quote: block.quote,
-        name: block.name,
-        role: block.role,
-      };
-    case "note":
-      return {
-        blockType: "note",
-        kicker: block.kicker,
-        body: block.body,
-      };
-    case "links":
-      return {
-        blockType: "links",
-        kicker: block.kicker,
-        items: block.items.map((item) => ({
-          label: item.label,
-          href: item.href,
-        })),
-      };
-    default:
-      return null;
   }
 }
 
@@ -332,75 +246,6 @@ async function prefillCollections(payload: Payload): Promise<void> {
     } catch (err) {
       allSucceeded = false;
       payload.logger.warn({ err, msg: "Skipped prefilling location-pages collection." });
-    }
-
-    // 3. Prefill Blog Posts collection
-    try {
-      const existingBlog = await payload.find({
-        collection: "blog-posts",
-        where: { slug: { equals: "sevenloop-brand-website-redesign" } },
-        limit: 1,
-        depth: 0,
-        overrideAccess: true,
-      });
-
-      if (existingBlog.docs.length === 0) {
-        await payload.create({
-          collection: "blog-posts",
-          data: {
-            title: "Sevenloop Rebrand & Webflow Site: A 5-Month Case Study",
-            slug: "sevenloop-brand-website-redesign",
-            date: "Sept 28, 2026",
-            readTime: "10 min read",
-            category: "Studio",
-            badge: "Hot Right Now",
-            badgeIcon: "fire",
-            breadcrumbCurrent: "Sevenloop Brand Website Redesign",
-            titleBefore: "Sevenloop ",
-            titleAccent: "Rebrand",
-            titleMiddle: " & Webflow Site: ",
-            titleLine: "A 5-Month Case Study",
-            intro:
-              "How Sevenloop went from B2B product company to enterprise-ready brand in 5 months — repositioning, identity, Webflow build, and the conversations it opened.",
-            bylineName: "Tanmaya Rao",
-            bylineDate: "Sept 28, 2026",
-            lead: sevenloopLead,
-            sections: sevenloopSections.map((s) => ({
-              anchor: s.id,
-              tocLabel: s.label,
-              headingBefore: s.before,
-              headingAccent: s.accent,
-              headingAfter: s.after,
-              blocks: s.blocks.map(mapBlogBlock).filter((b): b is CmsBlogBlock => b !== null),
-            })),
-            faqs: sevenloopFaqItems.map((f) => ({
-              question: f.question,
-              answer: f.answer || undefined,
-            })),
-            authorName: "Athira Krishnan",
-            authorRole: "Lead Designer | Content Strategist",
-            authorBio:
-              "Articulate with a clear thought process, she excels in content writing, driving design in B2B SaaS and B2C websites.",
-            topicsBefore: "Solutions ",
-            topicsAccent: "we ",
-            topicsAfter: "offer",
-            topics: sevenloopTopics.map((t) => ({ label: t })),
-            relatedBefore: relatedBlogsHeading.before,
-            relatedAccent: relatedBlogsHeading.accent,
-            relatedBlogs: relatedBlogs.map((b) => ({
-              title: b.title,
-              date: b.date,
-              readTime: b.readTime,
-              href: b.href,
-            })),
-          },
-          overrideAccess: true,
-        });
-        payload.logger.info({ msg: "Prefilled Blog Post: sevenloop-brand-website-redesign" });
-      }
-    } catch (err) {
-      allSucceeded = false;
-      payload.logger.warn({ err, msg: "Skipped prefilling blog-posts collection." });
     }
 
     // 4. Prefill Industry Pages collection

@@ -454,7 +454,7 @@ export const getLocationPageBySlug = cache(
 
               return {
                 image: storedImage(
-                  post?.image || linkedPost?.heroImage || linkedPost?.image,
+                  post?.image || linkedPost?.image || linkedPost?.heroImage,
                   relatedBlogs[0]?.image || defaultHeroImage,
                 ),
                 date: post?.date?.trim() || linkedPost?.date?.trim() || "",
