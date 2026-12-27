@@ -16,7 +16,7 @@ const MARKETING = "/solutions/performance-marketing";
 const SOCIAL = "/solutions/social-media-strategy";
 
 export const capabilities: Capability[] = [
-  { name: "Logo design", href: BRANDING },
+  { name: "Logo design", href: "/capabilities/logo-design" },
   { name: "Packaging design", href: BRANDING },
   { name: "Branding", href: BRANDING },
   { name: "Website", href: WEB_AND_APPS },

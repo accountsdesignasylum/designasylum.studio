@@ -29,6 +29,10 @@ export type ArticleSection = {
   };
   /** Title plus one or more paragraphs, stacked rather than inline. */
   blocks?: { title: string; paragraphs: string[] }[];
+  /** Captioned pictures, two to a row from tablet up. */
+  gallery?: { image: string; alt: string; caption: string }[];
+  /** Buttons at the end of the section. */
+  links?: { label: string; href: string }[];
 };
 
 export const introduction =
