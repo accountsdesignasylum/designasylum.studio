@@ -93,7 +93,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Sales",
     links: [
       { label: "+91 8956879792", href: "tel:+918956879792" },
-      { label: "+91 9158315015", href: "tel:+919158315015" },
+      { label: "+91 9767085896", href: "tel:+919767085896" },
     ],
   },
   {

@@ -52,10 +52,10 @@ export function CaseStudyFooter({
         <div className="flex max-w-[360px] flex-col gap-6 sm:gap-8">
           <div className="flex flex-col gap-1">
             <a
-              href="tel:+918547807934"
+              href="tel:+918956879792"
               className="font-figtree text-[22px] font-medium tracking-[-0.5px] text-[#111111] sm:text-[28px] lg:text-[32.55px]"
             >
-              +91 85478 07934
+              +91 89568 79792
             </a>
             <a
               href="mailto:hello@designasylum.in"

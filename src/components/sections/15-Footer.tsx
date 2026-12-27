@@ -127,10 +127,10 @@ export function Footer({
             accounts@designasylum.in
           </a>
           <a
-            href="tel:+918547807934"
+            href="tel:+918956879792"
             className="block whitespace-nowrap font-figtree text-[clamp(20px,6.8vw,32px)] leading-[1.2] font-normal tracking-[-1.38px] text-[#111] md:text-[clamp(28px,4vw,55px)] md:whitespace-normal frame:text-[55px] frame:leading-[73px] frame:whitespace-nowrap"
           >
-            +91 8547807934
+            +91 8956879792
           </a>
         </div>
 
