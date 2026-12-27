@@ -80,33 +80,14 @@ export default async function TeamPage() {
             <Breadcrumbs items={[{ label: "Home", href: "/" }]} current={page.breadcrumbCurrent} />
             <div className="mt-8 flex max-w-[338px] flex-col items-center gap-2 text-center md:max-w-[640px] lg:mt-16 lg:max-w-[808px] lg:gap-5">
               <h1 className="font-figtree text-[32px] leading-[1.2] font-normal tracking-[-2px] text-black lg:text-[44px] lg:leading-none lg:tracking-[-2.0865px]">
-                {page.heading}
+                <SplitHeading accent={page.teamAccent} after={page.teamAfter} />
               </h1>
               <p className="font-satoshi text-[12px] leading-[1.2] font-normal tracking-[-0.5px] text-black uppercase lg:text-[14px]">
                 {page.intro}
               </p>
             </div>
 
-            <div className="mt-[32px] flex w-full flex-col items-center gap-8 lg:mt-[90px] lg:gap-20">
-              <h2 className="font-figtree text-[32px] leading-[1.2] font-normal tracking-[-2.0865px] text-[#05201f] lg:text-[44px] lg:leading-[62.596px]">
-                {page.leadershipHeading}
-              </h2>
-              <ul className="flex w-full flex-col gap-8 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-6 lg:gap-y-8">
-                {page.leadership.map((member) => (
-                  <li
-                    key={member.id}
-                    className="w-full lg:w-[calc((100%-3rem)/3)] lg:shrink-0"
-                  >
-                    <PersonCard member={member} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-[120px] flex w-full flex-col items-center gap-8 lg:mt-[200px] lg:gap-20">
-              <h2 className="text-center font-figtree text-[32px] leading-[1.2] font-normal tracking-[-2.0865px] text-[#05201f] lg:text-[44px] lg:leading-[62.596px]">
-                <SplitHeading accent={page.teamAccent} after={page.teamAfter} />
-              </h2>
+            <div className="mt-[32px] w-full lg:mt-[90px]">
               <ul className="grid w-full grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8">
                 {page.members.map((member) => (
                   <li key={member.id}>
