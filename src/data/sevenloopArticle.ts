@@ -559,7 +559,7 @@ export const sevenloopSections: ArticleSection[] = [
         kicker: "Contact",
         items: [
           { href: "mailto:hello@designasylum.in", label: "hello@designasylum.in" },
-          { href: "tel:+918547807934", label: "+91 85478 07934" },
+          { href: "tel:+918956879792", label: "+91 89568 79792" },
           { href: "https://www.designasylum.in", label: "www.designasylum.in" },
         ],
       },
