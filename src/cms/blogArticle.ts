@@ -1,19 +1,10 @@
 import { cache } from "react";
 import { getPayloadClient } from "@/cms/getPayload";
 import { storedImage } from "@/cms/storedImage";
-import { relatedBlogs, relatedBlogsHeading } from "@/data/brandingAgencyPage";
-import {
-  sevenloopFaqItems,
-  sevenloopLead,
-  sevenloopSections,
-  sevenloopTopics,
-  type ArticleBlock,
-  type ArticleSection,
-} from "@/data/sevenloopArticle";
+import { relatedBlogsHeading } from "@/data/brandingAgencyPage";
+import type { ArticleBlock, ArticleSection } from "@/data/articleTypes";
 
 const storyImage = "/assets/images/blog/story.jpg";
-const avatar = "/assets/images/blog/avatar.png";
-const authorImage = "/assets/images/blog/author.png";
 const relatedImage = "/assets/images/branding-agency/related-blog.png";
 
 type CmsBlock = {
@@ -90,7 +81,7 @@ function blockFrom(block: CmsBlock, designed?: ArticleBlock): ArticleBlock | nul
     case "rich": {
       const parts = (block.parts || [])
         .map((part) => {
-          const value = part?.text?.trim() || "";
+          const value = part?.text || "";
           if (!value) return null;
           return part?.strong ? { strong: value } : value;
         })
@@ -169,60 +160,24 @@ function blockFrom(block: CmsBlock, designed?: ArticleBlock): ArticleBlock | nul
   }
 }
 
-const fallback: BlogArticleContent = {
-  breadcrumbCurrent: "Sevenloop Brand Website Redesign",
-  titleBefore: "Sevenloop ",
-  titleAccent: "Rebrand",
-  titleMiddle: " & Webflow Site: ",
-  titleLine: "A 5-Month Case Study",
-  intro:
-    "How Sevenloop went from B2B product company to enterprise-ready brand in 5 months — repositioning, identity, Webflow build, and the conversations it opened.",
-  heroImage: null,
-  bylineName: "Tanmaya Rao",
-  bylineDate: "Sept 28, 2026",
-  bylineAvatar: avatar,
-  lead: sevenloopLead,
-  sections: sevenloopSections,
-  faqs: sevenloopFaqItems,
-  authorImage,
-  authorName: "Athira Krishnan",
-  authorRole: "Lead Designer | Content Strategist",
-  authorBio:
-    "Articulate with a clear thought process, she excels in content writing, driving design in B2B SaaS and B2C websites.",
-  authorHref: "",
-  topicsBefore: "Solutions ",
-  topicsAccent: "we ",
-  topicsAfter: "offer",
-  topics: [...sevenloopTopics],
-  topicIcon: null,
-  relatedBefore: relatedBlogsHeading.before,
-  relatedAccent: relatedBlogsHeading.accent,
-  relatedBlogs,
-};
-
 export function parseBlogArticleDoc(
-  doc: Record<string, unknown> | null | undefined,
-  baseFallback?: BlogArticleContent,
+  doc: Record<string, unknown>,
 ): BlogArticleContent {
-  const fb = baseFallback;
-  if (!doc) return fb || fallback;
-
   const docTitle = typeof doc.title === "string" ? doc.title.trim() : "";
   const docDate = typeof doc.date === "string" ? doc.date.trim() : "";
 
   const sections = (Array.isArray(doc.sections) ? doc.sections : [])
     .map((section: Record<string, unknown> | null | undefined, index: number) => {
-      const designed = fb?.sections[index];
       const blocks = (Array.isArray(section?.blocks) ? (section.blocks as CmsBlock[]) : [])
-        .map((block, blockIndex) => (block ? blockFrom(block, designed?.blocks[blockIndex]) : null))
+        .map((block) => (block ? blockFrom(block) : null))
         .filter((block: unknown): block is ArticleBlock => Boolean(block));
       const row: ArticleSection = {
-        id: (typeof section?.anchor === "string" && section.anchor.trim()) || designed?.id || `section-${index + 1}`,
-        label: (typeof section?.tocLabel === "string" && section.tocLabel.trim()) || designed?.label || `Section ${index + 1}`,
+        id: (typeof section?.anchor === "string" && section.anchor.trim()) || `section-${index + 1}`,
+        label: (typeof section?.tocLabel === "string" && section.tocLabel.trim()) || `Section ${index + 1}`,
         before: (typeof section?.headingBefore === "string" && section.headingBefore.trim()) || undefined,
         accent: (typeof section?.headingAccent === "string" && section.headingAccent.trim()) || undefined,
         after: (typeof section?.headingAfter === "string" && section.headingAfter.trim()) || undefined,
-        blocks: blocks.length ? blocks : designed?.blocks || [],
+        blocks,
       };
       return row;
     })
@@ -257,8 +212,8 @@ export function parseBlogArticleDoc(
       const defaultHref = cleanSlug ? `/blogs/${cleanSlug}` : "/";
       const href = (typeof post?.href === "string" && post.href.trim()) || defaultHref;
       const image = storedImage(
-        post?.image || linked?.heroImage || linked?.image,
-        fb ? relatedBlogs[index]?.image || relatedImage : relatedImage,
+        post?.image || linked?.image || linked?.heroImage,
+        relatedImage,
       );
       return {
         image,
@@ -280,33 +235,33 @@ export function parseBlogArticleDoc(
     metaDescription: (doc.metaDescription as string) || null,
     ogImage: doc.ogImage || null,
     noIndex: Boolean(doc.noIndex),
-    breadcrumbCurrent: text(doc.breadcrumbCurrent as string, docTitle || fb?.breadcrumbCurrent || "Blog"),
-    titleBefore: text(doc.titleBefore as string, docTitle ? `${docTitle} ` : fb?.titleBefore || ""),
-    titleAccent: text(doc.titleAccent as string, docTitle ? "" : fb?.titleAccent || ""),
-    titleMiddle: text(doc.titleMiddle as string, fb?.titleMiddle || ""),
-    titleLine: text(doc.titleLine as string, fb?.titleLine || ""),
-    intro: text(doc.intro as string, fb?.intro || ""),
+    breadcrumbCurrent: text(doc.breadcrumbCurrent as string, docTitle || "Blog"),
+    titleBefore: text(doc.titleBefore as string, docTitle ? `${docTitle} ` : ""),
+    titleAccent: text(doc.titleAccent as string, docTitle ? "" : ""),
+    titleMiddle: text(doc.titleMiddle as string, ""),
+    titleLine: text(doc.titleLine as string, ""),
+    intro: text(doc.intro as string, ""),
     heroImage: storedImage(doc.heroImage || doc.image, "") || null,
-    bylineName: text(doc.bylineName as string, fb?.bylineName || "Design Asylum"),
-    bylineDate: text(doc.bylineDate as string, docDate || fb?.bylineDate || ""),
+    bylineName: text(doc.bylineName as string, "Design Asylum"),
+    bylineDate: text(doc.bylineDate as string, docDate || ""),
     bylineAvatar: storedImage(doc.bylineAvatar, ""),
-    lead: text(doc.lead as string, fb?.lead || ""),
-    sections: sections.length ? sections : (fb?.sections || []),
-    faqs: faqs.length ? faqs : (fb?.faqs || []),
-    authorImage: storedImage(doc.authorImage, fb?.authorImage || ""),
-    authorName: text(doc.authorName as string, fb?.authorName || ""),
-    authorRole: text(doc.authorRole as string, fb?.authorRole || ""),
-    authorBio: text(doc.authorBio as string, fb?.authorBio || ""),
+    lead: text(doc.lead as string, ""),
+    sections: sections,
+    faqs: faqs,
+    authorImage: storedImage(doc.authorImage, ""),
+    authorName: text(doc.authorName as string, ""),
+    authorRole: text(doc.authorRole as string, ""),
+    authorBio: text(doc.authorBio as string, ""),
     authorHref,
-    topicsBefore: text(doc.topicsBefore as string, fb?.topicsBefore || ""),
-    topicsAccent: text(doc.topicsAccent as string, fb?.topicsAccent || ""),
-    topicsAfter: text(doc.topicsAfter as string, fb?.topicsAfter || ""),
-    topics: topics.length ? topics : (fb?.topics || []),
+    topicsBefore: text(doc.topicsBefore as string, ""),
+    topicsAccent: text(doc.topicsAccent as string, ""),
+    topicsAfter: text(doc.topicsAfter as string, ""),
+    topics: topics,
     topicIcon:
       storedImage(doc.topicIcon, "") || storedImage(doc.heroImage || doc.image, "") || null,
-    relatedBefore: text(doc.relatedBefore as string, fb?.relatedBefore || relatedBlogsHeading.before),
-    relatedAccent: text(doc.relatedAccent as string, fb?.relatedAccent || relatedBlogsHeading.accent),
-    relatedBlogs: posts.length ? posts : (fb?.relatedBlogs || []),
+    relatedBefore: text(doc.relatedBefore as string, relatedBlogsHeading.before),
+    relatedAccent: text(doc.relatedAccent as string, relatedBlogsHeading.accent),
+    relatedBlogs: posts,
   };
 }
 
@@ -314,10 +269,7 @@ export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogArticle
   const payload = await getPayloadClient();
   const cleanSlug = slug.replace(/^\/+|\/+$/g, "").trim();
 
-  if (!payload) {
-    if (cleanSlug === "sevenloop-brand-website-redesign") return fallback;
-    return null;
-  }
+  if (!payload) return null;
 
   try {
     const result = await payload.find({
@@ -327,25 +279,10 @@ export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogArticle
       depth: 2,
     });
 
-    if (result.docs.length) {
-      return parseBlogArticleDoc(
-        result.docs[0] as unknown as Record<string, unknown>,
-        cleanSlug === "sevenloop-brand-website-redesign" ? fallback : undefined,
-      );
-    }
-
-    if (cleanSlug === "sevenloop-brand-website-redesign") {
-      return fallback;
-    }
-    return null;
+    const doc = result.docs[0];
+    return doc ? parseBlogArticleDoc(doc as unknown as Record<string, unknown>) : null;
   } catch (error) {
     console.warn("[cms] getBlogPostBySlug error", error);
-    if (cleanSlug === "sevenloop-brand-website-redesign") return fallback;
     return null;
   }
-});
-
-export const getBlogArticle = cache(async (): Promise<BlogArticleContent> => {
-  const post = await getBlogPostBySlug("sevenloop-brand-website-redesign");
-  return post || fallback;
 });

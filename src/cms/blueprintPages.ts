@@ -551,7 +551,7 @@ async function resolveBlueprintBlogs(
     const date = post?.date?.trim() || linked?.date?.trim() || "";
     const readTime = post?.readTime?.trim() || linked?.readTime?.trim() || "";
     const image = mediaSrc(
-      post?.image || linked?.heroImage || linked?.image,
+      post?.image || linked?.image || linked?.heroImage,
       DEFAULT_HERO_IMAGE,
     );
     const href = cleanPostSlug ? `/blogs/${cleanPostSlug}` : post?.href?.trim() || "#";

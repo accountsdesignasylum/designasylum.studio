@@ -2,13 +2,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/branding-agency/Breadcrumbs";
 import { StickyTableOfContents } from "@/components/branding-agency/StickyTableOfContents";
 import { SplitHeading } from "@/components/ui/SectionHeading";
-import {
-  sevenloopLead,
-  sevenloopSections,
-  sevenloopTopics,
-  type ArticleBlock,
-  type TextPart,
-} from "@/data/sevenloopArticle";
+import type { ArticleBlock, ArticleSection, TextPart } from "@/data/articleTypes";
 
 const paragraphClass =
   "font-satoshi text-[16px] leading-[1.45] font-normal tracking-[-0.5px] text-black sm:text-[18px] lg:text-[20px] lg:leading-[25.9px]";
@@ -164,9 +158,15 @@ function BlockView({ block, quoteAvatar }: { block: ArticleBlock; quoteAvatar?: 
           <p className="font-satoshi text-[16px] leading-[1.4] tracking-[-0.5px] text-black uppercase">
             {block.kicker}
           </p>
-          <div className="font-figtree text-[24px] leading-[1.2] font-normal tracking-[-0.5px] text-black lg:text-[32px]">
+          <div
+            className={
+              block.items.length > 4
+                ? "flex flex-col gap-2 font-satoshi text-[15px] leading-[1.4] tracking-[-0.3px] text-black lg:text-[17px]"
+                : "font-figtree text-[24px] leading-[1.2] font-normal tracking-[-0.5px] text-black lg:text-[32px]"
+            }
+          >
             {block.items.map((item) => (
-              <a key={item.href} href={item.href} className="block hover:opacity-70">
+              <a key={item.href} href={item.href} className="block break-words hover:opacity-70">
                 {item.label}
               </a>
             ))}
@@ -179,18 +179,18 @@ function BlockView({ block, quoteAvatar }: { block: ArticleBlock; quoteAvatar?: 
 }
 
 export function BlogArticle({
-  breadcrumbCurrent = "Sevenloop Brand Website Redesign",
-  titleBefore = "Sevenloop ",
-  titleAccent = "Rebrand",
-  titleMiddle = " & Webflow Site: ",
-  titleLine = "A 5-Month Case Study",
-  intro = "How Sevenloop went from B2B product company to enterprise-ready brand in 5 months — repositioning, identity, Webflow build, and the conversations it opened.",
+  breadcrumbCurrent = "Blog",
+  titleBefore = "",
+  titleAccent = "",
+  titleMiddle = "",
+  titleLine = "",
+  intro = "",
   heroImage = null,
-  bylineName = "Tanmaya Rao",
-  bylineDate = "Sept 28, 2026",
+  bylineName = "Design Asylum",
+  bylineDate = "",
   bylineAvatar = "",
-  lead = sevenloopLead,
-  sections = sevenloopSections,
+  lead = "",
+  sections = [],
 }: {
   breadcrumbCurrent?: string;
   titleBefore?: string;
@@ -203,7 +203,7 @@ export function BlogArticle({
   bylineDate?: string;
   bylineAvatar?: string;
   lead?: string;
-  sections?: typeof sevenloopSections;
+  sections?: ArticleSection[];
 } = {}) {
   return (
     <>
@@ -287,7 +287,7 @@ export function ArticleTopics({
   before = "Solutions ",
   accent = "we ",
   after = "offer",
-  topics = sevenloopTopics,
+  topics = [],
   iconSrc,
 }: {
   before?: string;
@@ -333,10 +333,10 @@ export function ArticleTopics({
 }
 
 export function ArticleAuthor({
-  image = "/assets/images/blog/author.png",
-  name = "Athira Krishnan",
-  role = "Lead Designer | Content Strategist",
-  bio = "Articulate with a clear thought process, she excels in content writing, driving design in B2B SaaS and B2C websites.",
+  image = "",
+  name = "",
+  role = "",
+  bio = "",
   href = "",
 }: {
   image?: string;

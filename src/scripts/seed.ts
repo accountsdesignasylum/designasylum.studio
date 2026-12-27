@@ -61,17 +61,7 @@ import {
   manufacturingPreface,
   manufacturingSections,
 } from "../data/manufacturingIndustryPage";
-import {
-  sevenloopFaqItems,
-  sevenloopLead,
-  sevenloopSections,
-  sevenloopTopics,
-} from "../data/sevenloopArticle";
-import { mapBlogBlock } from "../cms/prefillPages";
-import type { BlogPost } from "../payload-types";
 import { dropLegacyImageColumns } from "./drop-legacy-image-columns";
-
-type CmsBlogBlock = NonNullable<NonNullable<BlogPost["sections"]>[number]["blocks"]>[number];
 
 type CollectionSlug =
   | "featured-projects"
@@ -606,69 +596,6 @@ async function seed() {
           date: b.date,
           readTime: b.readTime,
           title: b.title,
-          href: b.href,
-        })),
-      },
-      overrideAccess: true,
-    });
-  }
-
-  // Seed Blog Posts collection
-  const existingBlog = await payload.find({
-    collection: "blog-posts",
-    where: { slug: { equals: "sevenloop-brand-website-redesign" } },
-    limit: 1,
-    depth: 0,
-    overrideAccess: true,
-  });
-
-  if (existingBlog.docs.length === 0) {
-    await payload.create({
-      collection: "blog-posts",
-      data: {
-        title: "Sevenloop Rebrand & Webflow Site: A 5-Month Case Study",
-        slug: "sevenloop-brand-website-redesign",
-        date: "Sept 28, 2026",
-        readTime: "10 min read",
-        category: "Studio",
-        badge: "Hot Right Now",
-        badgeIcon: "fire",
-        breadcrumbCurrent: "Sevenloop Brand Website Redesign",
-        titleBefore: "Sevenloop ",
-        titleAccent: "Rebrand",
-        titleMiddle: " & Webflow Site: ",
-        titleLine: "A 5-Month Case Study",
-        intro:
-          "How Sevenloop went from B2B product company to enterprise-ready brand in 5 months — repositioning, identity, Webflow build, and the conversations it opened.",
-        bylineName: "Tanmaya Rao",
-        bylineDate: "Sept 28, 2026",
-        lead: sevenloopLead,
-        sections: sevenloopSections.map((s) => ({
-          anchor: s.id,
-          tocLabel: s.label,
-          headingBefore: s.before,
-          headingAccent: s.accent,
-          headingAfter: s.after,
-          blocks: s.blocks.map(mapBlogBlock).filter((b): b is CmsBlogBlock => b !== null),
-        })),
-        faqs: sevenloopFaqItems.map((f) => ({
-          question: f.question,
-          answer: f.answer || undefined,
-        })),
-        authorName: "Athira Krishnan",
-        authorRole: "Lead Designer | Content Strategist",
-        authorBio:
-          "Articulate with a clear thought process, she excels in content writing, driving design in B2B SaaS and B2C websites.",
-        topicsBefore: "Solutions ",
-        topicsAccent: "we ",
-        topicsAfter: "offer",
-        topics: sevenloopTopics.map((t) => ({ label: t })),
-        relatedBefore: relatedBlogsHeading.before,
-        relatedAccent: relatedBlogsHeading.accent,
-        relatedBlogs: relatedBlogs.map((b) => ({
-          title: b.title,
-          date: b.date,
-          readTime: b.readTime,
           href: b.href,
         })),
       },

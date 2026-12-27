@@ -1,3 +1,5 @@
+import { publishedBlogs } from ".//publishedBlogs";
+
 export const BLOG_INDEX_PATH = "/blogs";
 
 export const blogCategories = ["All", "Brand", "Digital", "Strategy", "Studio"] as const;
@@ -17,120 +19,13 @@ export type BlogPost = {
   badgeIcon?: BlogBadgeIcon;
 };
 
-const cardImage = "/assets/images/blog/card.png";
-const postTitle = "Top 10 Branding Agencies in Bangalore (2026 Shortlist)";
-const postHref = "/blogs/sevenloop-brand-website-redesign";
+export const blogPosts: BlogPost[] = publishedBlogs.map((post) => ({
+  id: post.slug,
+  title: post.title,
+  date: post.date,
+  category: post.category,
+  image: post.image,
+  href: `${BLOG_INDEX_PATH}/${post.slug}`,
+}));
 
-export const featuredPosts: BlogPost[] = [
-  {
-    id: "featured-founder",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Studio",
-    image: cardImage,
-    href: postHref,
-    badge: "For The Founder",
-    badgeIcon: "rocket",
-  },
-  {
-    id: "featured-hot",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-    badge: "Hot Right Now",
-    badgeIcon: "fire",
-  },
-  {
-    id: "featured-read",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Strategy",
-    image: cardImage,
-    href: postHref,
-    badge: "most read",
-    badgeIcon: "medal",
-  },
-];
-
-export const blogPosts: BlogPost[] = [
-  {
-    id: "grid-1",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-    badge: "For The Founder",
-    badgeIcon: "rocket",
-  },
-  {
-    id: "grid-2",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-  {
-    id: "grid-3",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-    badge: "We spent a while on this",
-    badgeIcon: "smile",
-  },
-  {
-    id: "grid-4",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-  {
-    id: "grid-5",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-    badge: "quick read",
-    badgeIcon: "timer",
-  },
-  {
-    id: "grid-6",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-  {
-    id: "grid-7",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-  {
-    id: "grid-8",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-  {
-    id: "grid-9",
-    title: postTitle,
-    date: "May 28, 2026",
-    category: "Brand",
-    image: cardImage,
-    href: postHref,
-  },
-];
+export const featuredPosts: BlogPost[] = blogPosts.slice(0, 3);

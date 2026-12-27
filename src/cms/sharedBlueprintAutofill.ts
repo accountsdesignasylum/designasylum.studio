@@ -264,7 +264,7 @@ export async function autofillBlueprintRelatedBlogs(
     if (!postDoc) continue;
 
     if (!item.image) {
-      const defaultImg = postDoc.heroImage || postDoc.image;
+      const defaultImg = postDoc.image || postDoc.heroImage;
       if (defaultImg) item.image = defaultImg;
     }
     if (!item.title && postDoc.title) item.title = postDoc.title;

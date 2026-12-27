@@ -70,6 +70,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Placeholder article removed when the real blogs moved over.
+      {
+        source: "/blogs/sevenloop-brand-website-redesign",
+        destination: "/blogs",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },

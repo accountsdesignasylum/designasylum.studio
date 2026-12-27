@@ -10,7 +10,7 @@ import {
   type BlogPost,
 } from "@/data/blogIndexPage";
 
-const cardImage = "/assets/images/blog/card.png";
+const cardImage = "/assets/images/blog/covers/brand-design-guide-card.jpg";
 const badgeIcons = new Set<BlogBadgeIcon>(["rocket", "fire", "medal", "smile", "timer"]);
 const categories = new Set<Exclude<BlogCategory, "All">>(["Brand", "Digital", "Strategy", "Studio"]);
 
@@ -79,7 +79,7 @@ function postsFrom(rows: CmsPost[] | null | undefined, fallback: BlogPost[]): Bl
       const rawCategory = row?.category || linked?.category;
       const category = categories.has(rawCategory as Exclude<BlogCategory, "All">)
         ? (rawCategory as Exclude<BlogCategory, "All">)
-        : fallback[index]?.category || "Brand";
+        : "Brand";
       const rawIcon = row?.badgeIcon || linked?.badgeIcon;
       const icon = badgeIcons.has(rawIcon as BlogBadgeIcon)
         ? (rawIcon as BlogBadgeIcon)
@@ -87,13 +87,13 @@ function postsFrom(rows: CmsPost[] | null | undefined, fallback: BlogPost[]): Bl
       const cleanSlug = linked?.slug?.replace(/^\/+|\/+$/g, "").trim();
       const defaultHref = cleanSlug
         ? `/blogs/${cleanSlug}`
-        : fallback[index]?.href || "/blogs/sevenloop-brand-website-redesign";
+        : "/blogs";
       const post: BlogPost = {
         id: `cms-${index}`,
         title,
-        date: row?.date?.trim() || linked?.date?.trim() || fallback[index]?.date || "",
+        date: row?.date?.trim() || linked?.date?.trim() || "",
         category,
-        image: storedImage(row?.image || linked?.image, fallback[index]?.image || cardImage),
+        image: storedImage(row?.image || linked?.image, cardImage),
         href: row?.href?.trim() || linked?.href?.trim() || defaultHref,
       };
       const badge = row?.badge?.trim() || linked?.badge?.trim();
@@ -232,7 +232,7 @@ export const getBlogIndex = cache(async (): Promise<BlogIndexContent> => {
       featuredBefore: text(doc.featuredBefore, fallback.featuredBefore),
       featuredAccent: text(doc.featuredAccent, fallback.featuredAccent),
       featuredAfter: text(doc.featuredAfter, fallback.featuredAfter),
-      featuredPosts: postsFrom(doc.featuredPosts, fallback.featuredPosts),
+      featuredPosts: postsFrom(doc.featuredPosts, realCollectionPosts.slice(0, 3)),
       listingBefore: text(doc.listingBefore, fallback.listingBefore),
       listingAccent: text(doc.listingAccent, fallback.listingAccent),
       listingAfter: text(doc.listingAfter, fallback.listingAfter),
