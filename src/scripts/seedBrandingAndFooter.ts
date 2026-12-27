@@ -4,10 +4,6 @@ import config from "@payload-config";
 import { FOOTER_COLUMNS } from "../data/footer";
 
 const footerFields = {
-  Work: "work",
-  Company: "company",
-  Solutions: "solutions",
-  Services: "services",
   Industries: "industries",
   Studio: "studio",
 } as const;

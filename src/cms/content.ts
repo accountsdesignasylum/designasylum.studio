@@ -1310,11 +1310,9 @@ export type FooterContent = {
   aiLinks: string[];
 };
 
+// Footer columns that are edited in the CMS. Contact, Services and Capabilities
+// come from code (`src/data`).
 const FOOTER_LISTS = {
-  Work: "work",
-  Company: "company",
-  Solutions: "solutions",
-  Services: "services",
   Industries: "industries",
   Studio: "studio",
 } as const;
@@ -1612,13 +1610,18 @@ const fetchFooter = cmsCache(
       const global = (await payload.findGlobal({
         slug: "site-footer",
         depth: 1,
-      })) as Partial<Record<(typeof FOOTER_LISTS)[keyof typeof FOOTER_LISTS], FooterListRow[] | null>>;
+      })) as Partial<
+        Record<(typeof FOOTER_LISTS)[keyof typeof FOOTER_LISTS] | "company", FooterListRow[] | null>
+      >;
 
       const maps = await preloadFooterBatchMaps(payload, global);
       const columns = fallbackFooterColumns.map((column) => {
         const key = FOOTER_LISTS[column.title as keyof typeof FOOTER_LISTS];
         if (!key) return column;
-        const links = resolveFooterLinks(global[key], maps, key);
+        // Studio shows the former Company list first, then its own links.
+        const rows =
+          key === "studio" ? [...(global.company ?? []), ...(global.studio ?? [])] : global[key];
+        const links = resolveFooterLinks(rows, maps, key);
         const resolvedLinks = links ?? column.links;
         return { ...column, links: resolvedLinks };
       });
@@ -1628,7 +1631,8 @@ const fetchFooter = cmsCache(
       return fallback;
     }
   },
-  ["site-footer"],
+  // Bumped when the column layout changed, so a deploy never serves the old cached columns.
+  ["site-footer-v2"],
   [CMS_CACHE_TAGS.footer],
 );
 

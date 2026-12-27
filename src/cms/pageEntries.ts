@@ -30,10 +30,6 @@ export type PageEntry = {
 };
 
 const footerFields = {
-  Work: "work",
-  Company: "company",
-  Solutions: "solutions",
-  Services: "services",
   Industries: "industries",
   Studio: "studio",
 } as const;
