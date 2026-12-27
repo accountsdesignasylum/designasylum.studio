@@ -91,7 +91,10 @@ function footerText(label: string): FooterLink {
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Sales",
-    links: ["+91 9767085896", "+91 9158315015"].map(footerLink),
+    links: [
+      { label: "+91 8956879792", href: "tel:+918956879792" },
+      { label: "+91 9158315015", href: "tel:+919158315015" },
+    ],
   },
   {
     title: "Work",
