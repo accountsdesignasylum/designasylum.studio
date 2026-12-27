@@ -59,7 +59,10 @@ function ServiceCard({
           {service.name}
         </h3>
         <p className="font-satoshi text-[12px] font-normal leading-[1.4] tracking-[-0.5px] text-black sm:text-sm lg:text-base lg:leading-[21.9px]">
-          {service.tags.join(" \u00b7 ")}
+          {/* Non-breaking spaces keep a two-word tag on one line. */}
+          {service.tags
+            .map((tag) => tag.replaceAll(" ", "\u00a0"))
+            .join(" \u00b7 ")}
         </p>
       </div>
     </div>

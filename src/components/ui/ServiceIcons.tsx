@@ -2,9 +2,9 @@
  * Service icons for the Homepage Services cards.
  * Traced from Figma vectors (Vector 3 / 4 / 5) — pure SVG, no raster.
  *
- * - ServiceStackIcon  — Brand strategy, Website design, Film & animation,
- *   Brand & identity, Brand campaigns (Vector 3: 3 stacked isometric squares).
- * - ServiceBlocksIcon — Website development (Vector 5 + Vector 4 composed).
+ * - ServiceStackIcon  — every service except website development on client
+ *   hubs (Vector 3: 3 stacked isometric squares).
+ * - ServiceBlocksIcon — Website & App development (Vector 5 + Vector 4 composed).
  */
 
 import type { SVGProps } from "react";
