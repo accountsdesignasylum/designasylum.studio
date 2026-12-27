@@ -1,18 +1,16 @@
 import type { Field, GlobalConfig } from "payload";
 import { seoTab } from "../fields/seoFields";
 
-function memberFields(isLeadership: boolean): Field[] {
+function memberFields(): Field[] {
   return [
     {
       name: "member",
-      label: isLeadership ? "Linked Leadership Profile" : "Linked Team Member Profile",
+      label: "Linked Team Member Profile",
       type: "relationship",
       relationTo: "team-members",
-      ...(isLeadership ? { filterOptions: { isLeadership: { equals: true } } } : {}),
       admin: {
-        description: isLeadership
-          ? "Select a leadership profile created under Collections > Team & Leadership. The card automatically uses their photo, name, role, and profile link."
-          : "Select a profile created under Collections > Team & Leadership. The card automatically uses their photo, name, role, and profile link.",
+        description:
+          "Select a profile created under Collections > Team Members. The card automatically uses their photo, name, role, and profile link.",
       },
     },
     {
@@ -116,19 +114,6 @@ export const TeamPage: GlobalConfig = {
           ],
         },
         {
-          label: "Founders",
-          description: "These people appear first in Our Team. There is no separate section for them.",
-          fields: [
-            { name: "leadershipHeading", label: "Heading", type: "text", admin: { hidden: true } },
-            {
-              name: "leadership",
-              label: "Founders",
-              type: "array",
-              fields: memberFields(true),
-            },
-          ],
-        },
-        {
           label: "Team",
           fields: [
             { name: "teamAccent", label: "Italic word", type: "text" },
@@ -137,7 +122,19 @@ export const TeamPage: GlobalConfig = {
               name: "members",
               label: "People",
               type: "array",
-              fields: memberFields(false),
+              admin: {
+                description: "Everyone on the team page, in this order. Drag a row to move someone.",
+              },
+              fields: memberFields(),
+            },
+            // The old separate Leadership list. Kept so its saved rows still load:
+            // anyone in it who is not in People yet is shown first on the page.
+            { name: "leadershipHeading", type: "text", admin: { hidden: true } },
+            {
+              name: "leadership",
+              type: "array",
+              admin: { hidden: true },
+              fields: memberFields(),
             },
           ],
         },

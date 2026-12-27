@@ -25,7 +25,6 @@ async function seedTeamPerson() {
     name: teamPerson.name,
     slug: "tanmaya-rao",
     role: teamPerson.role,
-    isLeadership: true,
     breadcrumbCurrent: teamPerson.breadcrumbCurrent,
     paragraphs: teamPerson.paragraphs.map((text) => ({ text })),
     servicesBefore: teamPersonServices.before,

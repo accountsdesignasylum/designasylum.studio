@@ -45,20 +45,19 @@ function chips(name: string): Field {
 export const TeamMembers: CollectionConfig = {
   slug: "team-members",
   labels: {
-    singular: "Team & Leadership Member",
-    plural: "Team & Leadership",
+    singular: "Team Member",
+    plural: "Team Members",
   },
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "role", "slug", "isLeadership"],
-    description: "Full profile pages (/team/[slug]) for studio members (Leadership and Team).",
+    defaultColumns: ["name", "role", "slug"],
+    description: "Full profile pages (/team/[slug]) for everyone at the studio.",
   },
   access: { read: () => true },
   defaultPopulate: {
     name: true,
     slug: true,
     role: true,
-    isLeadership: true,
     photoOne: true,
     photoTwo: true,
   },
@@ -88,15 +87,6 @@ export const TeamMembers: CollectionConfig = {
       type: "text",
       admin: {
         description: "e.g. 'Lead Brand Designer | Illustrator'",
-      },
-    },
-    {
-      name: "isLeadership",
-      label: "Leadership Member",
-      type: "checkbox",
-      defaultValue: false,
-      admin: {
-        description: "Check if this person is part of Leadership. This allows them to be linked under the Leadership section of the Team page.",
       },
     },
     {
