@@ -8,32 +8,57 @@ import {
 } from "@/components/ui/SocialIcons";
 import { FitWordmark } from "@/components/ui/FitWordmark";
 import { AiSummaryLinks } from "@/components/ui/AiSummaryLinks";
-import { FOOTER_COLUMNS, AI_LINKS, FOOTER_SOCIAL_LINKS, footerLinkHref, type FooterColumn } from "@/data/footer";
+import { FOOTER_COLUMNS, AI_LINKS, FOOTER_SOCIAL_LINKS, footerLinkHref, type FooterColumn, type FooterLink } from "@/data/footer";
 
-function FooterLinkColumn({ col }: { col: FooterColumn }) {
+/** Contact, Services, Capabilities (two lists), Industries, Studio, Follow Us. */
+const FRAME_COLUMNS =
+  "frame:grid-cols-[190px_210px_minmax(0,1fr)_190px_90px_130px] frame:gap-x-10";
+
+const isWide = (col: FooterColumn) => col.split || col.title === "Contact";
+
+const LINK_TEXT =
+  "font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70";
+
+function FooterLinkList({ links }: { links: FooterLink[] }) {
   return (
-    <div className="flex flex-col gap-4">
-      <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
-        {col.title}
-      </h3>
-      <ul className="flex flex-col gap-[9px]">
-        {col.links.map((link) => (
+    <ul className="flex min-w-0 flex-1 flex-col gap-[9px]">
+      {links.map((link) => {
+        // "capitalize" would turn the address into "Accounts@…".
+        const className = link.href?.startsWith("mailto:") ? LINK_TEXT : `${LINK_TEXT} capitalize`;
+        return (
           <li key={link.label}>
             {link.href !== null ? (
               <a
                 href={link.href && link.href !== "#" ? link.href : footerLinkHref(link.label)}
-                className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize transition-opacity hover:opacity-70"
+                className={`${className} transition-opacity hover:opacity-70`}
               >
                 {link.label}
               </a>
             ) : (
-              <span className="font-satoshi text-[16px] leading-[21px] font-medium tracking-[-0.4px] text-black/70 capitalize">
-                {link.label}
-              </span>
+              <span className={className}>{link.label}</span>
             )}
           </li>
-        ))}
-      </ul>
+        );
+      })}
+    </ul>
+  );
+}
+
+function FooterLinkColumn({ col }: { col: FooterColumn }) {
+  const half = Math.ceil(col.links.length / 2);
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
+        {col.title}
+      </h3>
+      {col.split ? (
+        <div className="flex gap-x-6">
+          <FooterLinkList links={col.links.slice(0, half)} />
+          <FooterLinkList links={col.links.slice(half)} />
+        </div>
+      ) : (
+        <FooterLinkList links={col.links} />
+      )}
     </div>
   );
 }
@@ -81,7 +106,7 @@ function FooterFollowColumn() {
  * 3) Full-width Design_ Asylum wordmark + copyright bar
  *
  * Mobile: stacked contact, AI 2×2, links 2-col.
- * Desktop (lg+): original 2-col contact/AI + 8-col links.
+ * Desktop (lg+): original 2-col contact/AI + one row of link columns.
  * Homepage (`layout="home"`) keeps the stacked footer until the 1470px frame.
  */
 export function Footer({
@@ -141,31 +166,26 @@ export function Footer({
 
       {/* Link columns */}
       <div className="relative mx-auto max-w-[1470px] px-5 sm:px-6 lg:px-12">
-        <div className={home ? "flex gap-x-6 frame:hidden" : "flex gap-x-6 md:hidden"}>
-          {(() => {
-            const mobileItems = [
-              ...columns.map((col) => (
-                <FooterLinkColumn key={col.title} col={col} />
-              )),
-              <FooterFollowColumn key="follow" />,
-            ];
-            return (
-              <>
-                <div className="flex min-w-0 flex-1 flex-col gap-8">
-                  {mobileItems.filter((_, index) => index % 2 === 0)}
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-8">
-                  {mobileItems.filter((_, index) => index % 2 === 1)}
-                </div>
-              </>
-            );
-          })()}
+        {/* Contact and the two-column Capabilities take the full width, the rest pair up. */}
+        <div
+          className={`grid grid-cols-2 gap-x-6 gap-y-8 ${home ? "frame:hidden" : "md:hidden"}`}
+        >
+          {[...columns.filter((col) => !isWide(col)), null].map((col, index) => (
+            <div key={col?.title ?? "follow"} style={{ order: index < 2 ? 1 : 3 }}>
+              {col ? <FooterLinkColumn col={col} /> : <FooterFollowColumn />}
+            </div>
+          ))}
+          {columns.filter(isWide).map((col) => (
+            <div key={col.title} className="col-span-2" style={{ order: col.split ? 2 : 0 }}>
+              <FooterLinkColumn col={col} />
+            </div>
+          ))}
         </div>
         <div
           className={
             home
-              ? "hidden gap-x-6 gap-y-8 frame:grid frame:grid-cols-8 frame:gap-x-6"
-              : "hidden gap-x-6 gap-y-8 md:grid md:grid-cols-4 frame:grid-cols-8 frame:gap-x-6"
+              ? `hidden gap-x-6 gap-y-8 frame:grid ${FRAME_COLUMNS}`
+              : `hidden gap-x-6 gap-y-8 md:grid md:grid-cols-[1fr_1fr_1.4fr] ${FRAME_COLUMNS}`
           }
         >
           {columns.map((col) => (

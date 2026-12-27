@@ -76,6 +76,8 @@ function serviceLinkList(): ArrayField {
     type: "array",
     labels: { singular: "Service Link", plural: "Services" },
     admin: {
+      // Not shown on the site since the footer moved to code-driven Services and Capabilities.
+      hidden: true,
       description:
         "Links under Services. Select a Service Page created in CMS (auto-routes to /services/[slug] and uses page name).",
     },
@@ -120,6 +122,8 @@ function solutionLinkList(): ArrayField {
     type: "array",
     labels: { singular: "Solution Link", plural: "Solutions" },
     admin: {
+      // Not shown on the site since the footer moved to code-driven Services and Capabilities.
+      hidden: true,
       description:
         "Links under Solutions. Select a Solution Page created in CMS (auto-routes to /solutions/[slug] and uses page name).",
     },
@@ -164,6 +168,8 @@ function workServiceLinkList(): ArrayField {
     type: "array",
     labels: { singular: "Work Link", plural: "Work" },
     admin: {
+      // Not shown on the site since the footer moved to code-driven Services and Capabilities.
+      hidden: true,
       description:
         "Links under Work. Select a Work Service Page created in CMS (auto-routes to /work/[slug] and uses page name).",
     },
@@ -289,9 +295,9 @@ async function autofillRow(
 }
 
 /**
- * Site-wide footer. Only the six link lists are editable here.
- * Sales numbers, Follow Us, the email and phone, and the Ask AI pills
- * stay in code.
+ * Site-wide footer. Industries and Studio are editable here.
+ * Contact, Services (`src/data/services.ts`), Capabilities
+ * (`src/data/capabilities.ts`), Follow Us and the Ask AI pills stay in code.
  */
 export const SiteFooter: GlobalConfig = {
   slug: "site-footer",
@@ -359,10 +365,10 @@ export const SiteFooter: GlobalConfig = {
       fields: [{ name: "label", type: "text", required: true }],
     },
     workServiceLinkList(),
-    linkList("company", "Company"),
+    linkList("company", "Studio (first links)"),
     solutionLinkList(),
     serviceLinkList(),
     industryLinkList(),
-    linkList("studio", "Studio"),
+    linkList("studio", "Studio (remaining links)"),
   ],
 };

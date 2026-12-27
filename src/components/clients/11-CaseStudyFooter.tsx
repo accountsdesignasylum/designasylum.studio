@@ -22,7 +22,7 @@ import { FOOTER_COLUMNS, AI_LINKS, FOOTER_SOCIAL_LINKS, footerLinkHref, type Foo
  *    buttons.
  * 2) Social icons sit directly above "Ask AI for a summary of Design
  *    Asylum" (not in their own column further down).
- * 3) The 6 remaining link columns (Sales dropped — folded into #1) laid
+ * 3) The remaining link columns (Contact dropped — folded into #1) laid
  *    out over a 610×500 grid.
  *
  * Desktop (lg+): unchanged Case Study-specific structure.
@@ -35,7 +35,7 @@ export function CaseStudyFooter({
   columns?: FooterColumn[];
   aiLinks?: string[];
 }) {
-  const caseStudyColumns = columns.filter((col) => col.title !== "Sales");
+  const caseStudyColumns = columns.filter((col) => col.title !== "Contact");
   return (
     <footer className="relative overflow-hidden bg-black">
       <Image quality={90}
@@ -106,17 +106,23 @@ export function CaseStudyFooter({
           </div>
         </div>
 
-        {/* 6 link columns (Sales dropped) — Figma: 610×500 grid, gap 60 */}
+        {/* Link columns (Contact dropped) — Figma: 610×500 grid, gap 60 */}
         <div className="grid w-full max-w-[610px] grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-[60px] sm:gap-y-10">
           {caseStudyColumns.map((col) => (
             <div
               key={col.title}
-              className="flex w-auto flex-col gap-3 sm:w-[150px]"
+              className={`flex flex-col gap-3 ${col.split ? "col-span-2" : "w-auto sm:w-[150px]"}`}
             >
               <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
                 {col.title}
               </h3>
-              <ul className="flex flex-col gap-[9px]">
+              <ul
+                className={
+                  col.split
+                    ? "grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-6 gap-y-[9px] sm:gap-x-[60px]"
+                    : "flex flex-col gap-[9px]"
+                }
+              >
                 {col.links.map((link) => (
                   <li key={link.label}>
                     {link.href !== null ? (

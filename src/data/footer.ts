@@ -1,6 +1,9 @@
+import { capabilities, FOOTER_CAPABILITY_COUNT } from "./capabilities";
+import { services } from "./services";
+
 // Shared footer link-column content + AI link labels, used by both the
 // full Homepage/Client-Hub footer (`Footer`) and the Case Study footer
-// (`CaseStudyFooter`), which reuses the same column copy minus "Sales"
+// (`CaseStudyFooter`), which reuses the same column copy minus "Contact"
 // (folded into the Case Study's top contact block instead) and without a
 // dedicated "Follow Us" column (social icons move into that same block).
 export interface FooterLink {
@@ -12,6 +15,8 @@ export interface FooterLink {
 export interface FooterColumn {
   title: string;
   links: FooterLink[];
+  /** Lay the links out in two vertical columns, first half on the left. */
+  split?: boolean;
 }
 
 export const FOOTER_SOCIAL_LINKS = {
@@ -83,80 +88,52 @@ function footerLink(label: string): FooterLink {
   return { label, href: footerLinkHref(label) };
 }
 
-/** A footer entry rendered as plain non-clickable text (href=null). */
-function footerText(label: string): FooterLink {
-  return { label, href: null };
-}
-
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Sales",
+    title: "Contact",
     links: [
       { label: "+91 8956879792", href: "tel:+918956879792" },
       { label: "+91 9767085896", href: "tel:+919767085896" },
+      { label: "accounts@designasylum.in", href: "mailto:accounts@designasylum.in" },
     ],
   },
   {
-    title: "Work",
-    links: [
-      "B2B Website Design",
-      "Website Projects",
-      "3D & Motion",
-      "Thinking",
-      "Website Audit",
-      "Print Studio",
-      "Studio Reviews",
-    ].map(footerLink),
-  },
-  {
-    title: "Company",
-    links: [
-      footerText("Why Design Asylum"),
-      footerLink("Studio"),
-      footerLink("Recent Updates"),
-      footerLink("Our Terms"),
-      footerLink("FAQs"),
-      footerLink("The No Brainer Offer"),
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      "B2B Branding",
-      "Brand Strategy",
-      "Rebrand",
-      "Naming",
-      "Positioning",
-      "Visual Identity",
-    ].map(footerLink),
-  },
-  {
+    // Same six as the homepage service cards.
     title: "Services",
-    links: [
-      "Website Design",
-      "Webflow Build",
-      "Film & Motion",
-      "Print Design",
-      "Campaigns",
-      "Brand Systems",
-    ].map(footerLink),
+    links: services.map(({ name, href }) => ({ label: name, href })),
+  },
+  {
+    title: "Capabilities",
+    split: true,
+    links: capabilities
+      .slice(0, FOOTER_CAPABILITY_COUNT)
+      .map(({ name, href }) => ({ label: name, href })),
   },
   {
     title: "Industries",
     links: [
-      "Fintech",
-      "Deeptech",
-      "Enterprise SaaS",
-      "Manufacturing",
-      "Cybersecurity",
-      "Healthcare",
-    ].map(footerLink),
+      { label: "Manufacturing", href: "/industries/manufacturing" },
+      { label: "D2C and Consumer Brands", href: "/industries/d2c-consumer-brands" },
+      { label: "Home and Interiors", href: "/industries/home-interiors" },
+      { label: "Health and Fitness", href: "/industries/health-fitness" },
+      { label: "Edtech", href: "/industries/edtech" },
+      { label: "Science and Biotech", href: "/industries/science-biotech" },
+      { label: "Automotive and Mobility", href: "/industries/automotive" },
+    ],
   },
   {
     title: "Studio",
-    links: ["Work", "Blogs", "Clients", "Team", "Careers", "Reviews", "Contact"].map(
-      footerLink,
-    ),
+    links: [
+      "Studio",
+      "Our Terms",
+      "FAQs",
+      "Work",
+      "Blogs",
+      "Clients",
+      "Team",
+      "Careers",
+      "Contact",
+    ].map(footerLink),
   },
 ];
 
