@@ -24,7 +24,7 @@ export type TeamPageContent = {
   intro: string;
   teamAccent: string;
   teamAfter: string;
-  /** Everyone in one list, founders first. */
+  /** Everyone in one list, in the CMS order. */
   members: TeamMember[];
 };
 
@@ -107,6 +107,18 @@ function members(
   return next.length ? next : designed;
 }
 
+function rowKey(row: MemberRow): string {
+  const linked = row?.member;
+  const id = linked && typeof linked === "object" ? linked.id : linked;
+  return id ? `id:${id}` : `name:${row?.name?.trim().toLowerCase() || ""}`;
+}
+
+/** Rows whose person is not already in the other list, so nobody shows twice. */
+function notIn(rows: MemberRow[] | null | undefined, others: MemberRow[] | null | undefined) {
+  const taken = new Set((others || []).map(rowKey));
+  return (rows || []).filter((row) => !taken.has(rowKey(row)));
+}
+
 export const getTeamPage = cache(async (): Promise<TeamPageContent> => {
   const payload = await getPayloadClient();
   if (!payload) return fallback;
@@ -134,8 +146,8 @@ export const getTeamPage = cache(async (): Promise<TeamPageContent> => {
       teamAccent: text(doc.teamAccent, fallback.teamAccent),
       teamAfter: text(doc.teamAfter, fallback.teamAfter),
       members: [
-        // No placeholder people here: an empty founders list adds nobody.
-        ...members(doc.leadership, [], "founder"),
+        // The old Leadership list, for anyone not moved into People yet.
+        ...members(notIn(doc.leadership, doc.members), [], "founder"),
         ...members(doc.members, fallback.members, "member"),
       ],
     };

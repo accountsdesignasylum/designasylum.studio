@@ -12,7 +12,7 @@ import {
   studioTeam,
   studioTestimonial,
 } from "../data/studioPage";
-import { teamGroup, teamHeading, teamIntro, teamLeadership } from "../data/teamPage";
+import { teamGroup, teamHeading, teamIntro } from "../data/teamPage";
 import { jobCategories, jobDetailHeadings, jobRoles, openRolesHeading } from "../data/openRolesPage";
 import { workFilters, workProjects } from "../data/workPage";
 import {
@@ -254,11 +254,6 @@ export function pageEntries(): PageEntry[] {
         breadcrumbCurrent: "Team",
         heading: teamHeading,
         intro: teamIntro,
-        leadershipHeading: teamLeadership.heading,
-        leadership: teamLeadership.members.map((member) => ({
-          name: member.name,
-          role: member.role,
-        })),
         teamAccent: teamGroup.accent,
         teamAfter: teamGroup.after,
         members: teamGroup.members.map((member) => ({
