@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { teamGroup, teamHeading, teamIntro, teamLeadership } from "../data/teamPage";
+import { teamGroup, teamHeading, teamIntro } from "../data/teamPage";
 
 async function seedTeam() {
   const payload = await getPayload({ config });
@@ -11,11 +11,6 @@ async function seedTeam() {
       breadcrumbCurrent: "Team",
       heading: teamHeading,
       intro: teamIntro,
-      leadershipHeading: teamLeadership.heading,
-      leadership: teamLeadership.members.map((member) => ({
-        name: member.name,
-        role: member.role,
-      })),
       teamAccent: teamGroup.accent,
       teamAfter: teamGroup.after,
       members: teamGroup.members.map((member) => ({

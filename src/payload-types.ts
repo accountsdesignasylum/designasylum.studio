@@ -816,7 +816,7 @@ export interface CaseStudy {
   createdAt: string;
 }
 /**
- * Full profile pages (/team/[slug]) for studio members (Leadership and Team).
+ * Full profile pages (/team/[slug]) for everyone at the studio.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team-members".
@@ -832,10 +832,6 @@ export interface TeamMember {
    * e.g. 'Lead Brand Designer | Illustrator'
    */
   role?: string | null;
-  /**
-   * Check if this person is part of Leadership. This allows them to be linked under the Leadership section of the Team page.
-   */
-  isLeadership?: boolean | null;
   breadcrumbCurrent?: string | null;
   /**
    * Front card. Leave empty to keep the grey placeholder.
@@ -1096,7 +1092,7 @@ export interface BlogPost {
    */
   title: string;
   /**
-   * URL slug, e.g. 'sevenloop-brand-website-redesign' (accessible at /blogs/[slug]).
+   * URL slug, e.g. 'ux-design-trends-2025' (accessible at /blogs/[slug]).
    */
   slug: string;
   breadcrumbCurrent?: string | null;
@@ -3128,7 +3124,6 @@ export interface TeamMembersSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   role?: T;
-  isLeadership?: T;
   breadcrumbCurrent?: T;
   photoOne?: T;
   photoTwo?: T;
@@ -4794,11 +4789,15 @@ export interface TeamPage {
   breadcrumbCurrent?: string | null;
   heading?: string | null;
   intro?: string | null;
-  leadershipHeading?: string | null;
-  leadership?:
+  teamAccent?: string | null;
+  teamAfter?: string | null;
+  /**
+   * Everyone on the team page, in this order. Drag a row to move someone.
+   */
+  members?:
     | {
         /**
-         * Select a leadership profile created under Collections > Team & Leadership. The card automatically uses their photo, name, role, and profile link.
+         * Select a profile created under Collections > Team Members. The card automatically uses their photo, name, role, and profile link.
          */
         member?: (number | null) | TeamMember;
         /**
@@ -4820,12 +4819,11 @@ export interface TeamPage {
         id?: string | null;
       }[]
     | null;
-  teamAccent?: string | null;
-  teamAfter?: string | null;
-  members?:
+  leadershipHeading?: string | null;
+  leadership?:
     | {
         /**
-         * Select a profile created under Collections > Team & Leadership. The card automatically uses their photo, name, role, and profile link.
+         * Select a profile created under Collections > Team Members. The card automatically uses their photo, name, role, and profile link.
          */
         member?: (number | null) | TeamMember;
         /**
@@ -5395,8 +5393,9 @@ export interface TeamPageSelect<T extends boolean = true> {
   breadcrumbCurrent?: T;
   heading?: T;
   intro?: T;
-  leadershipHeading?: T;
-  leadership?:
+  teamAccent?: T;
+  teamAfter?: T;
+  members?:
     | T
     | {
         member?: T;
@@ -5406,9 +5405,8 @@ export interface TeamPageSelect<T extends boolean = true> {
         role?: T;
         id?: T;
       };
-  teamAccent?: T;
-  teamAfter?: T;
-  members?:
+  leadershipHeading?: T;
+  leadership?:
     | T
     | {
         member?: T;

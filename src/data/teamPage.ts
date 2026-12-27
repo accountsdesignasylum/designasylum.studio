@@ -15,14 +15,6 @@ const designedPerson = {
 export const teamPersonHref = "/team/tanmaya-rao";
 export const teamPersonHeroHref = `${teamPersonHref}#hero`;
 
-export const teamLeadership = {
-  heading: "Leadership",
-  members: [designedPerson, designedPerson, designedPerson].map((member) => ({
-    ...member,
-    href: teamPersonHref,
-  })),
-};
-
 export const teamGroup = {
   accent: "Our",
   after: "Team",

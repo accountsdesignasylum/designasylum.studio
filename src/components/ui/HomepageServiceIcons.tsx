@@ -196,11 +196,34 @@ export function BrandCampaignsIcon(props: SVGProps<SVGSVGElement>) {
   return <DotMark dots={brandCampaignsDots} {...props} />;
 }
 
+const packagingDesignDots: readonly Dot[] = [
+  [218.5, 146.5, 14.5], [254.5, 146.5, 5.5], [290.5, 146.5, 5.5], [326.5, 146.5, 14.5],
+  [362.5, 146.5, 14.5], [398.5, 146.5, 5.5], [434.5, 146.5, 5.5], [470.5, 146.5, 14.5],
+  [182.5, 182.5, 14.5], [326.5, 182.5, 14.5], [362.5, 182.5, 14.5], [506.5, 182.5, 14.5],
+  [146.5, 218.5, 14.5], [326.5, 218.5, 14.5], [362.5, 218.5, 14.5], [542.5, 218.5, 14.5],
+  [146.5, 254.5, 14.5], [182.5, 254.5, 5.5], [218.5, 254.5, 5.5], [254.5, 254.5, 5.5],
+  [290.5, 254.5, 5.5], [326.5, 254.5, 14.5], [362.5, 254.5, 14.5], [398.5, 254.5, 5.5],
+  [434.5, 254.5, 5.5], [470.5, 254.5, 5.5], [506.5, 254.5, 5.5], [542.5, 254.5, 14.5],
+  [146.5, 290.5, 14.5], [326.5, 290.5, 14.5], [362.5, 290.5, 14.5], [542.5, 290.5, 14.5],
+  [146.5, 326.5, 5.5], [326.5, 326.5, 14.5], [362.5, 326.5, 14.5], [542.5, 326.5, 5.5],
+  [146.5, 362.5, 5.5], [326.5, 362.5, 14.5], [362.5, 362.5, 14.5], [542.5, 362.5, 5.5],
+  [146.5, 398.5, 5.5], [542.5, 398.5, 5.5], [146.5, 434.5, 5.5], [542.5, 434.5, 5.5],
+  [146.5, 470.5, 5.5], [434.5, 470.5, 14.5], [470.5, 470.5, 14.5], [542.5, 470.5, 5.5],
+  [146.5, 506.5, 14.5], [542.5, 506.5, 14.5], [146.5, 542.5, 14.5], [182.5, 542.5, 14.5],
+  [218.5, 542.5, 5.5], [254.5, 542.5, 5.5], [290.5, 542.5, 5.5], [326.5, 542.5, 5.5],
+  [362.5, 542.5, 5.5], [398.5, 542.5, 5.5], [434.5, 542.5, 5.5], [470.5, 542.5, 5.5],
+  [506.5, 542.5, 14.5], [542.5, 542.5, 14.5],
+];
+
+export function PackagingDesignIcon(props: SVGProps<SVGSVGElement>) {
+  return <DotMark dots={packagingDesignDots} {...props} />;
+}
+
 export const homepageServiceIcons = {
-  "Brand strategy": BrandStrategyIcon,
-  "Website design": WebsiteDesignIcon,
-  "Film & animation": FilmAnimationIcon,
-  "Brand & identity": BrandIdentityIcon,
-  "Website development": WebsiteDevelopmentIcon,
-  "Brand campaigns": BrandCampaignsIcon,
+  "UI/UX design": WebsiteDesignIcon,
+  "Brand Strategy & Identity": BrandIdentityIcon,
+  "Website & App development": WebsiteDevelopmentIcon,
+  "Packaging Design": PackagingDesignIcon,
+  "Social media & AI films": FilmAnimationIcon,
+  "Performance marketing": BrandCampaignsIcon,
 } as const;
