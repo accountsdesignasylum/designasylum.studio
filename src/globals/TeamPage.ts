@@ -110,16 +110,19 @@ export const TeamPage: GlobalConfig = {
           label: "Hero",
           fields: [
             { name: "breadcrumbCurrent", label: "Breadcrumb", type: "text" },
-            { name: "heading", type: "text" },
+            // Not shown any more: the page title is the Team tab's "Our Team".
+            { name: "heading", type: "text", admin: { hidden: true } },
             { name: "intro", type: "textarea" },
           ],
         },
         {
-          label: "Leadership",
+          label: "Founders",
+          description: "These people appear first in Our Team. There is no separate section for them.",
           fields: [
-            { name: "leadershipHeading", label: "Heading", type: "text" },
+            { name: "leadershipHeading", label: "Heading", type: "text", admin: { hidden: true } },
             {
               name: "leadership",
+              label: "Founders",
               type: "array",
               fields: memberFields(true),
             },

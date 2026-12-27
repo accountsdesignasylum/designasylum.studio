@@ -3,9 +3,7 @@ import { getPayloadClient } from "@/cms/getPayload";
 import { storedImage } from "@/cms/storedImage";
 import {
   teamGroup,
-  teamHeading,
   teamIntro,
-  teamLeadership,
   teamPortrait,
 } from "@/data/teamPage";
 
@@ -23,12 +21,10 @@ export type TeamPageContent = {
   ogImage?: unknown;
   noIndex?: boolean | null;
   breadcrumbCurrent: string;
-  heading: string;
   intro: string;
-  leadershipHeading: string;
-  leadership: TeamMember[];
   teamAccent: string;
   teamAfter: string;
+  /** Everyone in one list, founders first. */
   members: TeamMember[];
 };
 
@@ -39,13 +35,7 @@ function text(value: string | null | undefined, fallback: string) {
 
 const fallback: TeamPageContent = {
   breadcrumbCurrent: "Team",
-  heading: teamHeading,
   intro: teamIntro,
-  leadershipHeading: teamLeadership.heading,
-  leadership: teamLeadership.members.map((member, index) => ({
-    id: `leadership-${index}`,
-    ...member,
-  })),
   teamAccent: teamGroup.accent,
   teamAfter: teamGroup.after,
   members: teamGroup.members.map((member, index) => ({
@@ -127,9 +117,7 @@ export const getTeamPage = cache(async (): Promise<TeamPageContent> => {
       depth: 2,
     })) as unknown as {
       breadcrumbCurrent?: string | null;
-      heading?: string | null;
       intro?: string | null;
-      leadershipHeading?: string | null;
       leadership?: MemberRow[] | null;
       teamAccent?: string | null;
       teamAfter?: string | null;
@@ -142,13 +130,14 @@ export const getTeamPage = cache(async (): Promise<TeamPageContent> => {
       ogImage: (doc as Record<string, unknown>).ogImage ?? null,
       noIndex: Boolean((doc as Record<string, unknown>).noIndex),
       breadcrumbCurrent: text(doc.breadcrumbCurrent, fallback.breadcrumbCurrent),
-      heading: text(doc.heading, fallback.heading),
       intro: text(doc.intro, fallback.intro),
-      leadershipHeading: text(doc.leadershipHeading, fallback.leadershipHeading),
-      leadership: members(doc.leadership, fallback.leadership, "leadership"),
       teamAccent: text(doc.teamAccent, fallback.teamAccent),
       teamAfter: text(doc.teamAfter, fallback.teamAfter),
-      members: members(doc.members, fallback.members, "member"),
+      members: [
+        // No placeholder people here: an empty founders list adds nobody.
+        ...members(doc.leadership, [], "founder"),
+        ...members(doc.members, fallback.members, "member"),
+      ],
     };
   } catch (error) {
     console.warn("[cms] team page fallback", error);
