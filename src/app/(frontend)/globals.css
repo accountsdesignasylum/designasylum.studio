@@ -24,8 +24,9 @@
   --color-arrow-accent: #2819f5; /* Portfolio caption arrow (sampled) */
   --color-hero-sky: #79cce9; /* Hero photo bottom edge -> white gradient start (sampled) */
 
-  /* Public pages cap at the Figma artboard. Wider monitors get white sides. */
+  /* Public pages cap at the Figma artboard. Wider monitors get grey sides. */
   --site-max: 1470px;
+  --color-site-sides: #f1f1f1;
 
   /* Typography — design.md "Texts and their info" */
   --font-size-display: 60px;
@@ -93,6 +94,14 @@
 html,
 body {
   background: #ffffff;
+}
+
+/* Beyond --site-max only, so phones keep white behind the page on overscroll. */
+@media (min-width: 1471px) {
+  html,
+  body {
+    background: var(--color-site-sides);
+  }
 }
 
 body {
