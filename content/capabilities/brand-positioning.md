@@ -35,7 +35,7 @@ The position decides your headline, [your packaging](/capabilities/packaging-des
 
 **[PrepMonkey](https://prepmonkey.com), exam preparation.** Many people looked at the app and thought it was for flashcards. That is like calling a Swiss Army knife a bottle opener. So we stopped listing the features and talked about the person. PrepMonkey became the companion for the whole journey of a UPSC aspirant, and this one change decided what the home page, the app store page and the ads had to say.
 
-**[Zero Nonsense](https://zerononsense.in), nutrition.** Every protein brand says that it is pure, so the word doesn’t mean much any more. Zero Nonsense chose to show it. The product files are open for anyone to read, and the line is “Proof Over Promises”. A competitor can copy the words, but then it would have to open its files too.
+**[Zero Nonsense](https://zerononsense.in), nutrition.** Every protein brand says that it is pure, so the word doesn’t mean much any more. Zero Nonsense chose to show it. The full formula of its millet mixes is on its website for anyone to read, and the line is “Proof Over Promises”. A competitor can copy the words, but then it would have to show its formula too.
 
 **[Kōr Klub](/clients/k-rklub/korklub), pilates and barre in Hyderabad.** People had heard of pilates, and many thought that it was for film stars or for back pain. Barre was new to almost everybody. A gym sells you a stronger body, and there are plenty of gyms. Kōr Klub stands for a place where you move and meet people, so it has a café, music and evenings by candlelight.
 

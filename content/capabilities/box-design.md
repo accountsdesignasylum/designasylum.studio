@@ -33,11 +33,11 @@ Before printing, we ask for a plain sample without any design on it. We put the 
 
 **[Zero Nonsense](https://zerononsense.in), nutrition.** One of the products comes as 14 small sachets in one box, so it is a two-week plan in your hand. People usually throw the box away and keep the sachets, and then they don’t know how to make it. So we printed the steps on the back of every sachet too.
 
-**[Stellar Sanitar](/clients/stellar-sanitar/stellar), pipes and bathroom fittings.** These boxes live in a hardware shop, where the man behind the counter has to find the right one among two hundred. The design keeps the brand strong and the product easy to read, so he can pull out the right box without opening three others.
+**[Stellar Sanitar](/clients/stellar-sanitar/stellar), pipes and bathroom fittings.** These boxes live in a hardware shop, where the man behind the counter has to find the right one quickly. The design keeps the brand strong and the product easy to read, so he can pull out the right box without opening three others.
 
 **[Axis Bank ASAP](/clients/axis-bank/asap), a welcome kit.** Opening a bank account on a phone is quick, and it can feel like nothing happened. The welcome kit makes it real. You open it, you find your see-through card and you feel that you joined something.
 
-**[Sri Family Guide](/clients/sri-family-guide/sri-family-guide), a kit for a home ritual.** The Agnihotra kit holds everything a family needs for a small fire ritual at sunrise or sunset. The things inside have an order, so the box shows that order, and a person who is doing it for the first time isn’t lost.
+**[Sri Family Guide](/clients/sri-family-guide/sri-family-guide), a kit for a home ritual.** The Agnihotra kit is for a small fire ritual at sunrise or sunset. The old box was plain white, and the new one has a big red lotus. The same lotus is on the bottles, the inner box and the manual, so everything inside looks like it belongs together.
 
 **Elephant Whisky, our own concept for a 20 year old single malt.** A box doesn’t have to be square, and it doesn’t have to be paper. We designed this one as a round wooden case. A whisky that waited twenty years shouldn’t arrive in something you throw away the same evening.
 
@@ -48,7 +48,7 @@ Before printing, we ask for a plain sample without any design on it. We put the 
 - A plan for other sizes and other products in the same family
 - Mock-ups of the box, and 3D pictures from our render partners if you need them
 - Print-ready files with the special finishes marked
-- A check of the first printed sample
+- A trial print before the full run, done by us or by you with your printer
 
 ## Turn your box around
 

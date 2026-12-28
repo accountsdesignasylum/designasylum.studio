@@ -1,6 +1,6 @@
 ---
 title: Social Media Marketing and Management | Design Asylum
-description: Social media strategy, content and management from a branding studio. See the pages we run for Parts Mojo, Kulfi Collective, PrepMonkey and House of Believe.
+description: Social media strategy, content and management from a branding studio. See our work for Parts Mojo, Kulfi Collective, PrepMonkey and House of Believe.
 ---
 
 # Social media people follow because it is useful to them
@@ -37,9 +37,9 @@ Instagram lets you show a reel to people who don’t follow you yet, which it ca
 
 **[PrepMonkey](https://prepmonkey.com), an app for UPSC aspirants.** Exam news is confusing, so we turn a long government notification into a few clean slides with the dates, the posts and the age limits. The last slide says “Comment ‘PDF’ to get in DM”, because an aspirant wants the full breakdown and is happy to ask for it.
 
-**[House of Believe](/clients/house-of-believe/hob), everyday clothing.** The brand is about making it simple to get dressed, so the posts are about real days. There is an office edit called “Monday to Friday never looked this good”, a sibling giveaway, and a “Kinda chic to…” series.
+**[House of Believe](/clients/house-of-believe/hob), everyday clothing.** The brand is about making it simple to get dressed, so the posts we made were about real days. There was an office edit called “Monday to Friday never looked this good”, a sibling giveaway, and a “Kinda chic to…” series.
 
-**Copper Trail.** We did the social media marketing for this brand as well.
+**Derby Special.** This is a whiskey from Capovitez, and we did its social media marketing, from setting up the pages to planning the posts and writing the reels.
 
 ## What you get
 

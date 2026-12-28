@@ -37,7 +37,7 @@ When an idea is new, we make a simple version and see how people react. If it wo
 
 **[PrepMonkey](https://prepmonkey.com), exam preparation.** A big part of this content is news that students can’t miss, such as exam dates. So it goes out fast and it follows a fixed design. The rest can be funny, because even a serious student needs a break.
 
-**[House of Believe](/clients/house-of-believe/hob), clothing.** Every month has its own calendar with launches, festivals and sales. We write the plan, we make a shoot list with examples, and the photos and reels come together from the brand, from creators and from our own team.
+**[House of Believe](/clients/house-of-believe/hob), clothing.** Every month had its own calendar with launches, festivals and sales. We wrote the plan, we made a shoot list with examples, and the photos and reels came together from the brand, from creators and from our own team.
 
 **Louis Philippe, a summer campaign made with AI.** The brand already had a photo shoot, and the pictures needed a story around them. The Burda Luxury team wanted a summer in the Bahamas. So we took the photos, wrote a travel story and made films from it with AI, and then we made the still images and social posts from the same films. The whole campaign was ready in 21 days.
 

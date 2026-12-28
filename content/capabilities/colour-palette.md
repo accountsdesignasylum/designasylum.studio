@@ -70,7 +70,7 @@ It matters less than people say. Blue feels trustworthy next to one brand and co
 
 ### Why does our colour look different in print?
 
-A screen makes colour with light and a printer makes it with ink, and ink cannot make some very bright colours at all. That is why your palette needs a print version, and why we ask for a printed sample before you order thousands.
+A screen makes colour with light and a printer makes it with ink, and ink cannot make some very bright colours at all. That is why your palette needs a print version, and why a printed sample should be approved before you order thousands.
 
 ### What is the difference between a colour palette and brand guidelines?
 

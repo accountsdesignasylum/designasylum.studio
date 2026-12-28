@@ -52,7 +52,7 @@ Our developers build the pages, and then we go through them and write down every
 - Designs for laptop and phone
 - A built and tested website
 - The basics that help Google read it, such as page titles and descriptions
-- A short training for your team
+- Training on the CMS for your team, and a proper handover
 
 ## Do this before you talk to any agency
 

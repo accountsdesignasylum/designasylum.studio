@@ -45,7 +45,7 @@ The new site is built on a private address where you can click through it. We te
 - A list of pages to keep, to join together, to rewrite and to remove
 - A new structure and wireframes for each type of page
 - The new design for phone and desktop
-- Development, testing and a plan for the switch, including the redirects
+- Development, testing and a plan for the switch, including redirects for your old pages if you want to keep them
 - A support period after launch
 
 ## Do you need a redesign, or only a repair?

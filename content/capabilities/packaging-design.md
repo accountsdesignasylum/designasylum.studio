@@ -54,7 +54,7 @@ Your printer gives us a die-line, which is the flat outline of the pack that sho
 - One approved master pack
 - The full range, with every size and flavour
 - Print-ready files made on your printer’s die-line
-- Pack pictures for your website and shopping apps
+- Pictures for Blinkit, Noon Minutes, Instamart, Amazon and Flipkart if you sell food, everyday products or online, usually five to ten for each product
 
 ## Try this with your own pack
 
@@ -76,7 +76,7 @@ Yes. We have designed flour packs, protein pouches, sachets, folding boxes, foil
 
 ### Do you print the packs as well?
 
-We prepare the files, and your printer does the printing. We ask to see a trial print before the full run, because colours on paper never look exactly like colours on a screen.
+We prepare the files, and your printer does the printing. There is always a trial print before the full run, because colours on paper never look exactly like colours on a screen. We can run that trial for you, or you can run it with your manufacturer, and whatever you approve is what gets printed.
 
 ### Can you redesign our packing without losing old customers?
 

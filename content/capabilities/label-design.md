@@ -35,7 +35,7 @@ We print the label at its real size and stick it on the real pack. Then we stand
 
 **BSG Daily Essentials, everyday foods.** This family business has made machines for more than 30 years, and now it also makes food. The design has a deep colour band at the top, a clean white middle and a black base, with a small wheat drawing that you see on every product. The quality certificate and a QR code are part of the plan from the first day.
 
-**[DirectMeds](/clients/direct-meds/directmeds), online healthcare in Australia.** People order treatments for things they feel shy about, such as hair loss or acne. So the design is calm and warm, and every type of treatment has its own pair of colours. You can tell two of them apart at a glance, and a person who sees the box on your table can’t tell what it is for.
+**[DirectMeds](/clients/direct-meds/directmeds), online healthcare in Australia.** People order treatments for things they feel shy about, such as hair loss or acne. So the design is calm and warm, and every type of treatment has its own pair of colours. You can tell two of them apart at a glance.
 
 **[House of Believe](/clients/house-of-believe/hob), clothing.** A garment has labels too. The full logo doesn’t fit well inside a collar, so we made a short sign with the letters HB for the neck label and the tags. The full logo stays on the shopping bag, where it has space.
 
@@ -50,7 +50,7 @@ We print the label at its real size and stick it on the real pack. Then we stand
 - All text placed in order, with space for the legal lines
 - Barcode and QR code placed where a scanner can read them
 - Print-ready files made to your printer’s size
-- A check of the first printed sample
+- A trial print before the full run, done by us or by you with your printer
 
 ## Try the arm test
 

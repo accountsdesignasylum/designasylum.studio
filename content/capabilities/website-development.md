@@ -41,7 +41,7 @@ We move the site to your domain, check the speed, connect analytics and Search C
 
 **[Cosmx](https://www.cosmx.app), four apps.** We built one app for people looking for guidance and another one for the guides, on both iPhone and Android. All four are live in the stores.
 
-**InVenire Energy, company website.** We took it from research to design to code and through launch, and the client told us it looks stellar on web and mobile.
+**InVenire Energy, company website.** We took it from research to design to code and through launch.
 
 **[Sunrooof](/clients/sunrooof/sunrooof), website.** We did the research, the design and the development. A visitor can choose a model, share a layout of the room and ask for a quote.
 

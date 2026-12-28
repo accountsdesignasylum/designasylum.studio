@@ -31,7 +31,7 @@ The identity is what people see: the logo, the colours, the letters and the pict
 
 ### 5. We put it on real things
 
-A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts in week three while the branding is still going on, so nobody waits for anybody.
+A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing in week three while the branding is still going on, so nobody waits for anybody.
 
 ### 6. We hand over guidelines that a junior can use
 
@@ -81,7 +81,7 @@ We work with both. [A new brand](/capabilities/brand-building) needs a reason to
 
 ### Can one team do our branding and our website?
 
-Yes, and we like it that way. The website team listens to the same interviews as the branding team, so you don’t have to explain your business twice.
+Yes, and we like it that way. Both teams do the discovery together. One interview covers the brand and the website, so we don’t have to book you or your team for a second call.
 
 ### Do you only work with companies in Pune?
 

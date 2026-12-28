@@ -33,7 +33,7 @@ Once one product is right, we turn it into a template with fixed places for the 
 
 **[ABSO Essentials](/clients/abso-essentials/abso)** makes personal care products, and we named the brand, designed its packs and then designed its listing images. One image shows the main ingredient, one shows the steps, and one shows which part of the body each benefit is for. There is also an image that puts the shampoo and the conditioner together as a routine, so a person who came for one bottle can see why the second one belongs with it. The pack is quiet, with a pattern taken from wood grain and leaf veins, so the listing images do the explaining that the pack leaves out.
 
-**Zero Nonsense** sells plant protein, and [its whole idea](https://zerononsense.in) is showing proof. The packs carry stamps for what has been checked, and the brand opens its product files to anybody who asks. That idea suits a marketplace well, because a shopper reading protein labels at midnight trusts a clear fact far more than a big claim.
+**Zero Nonsense** sells plant protein, and [its whole idea](https://zerononsense.in) is showing proof. The packs carry stamps for what has been checked, and the brand prints the full formula of its millet mixes on its website. That idea suits a marketplace well, because a shopper reading protein labels at midnight trusts a clear fact far more than a big claim.
 
 **BSG Daily Essentials** makes everyday foods like atta. We designed the pack with a dark top border, a white centre and a black base, and those three bands still show when the pack is a small picture on a delivery app. The brand story, the certificate and a QR code sit where there is room for them, away from the front.
 
@@ -43,7 +43,7 @@ Once one product is right, we turn it into a template with fixed places for the 
 
 - A short study of the listings your product sits next to
 - A main image that reads clearly on a phone
-- A set of listing images, usually five to seven, each with one job
+- A set of listing images, usually five to ten for each product, each with one job
 - The product title and the short points, written around real searches
 - Longer brand content for the lower part of the page, where the marketplace allows it
 - A template so your team can add new products
@@ -56,7 +56,7 @@ Open your listing on your phone and look at the search results, where your produ
 
 ### Which marketplaces do you design for?
 
-We design for Amazon, Flipkart and quick delivery apps, and for beauty or fashion marketplaces when your product belongs there. Each one has its own image sizes and rules, and they change, so we check the current rules before we start.
+We design for Amazon and Flipkart, and for quick delivery apps like Blinkit, Instamart and Noon Minutes. Each one has its own image sizes and rules, and they change, so we check the current rules before we start.
 
 ### Do you also run our marketplace account?
 

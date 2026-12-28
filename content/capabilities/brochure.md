@@ -74,7 +74,7 @@ You need at least a logo, colours and fonts that you are happy with. If those ar
 
 ### Do you print the brochure as well?
 
-We prepare the files and talk to your printer about paper, folds and finish. The printing itself is done by your printer, and we ask to see one proof copy before the full run.
+We prepare the files and talk to your printer about paper, folds and finish. The printing itself is done by your printer, and one proof copy gets approved before the full run.
 
 ## Where to go next
 

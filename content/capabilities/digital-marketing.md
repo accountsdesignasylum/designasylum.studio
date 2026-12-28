@@ -39,7 +39,7 @@ We begin with your numbers. We want to know how many people visit, how many buy 
 
 **[Dieture](https://www.dieture.com/en), healthy meal plans in Qatar.** We made different ads for six kinds of people, from office workers to people who had already quit one diet, in English and in Arabic. The page after the click continues the same story. If the ad speaks about keto, you land on a page about keto and not on the home page.
 
-**[House of Believe](/clients/house-of-believe/hob), clothing.** Here the calendar leads. When a new collection is ready, the website, the Instagram posts, the ads and the messages to old customers all have to go out in the right order. We plan each month with the client, and every garment has a date.
+**[House of Believe](/clients/house-of-believe/hob), clothing.** Here the calendar led. When a new collection was ready, the website, the Instagram posts, the ads and the messages to old customers all had to go out in the right order. We planned each month with the client, and every garment had a date.
 
 **[DirectMeds](/clients/direct-meds/directmeds), online healthcare in Australia.** In healthcare you can’t say everything you want, and you shouldn’t. Every ad is checked against a list of rules before it goes out. Emails do a big part of the work here, because they tell a nervous person exactly what happens next.
 

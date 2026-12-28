@@ -31,7 +31,7 @@ We look at the domain, the social media handles and other companies in your cate
 
 ## Names we have made
 
-**[Kōr Klub](/clients/k-rklub/korklub).** We showed eight names for the studio, and Kōr was one of them. It sounds like “core”, which is the part of the body that pilates works on the most, and the small line over the o makes it look like it belongs to a place you would want to be seen in. Then we stretched it. There was Kōr Pulse for the hard classes, Kōr Nest for new and expecting mothers and Kōr Café for the coffee. Down in that list was Kōr Klub, written only as the name of a members’ community. It ended up as the name of the whole brand, because it said what the founders really wanted to build.
+**[Kōr Klub](/clients/k-rklub/korklub).** We showed eight names for the studio, and Kōr was one of them. It sounds like “core”, which is the part of the body that pilates works on the most, and the small line over the o makes it look like it belongs to a place you would want to be seen in. Then we stretched it. There was Kōr Pulse for the hard classes, Kōr Nest for new and expecting mothers and Kōr Café for the coffee. Down in that list was Kōr Klub, written only as the name of a members’ community. It ended up as the name of the whole brand.
 
 **[ABSO](/clients/abso-essentials/abso).** This home and personal care brand is about products that work and hide nothing. ABSO comes from “absolutely”. It is short and it sounds sure of itself. It also gives the brand a small joke it can keep using, such as “ABSO-lutely Essential, Naturally Effective”. The founder told us that we guided them from the name to the final look.
 

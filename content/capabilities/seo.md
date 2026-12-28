@@ -33,7 +33,7 @@ When another website links to you, Google reads it as a vote. We write to blogs 
 
 **Parts Mojo** sells car parts online in Canada, and we planned three months of work for it as 89 separate jobs, each with a due date. The first month covers the site itself: the full crawl, page speed, the ten biggest category pages and the ten biggest brand pages, plus schema, which is a hidden label that tells Google “this is a product and this is its price”. The second month is for new pages, because a person with a Ford F-150 searches for parts for that truck and not for “auto parts”. So the plan has a page type for each make, model and year, and buying guides for things like oil filters. The third month is for links and for fixing the pages that are close.
 
-**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we look after its SEO. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product.
+**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we have worked on its SEO. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product.
 
 We also build websites, which helps here. When we find a slow page, the person who can fix it sits in the same team, so the fix does not wait in somebody else’s queue. You can read about that side on [our website development page](/capabilities/website-development).
 

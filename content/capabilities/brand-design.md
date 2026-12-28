@@ -11,7 +11,7 @@ A customer rarely looks at your logo by itself. They see it on a shopping bag, o
 
 ### 1. We walk through your customer’s day with you
 
-We make a list of every place where a person meets your business, from the first message to the bill. Clients usually expect ten places and we usually find more than thirty. Then we mark the ones that matter most, because you do not need to design all of them in the first month.
+We make a list of every place where a person meets your business, from the first message to the bill. There are always more of them than people expect. Then we mark the ones that matter most, because you do not need to design all of them in the first month.
 
 ### 2. We ask what each item is made of
 
@@ -27,7 +27,7 @@ We place the card, the uniform, the bag and the sign on one sheet and look at th
 
 ### 5. We send files that a maker can use
 
-A printer, a sign maker and a tailor each need a different kind of file. We prepare each one with sizes, colour codes and a note on where the logo goes, and we ask for a sample before the full order.
+A printer, a sign maker and a tailor each need a different kind of file. We prepare each one with sizes, colour codes and a note on where the logo goes, and a sample gets approved before the full order.
 
 ## Brand design we have done
 

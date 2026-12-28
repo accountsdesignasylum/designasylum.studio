@@ -15,7 +15,7 @@ We don’t open a design file in the first week. We first talk to you, your team
 
 ### 2. Show you a few worlds
 
-We make two or three stylescapes. A stylescape is one long picture with colours, letters, photos and sample designs all together, so you can feel a direction before anybody spends weeks on it. It is much easier to say “this one feels like us” when you see the full picture.
+We usually make two stylescapes. A stylescape is one long picture with colours, letters, photos and sample designs all together, so you can feel a direction before anybody spends weeks on it. It is much easier to say “this one feels like us” when you see the full picture.
 
 ### 3. Draw the main sign
 

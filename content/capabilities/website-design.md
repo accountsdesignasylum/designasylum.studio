@@ -23,7 +23,7 @@ These sketches are called wireframes. There is no colour and there are no photos
 
 ### 4. Choose a direction with a stylescape
 
-A stylescape is one wide picture that puts colours, type, photos and shapes together, so you can feel the website before it exists. We show you more than one, and you pick a direction. Then nobody is surprised when the first full page arrives.
+A stylescape is one wide picture that puts colours, type, photos and shapes together, so you can feel the website before it exists. We usually show you two, and you pick a direction. Then nobody is surprised when the first full page arrives.
 
 ### 5. Design the pages, for the phone as well
 
@@ -47,7 +47,7 @@ We design a phone version of every page, and we don’t leave it for the develop
 
 - A list of visitor questions that the site has to answer
 - Sitemap and wireframes
-- Two or more stylescapes to choose from
+- Usually two stylescapes to choose from
 - Final designs for every type of page, on phone and desktop
 - Hover, click and loading states, so the site feels alive when somebody uses it
 - Files that a developer can build from, whether that is our team or yours
