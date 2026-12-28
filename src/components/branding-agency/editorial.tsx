@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { SplitHeading } from "@/components/ui/SectionHeading";
-import type { PointerEntry } from "@/data/brandingAgencyPage";
+import type { PointerEntry, RichBlock } from "@/data/brandingAgencyPage";
 
 const headingClass =
   "max-w-[931px] font-figtree text-[28px] font-normal leading-[1.2] tracking-[-1px] text-[#05201F] sm:text-[36px] lg:text-[44px] lg:tracking-[-2.09px]";
@@ -85,5 +86,89 @@ export function HighlightBox({ title, body }: { title: string; body: string }) {
       </h3>
       <p className={paragraphClass}>{body}</p>
     </aside>
+  );
+}
+
+const inlineLinkClass =
+  "underline decoration-black/30 underline-offset-4 transition-colors hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05201F]";
+
+function renderLinks(text: string, keyPrefix: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!link) return part;
+    const [, label, href] = link;
+    const key = `${keyPrefix}-${index}`;
+    return href.startsWith("/") ? (
+      <Link key={key} href={href} className={inlineLinkClass}>
+        {label}
+      </Link>
+    ) : (
+      <a
+        key={key}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={inlineLinkClass}
+      >
+        {label}
+      </a>
+    );
+  });
+}
+
+/** Renders **bold** and [links](/address); everything else stays as typed. */
+export function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={index} className="font-medium">
+            {renderLinks(part.slice(2, -2), String(index))}
+          </strong>
+        ) : (
+          <span key={index}>{renderLinks(part, String(index))}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+export function RichContent({ blocks }: { blocks: RichBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => {
+        if (block.kind === "title") {
+          return (
+            <h3
+              key={index}
+              className={`font-satoshi text-[20px] font-medium leading-[1.3] tracking-[-0.5px] text-black lg:text-[24px] ${
+                index > 0 ? "mt-4" : ""
+              }`}
+            >
+              {block.text}
+            </h3>
+          );
+        }
+        if (block.kind === "list") {
+          return (
+            <ul key={index} className="flex flex-col gap-3 py-1">
+              {block.items.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <PointerIcon />
+                  <p className={paragraphClass}>
+                    <RichText text={item} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={index} className={paragraphClass}>
+            <RichText text={block.text} />
+          </p>
+        );
+      })}
+    </>
   );
 }

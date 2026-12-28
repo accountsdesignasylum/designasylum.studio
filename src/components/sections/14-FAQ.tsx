@@ -1,3 +1,4 @@
+import { RichText } from "@/components/branding-agency/editorial";
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { PillButton } from "@/components/ui/PillButton";
@@ -98,7 +99,7 @@ export function FAQ({
                   />
                 </summary>
                 <div className="pb-5 font-satoshi text-sm leading-relaxed text-muted break-words whitespace-pre-line sm:text-base">
-                  {answer}
+                  <RichText text={answer} />
                 </div>
               </details>
             );

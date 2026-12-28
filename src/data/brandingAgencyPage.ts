@@ -33,7 +33,15 @@ export type ArticleSection = {
   gallery?: { image: string; alt: string; caption: string }[];
   /** Buttons at the end of the section. */
   links?: { label: string; href: string }[];
+  /** Capability pages: text, small headings and lists in the order written. */
+  content?: RichBlock[];
 };
+
+/** Strings may hold **bold** and [links](/address). */
+export type RichBlock =
+  | { kind: "title"; text: string }
+  | { kind: "text"; text: string }
+  | { kind: "list"; items: string[] };
 
 export const introduction =
   "A design agency for manufacturing firms builds branding and websites that highlight industrial expertise, driving online visibility and client engagement — turning decades of engineering credibility into something a buyer can feel in the first ten seconds.";

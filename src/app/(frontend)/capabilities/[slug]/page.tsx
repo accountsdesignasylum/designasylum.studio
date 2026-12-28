@@ -25,12 +25,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = capabilityPages[slug];
   if (!page) return {};
 
-  return buildMetadata({
+  return {
+    ...buildMetadata({
     metaTitle: page.metaTitle,
     metaDescription: page.metaDescription,
     fallbackTitle: page.heroTitle,
     fallbackDescription: page.heroIntro,
-  });
+    }),
+    alternates: {
+      canonical: `https://www.designasylum.studio/capabilities/${slug}`,
+    },
+  };
 }
 
 export default async function CapabilityPageRoute({ params }: Props) {

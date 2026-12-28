@@ -6,6 +6,7 @@ import {
   EditorialParagraph,
   HighlightBox,
   PointerList,
+  RichContent,
 } from "@/components/branding-agency/editorial";
 import { StickyTableOfContents } from "@/components/branding-agency/StickyTableOfContents";
 
@@ -82,6 +83,7 @@ export function BrandingAgencyArticle({
               {section.paragraphs.map((paragraph) => (
                 <EditorialParagraph key={paragraph}>{paragraph}</EditorialParagraph>
               ))}
+              {section.content ? <RichContent blocks={section.content} /> : null}
               {section.pointers ? <PointerList items={section.pointers} /> : null}
               {section.blocks?.map((block) => (
                 <div key={block.title} className="flex flex-col gap-2">
