@@ -25,9 +25,9 @@ Matte paper drinks light and foil throws it back. We ask which paper, film or bo
 
 The main picture is usually straight and plain, since shops and marketplaces ask for that. Then we list a few more from other angles, and some with props around the pack. We ask for the same light and angle across your full range, so ten products in a row look like a family photo.
 
-### 5. We check the render against a printed sample
+### 5. We check every picture
 
-When the first real pack arrives, we hold it next to the picture. Screens make colours brighter than ink does, so we send the image back for a correction if it promises more than the pack can give. A customer who opens the parcel should not feel tricked.
+We go through each image before it reaches you. Screens make colours brighter than ink does, so we send the image back for a correction if it promises more than the pack can give. A customer who opens the parcel should not feel tricked.
 
 ## Packs we designed and checked in mock-ups
 
@@ -64,7 +64,7 @@ For plain product images, very often yes. You still want real photos when people
 
 ### Is it honest to sell with a render?
 
-It is, if the render matches the pack. The render starts from the final print file and we compare it with a real sample, so it should not show a shine or a size that your pack does not have.
+It is, if the render matches the pack. The render starts from the final print file and the material you have chosen, so it should not show a shine or a size that your pack does not have.
 
 ### Our design came from another agency. Can you still help with renders?
 

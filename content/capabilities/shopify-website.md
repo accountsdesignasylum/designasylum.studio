@@ -31,7 +31,7 @@ Shopify has an app for everything, and each app adds a little weight to your pag
 
 ## Shopify websites we have worked on
 
-**[House of Believe](/clients/house-of-believe/hob)** sells clothes for women and men, and its shop runs on Shopify. We started by going through the stores of big clothing brands, page by page, and writing down what each page was there to do. That gave us a clear list for our own product page: image, price, colour, size, size chart, details about the fit, delivery estimate, and then the button. The rest of the design stays quiet with a sand background and dark text, because a page full of clothes has enough colour in it. The checkout runs on a separate app made for Indian shoppers, and the check for your pin code happens there, so the product page has one clear button and fewer things asking for your attention.
+**[House of Believe](/clients/house-of-believe/hob)** sells clothes for women and men, and its shop runs on Shopify. We designed it, and their in-house team developed it. We started by going through the stores of big clothing brands, page by page, and writing down what each page was there to do. That gave us a clear list for our own product page: image, price, colour, size, size chart, details about the fit, delivery estimate, and then the button. The rest of the design stays quiet with a sand background and dark text, because a page full of clothes has enough colour in it. The checkout runs on a separate app made for Indian shoppers, and the check for your pin code happens there, so the product page has one clear button and fewer things asking for your attention.
 
 **[Sunrooof](/clients/sunrooof/sunrooof)** also runs on Shopify, and it shows how far you can stretch it. You cannot simply add a daylight ceiling to a cart, because it depends on your room. So we designed a step by step quote tool that asks which room it is for, shows you how to measure it and suggests how much of the ceiling to cover. You can upload a photo or a layout of the room as well. It also says early on that you need a minimum ceiling height, because a customer who finds that out after paying is an unhappy customer.
 
@@ -52,7 +52,7 @@ Open your shop on your phone and pretend you know nothing about it. Pick a produ
 
 ### How long does a Shopify website take?
 
-Plan for around two to three months if we design it from the start, and less if you already have a brand and good photos. Photos and product details are the usual reason for a delay, so we give you that list on the first day.
+It depends on how many products you have and how much has to be designed from the start. It goes faster if you already have a brand and good photos. Photos and product details are the usual reason for a delay, so we give you that list on the first day.
 
 ### Can you redesign our existing Shopify store?
 

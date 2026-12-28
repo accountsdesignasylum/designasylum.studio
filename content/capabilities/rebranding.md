@@ -66,7 +66,7 @@ Most of the time you don’t. SBMPL only added one letter. You change the name w
 
 ### How long does rebranding take?
 
-The thinking and the design usually take three to four months. The switch can take longer, because it depends on how many offices, packs and vehicles carry your name.
+The thinking and the design are one job, and the switch is another. The switch can take longer, because it depends on how many offices, packs and vehicles carry your name.
 
 ### Will a rebrand hurt our place on Google?
 
@@ -74,6 +74,6 @@ It can if you change your web address or delete old pages without a plan. We mak
 
 ## Where to go next
 
-- See our [branding service](/services/branding) and how the first three weeks work.
+- See our [branding service](/services/branding) and how a project begins.
 - Read about our work with [manufacturing companies](/industries/manufacturing).
 - [Talk to us](/contact) if you aren’t sure whether you need a refresh or a rebrand.

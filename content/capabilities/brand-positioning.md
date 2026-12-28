@@ -27,7 +27,7 @@ A position is a promise that you make every day. If you say that you are the fas
 
 ### 5. Carry it everywhere
 
-The position decides your headline, [your packaging](/capabilities/packaging-design), your photos and your prices. We write it down with four things to measure, so after six months you can check if people really see you that way.
+The position decides your headline, [your packaging](/capabilities/packaging-design), your photos and your prices. We write it down with four things to measure, so later you can check if people really see you that way.
 
 ## Positions we have helped to find
 

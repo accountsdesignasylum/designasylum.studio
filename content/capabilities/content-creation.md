@@ -39,7 +39,7 @@ When an idea is new, we make a simple version and see how people react. If it wo
 
 **[House of Believe](/clients/house-of-believe/hob), clothing.** Every month had its own calendar with launches, festivals and sales. We wrote the plan, we made a shoot list with examples, and the photos and reels came together from the brand, from creators and from our own team.
 
-**Louis Philippe, a summer campaign made with AI.** The brand already had a photo shoot, and the pictures needed a story around them. The Burda Luxury team wanted a summer in the Bahamas. So we took the photos, wrote a travel story and made films from it with AI, and then we made the still images and social posts from the same films. The whole campaign was ready in 21 days.
+**Louis Philippe, a summer campaign made with AI.** The brand already had a photo shoot, and the pictures needed a story around them. The Burda Luxury team wanted a summer in the Bahamas. So we took the photos, wrote a travel story and made films from it with AI, and then we made the still images and social posts from the same films. The whole campaign came from one set of photos.
 
 ## What you can ask for
 

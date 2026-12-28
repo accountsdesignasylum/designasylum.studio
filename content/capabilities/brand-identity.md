@@ -11,7 +11,7 @@ Cover the logo on a Coca-Cola can and you still know what it is. That is what a 
 
 ### 1. Start from what the brand has to say
 
-We don’t open a design file in the first week. We first talk to you, your team and your customers, and we write down the few words your brand has to be known for. The identity is then a way of saying those words without writing them.
+We don’t open a design file at the start. We first talk to you, your team and your customers, and we write down the few words your brand has to be known for. The identity is then a way of saying those words without writing them.
 
 ### 2. Show you a few worlds
 
@@ -66,7 +66,7 @@ Branding is the bigger job. It also covers who you are for, what you promise and
 
 ### How long does a brand identity take?
 
-It usually takes six to ten weeks after the first conversations are done. It depends on how many real designs you need along with it.
+It depends on how many real designs you need along with it, because a logo with a few cards is a smaller job than a logo with packs, posts and a store. We tell you the plan once we know the list.
 
 ### We already have a logo. Can you build the identity around it?
 

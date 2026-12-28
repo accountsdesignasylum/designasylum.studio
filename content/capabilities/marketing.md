@@ -11,7 +11,7 @@ Marketing is everything you do so that the right person hears about you, underst
 
 ### 1. We find out why people buy, and why they don’t
 
-The first three weeks are what we call deep discovery. We talk to you and your team, we talk to your customers, and we send out a survey. You will usually tell us one thing about why people buy, and your customers will tell us another. The gap between those two answers is where your marketing starts.
+We call the first part of the work deep discovery. We talk to you and your team, we talk to your customers, and we send out a survey. You will usually tell us one thing about why people buy, and your customers will tell us another. The gap between those two answers is where your marketing starts.
 
 ### 2. We decide four numbers with you
 
@@ -72,7 +72,7 @@ Yes. Some clients want us to run everything, and others want the strategy and de
 
 ### How soon will we see results from marketing?
 
-Ads give you a first reading in a few weeks. Brand marketing, where people remember you and come back without an ad, takes months. We tell you which of your four KPIs should move first, so you know what to look at.
+Ads give you a first reading sooner. Brand marketing, where people remember you and come back without an ad, takes longer. We tell you which of your four KPIs should move first, so you know what to look at.
 
 ## Where to go next
 

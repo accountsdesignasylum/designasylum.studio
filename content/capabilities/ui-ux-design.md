@@ -72,7 +72,7 @@ Yes, we can. If you have your own developers, we hand over the files and stay av
 
 ### How long does a UI/UX project take?
 
-It depends on how many kinds of users you have and how many screens they need. Research takes about three weeks, and most of our projects run for three months or more. We will tell you the number of screens before we tell you the timeline.
+It depends on how many kinds of users you have and how many screens they need. We begin with the research, because it tells us both of those things. We will tell you the number of screens before we talk about dates.
 
 ### Can you improve an app that is already live?
 

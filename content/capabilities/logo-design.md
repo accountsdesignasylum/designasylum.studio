@@ -11,7 +11,7 @@ Logo design is the work of turning your company name into one mark that people c
 
 ### 1. We find out what the logo has to say
 
-This part is called deep discovery, and it takes the first three weeks. We talk to the people who run your company, we talk to your customers, and we run a survey. For Kōr Klub, a movement studio in Hyderabad, we asked the three founders what they wanted and interviewed six people who could become members. Then we put both sets of answers next to each other.
+This part is called deep discovery, and it happens before any drawing. We talk to the people who run your company, we talk to your customers, and we run a survey. For Kōr Klub, a movement studio in Hyderabad, we asked the three founders what they wanted and interviewed six people who could become members. Then we put both sets of answers next to each other.
 
 At the end of discovery we agree on four KPIs with you. A KPI is a number you decide to keep watching, for example how quickly people recognise your pack. Your logo has to help with those four KPIs, and so does everything that comes after it. We call this the Pull Method.
 
@@ -74,7 +74,7 @@ And finally, put it next to five competitors. If you could swap the names and no
 
 ### How long does it take to design a logo?
 
-Discovery takes about three weeks, and the drawing starts after that. The rest depends on how many versions you need and how quickly your team can reply, because each stage has two rounds of changes.
+It depends on how many people we need to talk to, how many versions of the logo you need and how quickly your team can reply, because each stage has two rounds of changes.
 
 ### Can you redesign my company logo?
 

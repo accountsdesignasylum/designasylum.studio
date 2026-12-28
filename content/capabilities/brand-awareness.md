@@ -1,6 +1,6 @@
 ---
 title: Brand Awareness Campaigns | Design Asylum
-description: Brand awareness means being remembered on the day somebody needs you. See how we plan it, how we measure it and the work for PrepMonkey, Axis Bank and others.
+description: Brand awareness means being remembered on the day somebody needs you. See how we plan it, how you can measure it and the work for PrepMonkey, Axis Bank and others.
 ---
 
 # Brand awareness: being remembered on the day somebody needs you
@@ -15,7 +15,7 @@ People do not think about brands all day. They think of one when something happe
 
 ### 2. We decide what stays the same
 
-This is where our Pull Method comes in. We fix four KPIs in the first weeks, which are four numbers we will watch, and every post and ad has to help at least one of them. We also keep the look the same everywhere. If your posts look different every month then people are meeting a stranger every month, and you pay for the introduction again and again.
+This is where our Pull Method comes in. We fix four KPIs at the start, which are four numbers we will watch, and every post and ad has to help at least one of them. We also keep the look the same everywhere. If your posts look different every month then people are meeting a stranger every month, and you pay for the introduction again and again.
 
 ### 3. We go where the moment happens
 
@@ -27,7 +27,7 @@ We ask a simple question about each idea: would anybody notice if it stopped? A 
 
 ### 5. We measure it in plain ways
 
-We track how many people type your name into Google each month, how many visit your site directly, and what new customers say when you ask how they heard of you. We look at reach too, which is the number of different people who saw you. Reach by itself can be bought, so we never look at it alone.
+We watch the four numbers we fixed at the start. We also want to know what new customers say when you ask how they heard of you, because their own words tell you more than a chart. Reach is the number of different people who saw you, and it can be bought, so we never look at it alone.
 
 ## Brand awareness work we have done
 
@@ -45,9 +45,9 @@ We track how many people type your name into Google each month, how many visit y
 
 - One clear moment that you want to be remembered in
 - A list of the things that stay the same in everything you put out
-- A plan for two or three places, for three months at a time
+- A plan for the two or three places where your customers will meet you
 - The posts, films, posters or events, designed and written
-- A small report each month with name searches, direct visits and what customers tell you
+- A look at the four numbers we agreed on, together with what your customers tell you
 
 ## Ask one question for a month
 
@@ -57,7 +57,7 @@ For the next thirty days, ask each new customer how they first heard about you, 
 
 ### How long does it take to build brand awareness?
 
-Think in years for a whole city and in months for a small group. That is the reason we begin with a narrow group of people. Being well known among 500 buyers who matter can happen quickly.
+It depends on how many people have to know you. A whole city takes far longer than a small group, and that is the reason we begin with a narrow group of people. Being well known among 500 buyers who matter is a goal you can reach.
 
 ### What is the difference between brand awareness and performance marketing?
 
@@ -69,11 +69,11 @@ Yes, in small ways. Keep your look the same everywhere, answer people in the sam
 
 ### Do followers mean brand awareness?
 
-Not always. A follower may have come for one funny reel and forgotten you. We trust name searches more, because a person who types your name into Google has truly remembered you.
+Not always. A follower may have come for one funny reel and forgotten you. A person who types your name into Google has truly remembered you, and that tells you more than a follow.
 
 ### Can you measure it before and after?
 
-We can. We note your name searches and direct visits before we start, and if the project is large we also ask a group of people which brands come to mind. Then we ask again later.
+You can, and the simplest way costs nothing. Start asking every new customer how they heard of you before the work begins, and keep asking after it. When you read the two sets of answers next to each other, you will see what changed.
 
 ## Where to go next
 

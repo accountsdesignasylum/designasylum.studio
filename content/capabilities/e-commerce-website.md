@@ -60,7 +60,7 @@ For most brands with a normal catalogue, [Shopify is a safe choice](/capabilitie
 
 ### How long does it take?
 
-A simple shop can be ready in about two months. A big catalogue with filters and connected systems takes longer.
+It depends on your catalogue. A simple shop is quicker, and a big catalogue with filters and connected systems takes longer. Product photos and details decide a lot of it, so start collecting those early.
 
 ### Can you improve our shop without making a new one?
 

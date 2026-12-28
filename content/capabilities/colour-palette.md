@@ -11,7 +11,7 @@ A brand colour palette is the small set of colours your business uses everywhere
 
 ### 1. We find out what the colour has to say
 
-We start with deep discovery, which means the first three weeks where we talk to you, to your customers and to the people who sell your product. We also decide your four KPIs there, which are four numbers we will watch, and we write down how your brand should feel. If the word is “calm”, then a loud red cannot be the main colour, however much somebody in the room likes red.
+We start with deep discovery, which means that we talk to you, to your customers and to the people who sell your product. We also decide your four KPIs there, which are four numbers we will watch, and we write down how your brand should feel. If the word is “calm”, then a loud red cannot be the main colour, however much somebody in the room likes red.
 
 ### 2. We put your competitors on one board
 

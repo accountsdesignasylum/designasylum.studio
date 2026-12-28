@@ -1,11 +1,11 @@
 ---
-title: SEO Services: a Clear Three Month Plan | Design Asylum Studio
-description: Our SEO services fix your site first, then build the pages people search for, then earn links. See the month by month plan we follow and what you get.
+title: SEO Services: a Clear Step by Step Plan | Design Asylum Studio
+description: Our SEO services fix your site first, then build the pages people search for, then earn links. See the plan we follow, step by step, and what you get.
 ---
 
 # SEO services with a plan you can read before you start
 
-SEO means search engine optimisation, and in plain words it is the work that helps Google understand your website and show it to somebody who is looking for what you sell. Our SEO services follow a written plan, month by month, so you know what is being done this week and why. Nobody can promise you the first position on Google. We can promise you the list of jobs, and we can show you each one when it is finished.
+SEO means search engine optimisation, and in plain words it is the work that helps Google understand your website and show it to somebody who is looking for what you sell. Our SEO services follow a written plan, so you know what is being done now, what comes next and why. Nobody can promise you the first position on Google. We can promise you the list of jobs, and we can show you each one when it is finished.
 
 ## How we do SEO
 
@@ -13,13 +13,13 @@ SEO means search engine optimisation, and in plain words it is the work that hel
 
 We connect Search Console, which is Google’s free tool that shows the exact words people typed before they saw your site. Then we choose a list of words that matter to your business and note your position for each one. This is the starting line, and without it nobody can tell you later whether the work did anything.
 
-### 2. We fix the site in the first month
+### 2. We fix the site first
 
-Google sends a small program called a crawler to read your pages, and we run a similar one ourselves to see what it sees. It usually finds broken links, slow pages, missing titles, and the same product showing up at three addresses. We fix the things that block Google first, then the homepage, then your most important category pages. This is called technical SEO, and it is the least exciting month and the most useful one.
+Google sends a small program called a crawler to read your pages, and we run a similar one ourselves to see what it sees. It usually finds broken links, slow pages, missing titles, and the same product showing up at three addresses. We fix the things that block Google first, then the homepage, then your most important category pages. This is called technical SEO, and it is the least exciting part of SEO and the most useful one.
 
 ### 3. We build pages around what people type
 
-In the second month we write the pages you are missing. We make a new page only when it gives the reader something your other pages don’t, such as a product, a size or a question you have not covered yet. We write a short brief for every page before we write the page, and the brief says who is searching, what they want to know and what they should do next.
+Then we write the pages you are missing. We make a new page only when it gives the reader something your other pages don’t, such as a product, a size or a question you have not covered yet. We write a short brief for every page before we write the page, and the brief says who is searching, what they want to know and what they should do next.
 
 ### 4. We join the pages together
 
@@ -31,9 +31,9 @@ When another website links to you, Google reads it as a vote. We write to blogs 
 
 ## SEO we are working on
 
-**Parts Mojo** sells car parts online in Canada, and we planned three months of work for it as 89 separate jobs, each with a due date. The first month covers the site itself: the full crawl, page speed, the ten biggest category pages and the ten biggest brand pages, plus schema, which is a hidden label that tells Google “this is a product and this is its price”. The second month is for new pages, because a person with a Ford F-150 searches for parts for that truck and not for “auto parts”. So the plan has a page type for each make, model and year, and buying guides for things like oil filters. The third month is for links and for fixing the pages that are close.
+**Parts Mojo** sells car parts online in Canada, and we planned the work for it as 89 separate jobs, each with a due date. The first part covers the site itself: the full crawl, page speed, the ten biggest category pages and the ten biggest brand pages, plus schema, which is a hidden label that tells Google “this is a product and this is its price”. The second part is for new pages, because a person with a Ford F-150 searches for parts for that truck and not for “auto parts”. So the plan has a page type for each make, model and year, and buying guides for things like oil filters. The last part is for links and for fixing the pages that are close.
 
-**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we have worked on its SEO. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product.
+**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we have done its SEO. We went through every page of the site and listed what to fix. Then we researched the words people search for, put them into groups by topic and wrote articles for the website from that list. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product.
 
 We also build websites, which helps here. When we find a slow page, the person who can fix it sits in the same team, so the fix does not wait in somebody else’s queue. You can read about that side on [our website development page](/capabilities/website-development).
 
@@ -55,7 +55,7 @@ Open Google and type site: followed by your web address, with no space, for exam
 
 ### How long does SEO take to work?
 
-The fixes on your own site can show up within weeks. New pages usually need a few months, because Google has to find them, test them and learn to trust them. That is why we plan in blocks of three months, and why we show you finished work every month in between.
+It depends on your site and on how many good pages already compete for the same words. Fixes on your own site show up sooner. New pages need longer, because Google has to find them, test them and learn to trust them. We show you the finished work as we go, so you are never waiting without knowing what was done.
 
 ### Can you guarantee the first position on Google?
 

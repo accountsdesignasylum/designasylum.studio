@@ -9,7 +9,7 @@ Branding is everything that helps a person recognise you, understand you and pic
 
 ## How a branding project works with us
 
-### 1. We spend the first three weeks listening
+### 1. We begin by listening
 
 We call this deep discovery. We talk to the people who run your company, then we talk to your customers, and we send a survey to reach more of them. This matters because the two groups often see your brand differently, and you want to know that before you pay for a logo.
 
@@ -31,7 +31,7 @@ The identity is what people see: the logo, the colours, the letters and the pict
 
 ### 5. We put it on real things
 
-A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing in week three while the branding is still going on, so nobody waits for anybody.
+A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing while the branding is still going on, so nobody waits for anybody.
 
 ### 6. We hand over guidelines that a junior can use
 
@@ -73,7 +73,7 @@ A logo is one mark. Branding is the reason behind the mark, plus everything else
 
 ### How long does branding take?
 
-Deep discovery takes the first three weeks. The time after that depends on how many things you need, because a logo and guidelines take less time than a full range of packs and a website. You get a plan with dates before we begin.
+It depends on how many things you need, because a logo and guidelines take less time than a full range of packs and a website. You get a plan with dates before we begin.
 
 ### Do you work with new brands or old ones?
 

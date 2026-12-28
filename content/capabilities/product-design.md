@@ -23,7 +23,7 @@ We put every idea on a list and ask two questions about each one: how many peopl
 
 ### 4. We make a version you can tap
 
-A prototype looks like the real app and has no code behind it. We give it to a handful of real users and ask them to do one task. When somebody gets stuck we change it the same week, because a change here costs an afternoon and the same change after launch can cost a month.
+A prototype looks like the real app and has no code behind it. We give it to a handful of real users and ask them to do one task. When somebody gets stuck we change it right there, because a change here costs an afternoon and the same change after launch can cost a month.
 
 ### 5. We design it as parts, then help you build it
 
@@ -66,7 +66,7 @@ UI/UX design makes a product clear and pleasant to use. Product design includes 
 
 ### We only have an idea. Is that too early?
 
-No, it is a good time. You will spend a few weeks on interviews and a prototype, and you will know much more before you pay for any code.
+No, it is a good time. You begin with interviews and a prototype, and you will know much more before you pay for any code.
 
 ### Can you join a product that is already half built?
 

@@ -31,7 +31,7 @@ We pause it, copy it, and change only the headline, or only the picture, or only
 
 ## Meta ads we have made
 
-**[Dieture](https://www.dieture.com/en)** delivers healthy meal plans in Qatar. We planned 24 ads for six kinds of people at four stages, in English and in Arabic. The ads for people who had never heard of the brand carry no logo and a softer button, because a stranger is not ready to subscribe. When somebody taps, the page continues the exact story from the ad, so a person who saw an ad about a busy office day does not land on a general homepage.
+**[Dieture](https://www.dieture.com/en)** delivers healthy meal plans in Qatar. We look after its Facebook and Instagram ads, which means the idea, the words, the design and the campaigns, in English and in Arabic. We also designed its landing pages and a new checkout, so the ad and the page come from one team. In one set we made 24 ads for six kinds of people at four stages. The ads for people who had never heard of the brand carry no logo and a softer button, because a stranger is not ready to subscribe. When somebody taps, the page continues the exact story from the ad, so a person who saw an ad about a busy office day does not land on a general homepage.
 
 **Parts Mojo** sells car parts online in Canada, and its ads taught us to be literal. An ad has to show the part and say that you can buy auto parts online, because clever ads without a part made people wonder what was for sale. We grouped the ads by the worry behind the purchase, such as money, delivery, trust and too much choice, and added seasonal sets for winter and Black Friday. We also use real photos of cars, since AI pictures often bend a car in ways that any car lover will notice.
 
@@ -60,7 +60,7 @@ Enough for each test to teach you something. If you have a small budget we run f
 
 ### How soon will we see results?
 
-You see clicks on the first day. Give it a few weeks before you judge sales, because Meta needs to learn who responds, and every big change makes it start learning again.
+Clicks come first and sales need more patience, because Meta has to learn who responds, and every big change makes it start learning again. How long that takes depends on your product, your price and your budget.
 
 ### Meta ads or Google ads?
 

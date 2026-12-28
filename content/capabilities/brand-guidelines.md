@@ -25,9 +25,9 @@ People learn faster when they see a mistake next to the right one. We show the l
 
 A rule with a reason is easier to remember. If you know that the short logo is for small places because the full one can’t be read there, you will make the right choice even when the guideline has no example for it.
 
-### 5. Test it on somebody
+### 5. Hand it to your team
 
-We give the file to a designer who hasn’t worked on your brand and ask them to make one post. We don’t help. Every question they ask shows us a page that isn’t clear yet.
+We give the file to your branding team, because they are the people who will use it every day. They were not in all our meetings, so each page has to make sense without us sitting next to them.
 
 ## Rules from guidelines we have made
 

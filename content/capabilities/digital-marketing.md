@@ -19,7 +19,7 @@ Nobody opens Instagram to buy a diet plan. So a social ad has to begin with the 
 
 ### 3. SEO brings people without paying for each click
 
-SEO means [setting up your website so that Google shows it](/capabilities/seo) when people search for something you sell. It takes a few months to start working, and then it keeps working while you sleep.
+SEO means [setting up your website so that Google shows it](/capabilities/seo) when people search for something you sell. It starts slowly, and then it keeps working while you sleep.
 
 ### 4. Social media makes people like you
 
@@ -63,7 +63,7 @@ If people already search for what you sell, begin with search ads. If your produ
 
 ### How soon will we see results?
 
-Ads can bring visitors in the first week, and it usually takes a month or two to learn what works. SEO needs three to six months before you feel it.
+Ads bring visitors first, and then we need some time to learn what works for you. SEO is slower. How long each one takes depends on your product, your budget and how many others want the same customer.
 
 ### Do we need all the channels?
 

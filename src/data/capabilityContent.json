@@ -47,11 +47,11 @@
           },
           {
             "kind": "title",
-            "text": "5. Make a white sample"
+            "text": "5. Check the fit before you print"
           },
           {
             "kind": "text",
-            "text": "Before printing, we ask for a plain sample without any design on it. We put the real product inside and shake it. It is much cheaper to find a loose fit now than after five thousand boxes."
+            "text": "You print the boxes with your own printer. When we run a test, we build the box ourselves, put the real product inside and shake it. It is much cheaper to find a loose fit now than after five thousand boxes."
           }
         ]
       },
@@ -130,7 +130,7 @@
       },
       {
         "question": "How long does box design take?",
-        "answer": "Usually three to five weeks for the first box. The other sizes go faster, because the plan is already there."
+        "answer": "It depends on how many sizes you need and how soon your printer sends the die-line. The first box takes the most thought, and the other sizes go faster because the plan is already there."
       },
       {
         "question": "Can we print a small number first?",
@@ -145,7 +145,7 @@
   },
   "brand-awareness": {
     "metaTitle": "Brand Awareness Campaigns | Design Asylum",
-    "metaDescription": "Brand awareness means being remembered on the day somebody needs you. See how we plan it, how we measure it and the work for PrepMonkey, Axis Bank and others.",
+    "metaDescription": "Brand awareness means being remembered on the day somebody needs you. See how we plan it, how you can measure it and the work for PrepMonkey, Axis Bank and others.",
     "heroTitle": "Brand awareness: being remembered on the day somebody needs you",
     "lead": [
       "Somebody needs a plumber on a Sunday night, and one name comes to mind before they reach for the phone. That name has brand awareness. It is the number of people who know you exist and can connect you to the thing you sell, and it is slow to build because people need to meet you many times before you stay in their head. We plan brand awareness so that every one of those meetings adds to the last one."
@@ -171,7 +171,7 @@
           },
           {
             "kind": "text",
-            "text": "This is where our Pull Method comes in. We fix four KPIs in the first weeks, which are four numbers we will watch, and every post and ad has to help at least one of them. We also keep the look the same everywhere. If your posts look different every month then people are meeting a stranger every month, and you pay for the introduction again and again."
+            "text": "This is where our Pull Method comes in. We fix four KPIs at the start, which are four numbers we will watch, and every post and ad has to help at least one of them. We also keep the look the same everywhere. If your posts look different every month then people are meeting a stranger every month, and you pay for the introduction again and again."
           },
           {
             "kind": "title",
@@ -195,7 +195,7 @@
           },
           {
             "kind": "text",
-            "text": "We track how many people type your name into Google each month, how many visit your site directly, and what new customers say when you ask how they heard of you. We look at reach too, which is the number of different people who saw you. Reach by itself can be bought, so we never look at it alone."
+            "text": "We watch the four numbers we fixed at the start. We also want to know what new customers say when you ask how they heard of you, because their own words tell you more than a chart. Reach is the number of different people who saw you, and it can be bought, so we never look at it alone."
           }
         ]
       },
@@ -238,9 +238,9 @@
             "items": [
               "One clear moment that you want to be remembered in",
               "A list of the things that stay the same in everything you put out",
-              "A plan for two or three places, for three months at a time",
+              "A plan for the two or three places where your customers will meet you",
               "The posts, films, posters or events, designed and written",
-              "A small report each month with name searches, direct visits and what customers tell you"
+              "A look at the four numbers we agreed on, together with what your customers tell you"
             ]
           }
         ]
@@ -261,7 +261,7 @@
     "faqs": [
       {
         "question": "How long does it take to build brand awareness?",
-        "answer": "Think in years for a whole city and in months for a small group. That is the reason we begin with a narrow group of people. Being well known among 500 buyers who matter can happen quickly."
+        "answer": "It depends on how many people have to know you. A whole city takes far longer than a small group, and that is the reason we begin with a narrow group of people. Being well known among 500 buyers who matter is a goal you can reach."
       },
       {
         "question": "What is the difference between brand awareness and performance marketing?",
@@ -273,11 +273,11 @@
       },
       {
         "question": "Do followers mean brand awareness?",
-        "answer": "Not always. A follower may have come for one funny reel and forgotten you. We trust name searches more, because a person who types your name into Google has truly remembered you."
+        "answer": "Not always. A follower may have come for one funny reel and forgotten you. A person who types your name into Google has truly remembered you, and that tells you more than a follow."
       },
       {
         "question": "Can you measure it before and after?",
-        "answer": "We can. We note your name searches and direct visits before we start, and if the project is large we also ask a group of people which brands come to mind. Then we ask again later."
+        "answer": "You can, and the simplest way costs nothing. Start asking every new customer how they heard of you before the work begins, and keep asking after it. When you read the two sets of answers next to each other, you will see what changed."
       }
     ],
     "next": [
@@ -302,7 +302,7 @@
         "content": [
           {
             "kind": "title",
-            "text": "1. Listen, for the first three weeks"
+            "text": "1. Listen first"
           },
           {
             "kind": "text",
@@ -338,7 +338,7 @@
           },
           {
             "kind": "text",
-            "text": "Now we do the logo, the colours, the typefaces and the photo style, and we write it all down in a guideline that even a junior designer can follow. The website starts in parallel from around week three, so you are not waiting for one thing to end before the next begins."
+            "text": "Now we do the logo, the colours, the typefaces and the photo style, and we write it all down in a guideline that even a junior designer can follow. The website starts in parallel, so you are not waiting for one thing to end before the next begins."
           },
           {
             "kind": "title",
@@ -421,7 +421,7 @@
       },
       {
         "question": "How long does it take to build a brand?",
-        "answer": "Our projects from research to launch usually take three months or more. Being remembered takes longer, because people need to see you many times."
+        "answer": "The part we do, from research to launch, depends on how many pieces your brand needs. Being remembered takes longer than that, because people need to see you many times."
       },
       {
         "question": "Can I start with only a logo and do the rest later?",
@@ -634,11 +634,11 @@
           },
           {
             "kind": "title",
-            "text": "5. Test it on somebody"
+            "text": "5. Hand it to your team"
           },
           {
             "kind": "text",
-            "text": "We give the file to a designer who hasn’t worked on your brand and ask them to make one post. We don’t help. Every question they ask shows us a page that isn’t clear yet."
+            "text": "We give the file to your branding team, because they are the people who will use it every day. They were not in all our meetings, so each page has to make sense without us sitting next to them."
           }
         ]
       },
@@ -747,7 +747,7 @@
           },
           {
             "kind": "text",
-            "text": "We don’t open a design file in the first week. We first talk to you, your team and your customers, and we write down the few words your brand has to be known for. The identity is then a way of saying those words without writing them."
+            "text": "We don’t open a design file at the start. We first talk to you, your team and your customers, and we write down the few words your brand has to be known for. The identity is then a way of saying those words without writing them."
           },
           {
             "kind": "title",
@@ -854,7 +854,7 @@
       },
       {
         "question": "How long does a brand identity take?",
-        "answer": "It usually takes six to ten weeks after the first conversations are done. It depends on how many real designs you need along with it."
+        "answer": "It depends on how many real designs you need along with it, because a logo with a few cards is a smaller job than a logo with packs, posts and a store. We tell you the plan once we know the list."
       },
       {
         "question": "We already have a logo. Can you build the identity around it?",
@@ -1059,7 +1059,7 @@
           },
           {
             "kind": "text",
-            "text": "The position decides your headline, [your packaging](/capabilities/packaging-design), your photos and your prices. We write it down with four things to measure, so after six months you can check if people really see you that way."
+            "text": "The position decides your headline, [your packaging](/capabilities/packaging-design), your photos and your prices. We write it down with four things to measure, so later you can check if people really see you that way."
           }
         ]
       },
@@ -1167,7 +1167,7 @@
           },
           {
             "kind": "text",
-            "text": "We speak to you, your team and your customers during deep discovery, which is the first three weeks of [our branding work](/capabilities/branding). We ask people for one specific day. “Tell me about the last time this went wrong” gives you a story, and “what do you value in a brand?” gives you a polite answer."
+            "text": "We speak to you, your team and your customers during deep discovery, which is the first part of [our branding work](/capabilities/branding). We ask people for one specific day. “Tell me about the last time this went wrong” gives you a story, and “what do you value in a brand?” gives you a polite answer."
           },
           {
             "kind": "title",
@@ -1278,7 +1278,7 @@
       },
       {
         "question": "How do you know if a story works?",
-        "answer": "We read it to people who were not part of the project and ask them to tell it back to us a day later. Whatever they remember is the real story. We cut what they forgot, or we write it better."
+        "answer": "Your customers start repeating it. When somebody explains your company to a friend and uses the same words you use, the story is working."
       },
       {
         "question": "Can we use AI to write our brand story?",
@@ -1293,7 +1293,7 @@
   },
   "brand-strategy": {
     "metaTitle": "Brand Strategy Agency for Growing Companies | Design Asylum",
-    "metaDescription": "Brand strategy in the first three weeks: interviews, a customer survey, competitor study and four things to measure. See how we do it at Design Asylum.",
+    "metaDescription": "Brand strategy before any design work: interviews, a customer survey, competitor study and four things to measure. See how we do it at Design Asylum.",
     "heroTitle": "Brand strategy you can explain to a new employee in five minutes",
     "lead": [
       "A brand strategy is a set of decisions that you make once, so you don’t have to argue about them every week. It says who you are for, what you promise, how you are different and how you speak. If your designer, your salesperson and your agency all give a different answer to “What do we stand for?”, then you don’t have a brand strategy yet, even if there is a big presentation about it somewhere."
@@ -1343,7 +1343,7 @@
           },
           {
             "kind": "text",
-            "text": "We call these the four KPIs, and they are part of our Pull Method. A KPI is a number that tells you if something is working. We decide the four during these first three weeks, we map them to every place where people meet your brand, and then we work to hit them and keep track of them."
+            "text": "We call these the four KPIs, and they are part of our Pull Method. A KPI is a number that tells you if something is working. We decide the four at this stage, we map them to every place where people meet your brand, and then we work to hit them and keep track of them."
           }
         ]
       },
@@ -1414,7 +1414,7 @@
       },
       {
         "question": "How long does it take?",
-        "answer": "The research and the main decisions take about three weeks. After that the design work begins, and the website can start in parallel."
+        "answer": "It depends on how many people we have to speak to and how quickly your team can decide. The design work begins after the main decisions, and the website can start in parallel."
       },
       {
         "question": "Can we do the strategy ourselves?",
@@ -1592,7 +1592,7 @@
         "content": [
           {
             "kind": "title",
-            "text": "1. We spend the first three weeks listening"
+            "text": "1. We begin by listening"
           },
           {
             "kind": "text",
@@ -1636,7 +1636,7 @@
           },
           {
             "kind": "text",
-            "text": "A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing in week three while the branding is still going on, so nobody waits for anybody."
+            "text": "A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing while the branding is still going on, so nobody waits for anybody."
           },
           {
             "kind": "title",
@@ -1720,7 +1720,7 @@
       },
       {
         "question": "How long does branding take?",
-        "answer": "Deep discovery takes the first three weeks. The time after that depends on how many things you need, because a logo and guidelines take less time than a full range of packs and a website. You get a plan with dates before we begin."
+        "answer": "It depends on how many things you need, because a logo and guidelines take less time than a full range of packs and a website. You get a plan with dates before we begin."
       },
       {
         "question": "Do you work with new brands or old ones?",
@@ -1909,7 +1909,7 @@
           },
           {
             "kind": "text",
-            "text": "We start with deep discovery, which means the first three weeks where we talk to you, to your customers and to the people who sell your product. We also decide your four KPIs there, which are four numbers we will watch, and we write down how your brand should feel. If the word is “calm”, then a loud red cannot be the main colour, however much somebody in the room likes red."
+            "text": "We start with deep discovery, which means that we talk to you, to your customers and to the people who sell your product. We also decide your four KPIs there, which are four numbers we will watch, and we write down how your brand should feel. If the word is “calm”, then a loud red cannot be the main colour, however much somebody in the room likes red."
           },
           {
             "kind": "title",
@@ -2113,7 +2113,7 @@
           },
           {
             "kind": "text",
-            "text": "**Louis Philippe, a summer campaign made with AI.** The brand already had a photo shoot, and the pictures needed a story around them. The Burda Luxury team wanted a summer in the Bahamas. So we took the photos, wrote a travel story and made films from it with AI, and then we made the still images and social posts from the same films. The whole campaign was ready in 21 days."
+            "text": "**Louis Philippe, a summer campaign made with AI.** The brand already had a photo shoot, and the pictures needed a story around them. The Burda Luxury team wanted a summer in the Bahamas. So we took the photos, wrote a travel story and made films from it with AI, and then we made the still images and social posts from the same films. The whole campaign came from one set of photos."
           }
         ]
       },
@@ -2213,7 +2213,7 @@
           },
           {
             "kind": "text",
-            "text": "SEO means [setting up your website so that Google shows it](/capabilities/seo) when people search for something you sell. It takes a few months to start working, and then it keeps working while you sleep."
+            "text": "SEO means [setting up your website so that Google shows it](/capabilities/seo) when people search for something you sell. It starts slowly, and then it keeps working while you sleep."
           },
           {
             "kind": "title",
@@ -2307,7 +2307,7 @@
       },
       {
         "question": "How soon will we see results?",
-        "answer": "Ads can bring visitors in the first week, and it usually takes a month or two to learn what works. SEO needs three to six months before you feel it."
+        "answer": "Ads bring visitors first, and then we need some time to learn what works for you. SEO is slower. How long each one takes depends on your product, your budget and how many others want the same customer."
       },
       {
         "question": "Do we need all the channels?",
@@ -2376,11 +2376,11 @@
           },
           {
             "kind": "title",
-            "text": "5. We look at the shop every month and fix one thing"
+            "text": "5. We look for the one fix that helps most"
           },
           {
             "kind": "text",
-            "text": "We check where people leave, which searches find nothing and which products come back most often. Then we choose the one fix that will help the most and do it. One real fix each month adds up to twelve in a year, and that is more than most shops ever do."
+            "text": "We check where people leave, which searches find nothing and which products come back most often. Then we choose the one fix that will help the most and do that first. How often we do this depends on what your shop needs."
           }
         ]
       },
@@ -2418,7 +2418,7 @@
               "Product page checks before anything is advertised",
               "Order, delivery and cart messages for email and WhatsApp",
               "Offers and club ideas, with a closing list for each",
-              "One monthly review and one fix to the shop"
+              "A review of the shop, with the most useful fix at the top"
             ]
           }
         ]
@@ -2447,11 +2447,11 @@
       },
       {
         "question": "Can you take over a shop that somebody else built?",
-        "answer": "Yes. We spend the first two weeks going through it, and you get a list of what is broken, what is missing and what is fine. After that we start the calendar."
+        "answer": "Yes. We go through it first and tell you what is broken, what is missing and what is fine. What we do after that depends on what you need."
       },
       {
         "question": "How long do we have to commit?",
-        "answer": "We usually work for at least three months, because the first month is mostly repair. You see the calendar and the finished work every month, so you always know what you are paying for."
+        "answer": "That depends on what you need from us. One shop wants help with a single launch, and another wants a team beside it all year. We agree on it with you before we start."
       },
       {
         "question": "Will this increase our sales?",
@@ -2583,7 +2583,7 @@
       },
       {
         "question": "How long does it take?",
-        "answer": "A simple shop can be ready in about two months. A big catalogue with filters and connected systems takes longer."
+        "answer": "It depends on your catalogue. A simple shop is quicker, and a big catalogue with filters and connected systems takes longer. Product photos and details decide a lot of it, so start collecting those early."
       },
       {
         "question": "Can you improve our shop without making a new one?",
@@ -2772,7 +2772,7 @@
           },
           {
             "kind": "text",
-            "text": "This part is called deep discovery, and it takes the first three weeks. We talk to the people who run your company, we talk to your customers, and we run a survey. For Kōr Klub, a movement studio in Hyderabad, we asked the three founders what they wanted and interviewed six people who could become members. Then we put both sets of answers next to each other."
+            "text": "This part is called deep discovery, and it happens before any drawing. We talk to the people who run your company, we talk to your customers, and we run a survey. For Kōr Klub, a movement studio in Hyderabad, we asked the three founders what they wanted and interviewed six people who could become members. Then we put both sets of answers next to each other."
           },
           {
             "kind": "text",
@@ -2903,7 +2903,7 @@
     "faqs": [
       {
         "question": "How long does it take to design a logo?",
-        "answer": "Discovery takes about three weeks, and the drawing starts after that. The rest depends on how many versions you need and how quickly your team can reply, because each stage has two rounds of changes."
+        "answer": "It depends on how many people we need to talk to, how many versions of the logo you need and how quickly your team can reply, because each stage has two rounds of changes."
       },
       {
         "question": "Can you redesign my company logo?",
@@ -2952,7 +2952,7 @@
           },
           {
             "kind": "text",
-            "text": "The first three weeks are what we call deep discovery. We talk to you and your team, we talk to your customers, and we send out a survey. You will usually tell us one thing about why people buy, and your customers will tell us another. The gap between those two answers is where your marketing starts."
+            "text": "We call the first part of the work deep discovery. We talk to you and your team, we talk to your customers, and we send out a survey. You will usually tell us one thing about why people buy, and your customers will tell us another. The gap between those two answers is where your marketing starts."
           },
           {
             "kind": "title",
@@ -3063,7 +3063,7 @@
       },
       {
         "question": "How soon will we see results from marketing?",
-        "answer": "Ads give you a first reading in a few weeks. Brand marketing, where people remember you and come back without an ad, takes months. We tell you which of your four KPIs should move first, so you know what to look at."
+        "answer": "Ads give you a first reading sooner. Brand marketing, where people remember you and come back without an ad, takes longer. We tell you which of your four KPIs should move first, so you know what to look at."
       }
     ],
     "next": [
@@ -3276,7 +3276,7 @@
         "content": [
           {
             "kind": "text",
-            "text": "**[Dieture](https://www.dieture.com/en)** delivers healthy meal plans in Qatar. We planned 24 ads for six kinds of people at four stages, in English and in Arabic. The ads for people who had never heard of the brand carry no logo and a softer button, because a stranger is not ready to subscribe. When somebody taps, the page continues the exact story from the ad, so a person who saw an ad about a busy office day does not land on a general homepage."
+            "text": "**[Dieture](https://www.dieture.com/en)** delivers healthy meal plans in Qatar. We look after its Facebook and Instagram ads, which means the idea, the words, the design and the campaigns, in English and in Arabic. We also designed its landing pages and a new checkout, so the ad and the page come from one team. In one set we made 24 ads for six kinds of people at four stages. The ads for people who had never heard of the brand carry no logo and a softer button, because a stranger is not ready to subscribe. When somebody taps, the page continues the exact story from the ad, so a person who saw an ad about a busy office day does not land on a general homepage."
           },
           {
             "kind": "text",
@@ -3331,7 +3331,7 @@
       },
       {
         "question": "How soon will we see results?",
-        "answer": "You see clicks on the first day. Give it a few weeks before you judge sales, because Meta needs to learn who responds, and every big change makes it start learning again."
+        "answer": "Clicks come first and sales need more patience, because Meta has to learn who responds, and every big change makes it start learning again. How long that takes depends on your product, your price and your budget."
       },
       {
         "question": "Meta ads or Google ads?",
@@ -3440,7 +3440,7 @@
           },
           {
             "kind": "text",
-            "text": "**[Sunrooof](/clients/sunrooof/sunrooof), an app that controls light.** Sunrooof makes indoor lights that feel like the sun. In the app you find the light in your room, connect to it and choose the hours for sunrise, focus and winding down. The connecting part is where people get stuck with any smart device, so we wrote that part in very plain steps, starting with “Turn your device on”."
+            "text": "**[Sunrooof](/clients/sunrooof/sunrooof), an app that controls light.** Sunrooof makes indoor lights that feel like the sun, and its app has launched. In the app you find the light in your room, connect to it and choose the hours for sunrise, focus and winding down. The connecting part is where people get stuck with any smart device, so we wrote that part in very plain steps, starting with “Turn your device on”."
           }
         ]
       },
@@ -3483,7 +3483,7 @@
       },
       {
         "question": "How long does it take to make a mobile app?",
-        "answer": "Research and design usually take two to three months, and building takes a few more. [A small first version is faster](/capabilities/product-design), which is why we sort the features so early."
+        "answer": "It depends on what the app has to do and how many kinds of people will use it. [A small first version is faster](/capabilities/product-design), which is why we sort the features so early."
       },
       {
         "question": "Do you make apps for both iPhone and Android?",
@@ -3712,11 +3712,11 @@
           },
           {
             "kind": "title",
-            "text": "5. We check the render against a printed sample"
+            "text": "5. We check every picture"
           },
           {
             "kind": "text",
-            "text": "When the first real pack arrives, we hold it next to the picture. Screens make colours brighter than ink does, so we send the image back for a correction if it promises more than the pack can give. A customer who opens the parcel should not feel tricked."
+            "text": "We go through each image before it reaches you. Screens make colours brighter than ink does, so we send the image back for a correction if it promises more than the pack can give. A customer who opens the parcel should not feel tricked."
           }
         ]
       },
@@ -3787,7 +3787,7 @@
       },
       {
         "question": "Is it honest to sell with a render?",
-        "answer": "It is, if the render matches the pack. The render starts from the final print file and we compare it with a real sample, so it should not show a shine or a size that your pack does not have."
+        "answer": "It is, if the render matches the pack. The render starts from the final print file and the material you have chosen, so it should not show a shine or a size that your pack does not have."
       },
       {
         "question": "Our design came from another agency. Can you still help with renders?",
@@ -3848,7 +3848,7 @@
           },
           {
             "kind": "text",
-            "text": "A prototype looks like the real app and has no code behind it. We give it to a handful of real users and ask them to do one task. When somebody gets stuck we change it the same week, because a change here costs an afternoon and the same change after launch can cost a month."
+            "text": "A prototype looks like the real app and has no code behind it. We give it to a handful of real users and ask them to do one task. When somebody gets stuck we change it right there, because a change here costs an afternoon and the same change after launch can cost a month."
           },
           {
             "kind": "title",
@@ -3931,7 +3931,7 @@
       },
       {
         "question": "We only have an idea. Is that too early?",
-        "answer": "No, it is a good time. You will spend a few weeks on interviews and a prototype, and you will know much more before you pay for any code."
+        "answer": "No, it is a good time. You begin with interviews and a prototype, and you will know much more before you pay for any code."
       },
       {
         "question": "Can you join a product that is already half built?",
@@ -4071,7 +4071,7 @@
       },
       {
         "question": "How long does rebranding take?",
-        "answer": "The thinking and the design usually take three to four months. The switch can take longer, because it depends on how many offices, packs and vehicles carry your name."
+        "answer": "The thinking and the design are one job, and the switch is another. The switch can take longer, because it depends on how many offices, packs and vehicles carry your name."
       },
       {
         "question": "Will a rebrand hurt our place on Google?",
@@ -4079,17 +4079,17 @@
       }
     ],
     "next": [
-      "See our [branding service](/services/branding) and how the first three weeks work.",
+      "See our [branding service](/services/branding) and how a project begins.",
       "Read about our work with [manufacturing companies](/industries/manufacturing).",
       "[Talk to us](/contact) if you aren’t sure whether you need a refresh or a rebrand."
     ]
   },
   "seo": {
-    "metaTitle": "SEO Services: a Clear Three Month Plan | Design Asylum Studio",
-    "metaDescription": "Our SEO services fix your site first, then build the pages people search for, then earn links. See the month by month plan we follow and what you get.",
+    "metaTitle": "SEO Services: a Clear Step by Step Plan | Design Asylum Studio",
+    "metaDescription": "Our SEO services fix your site first, then build the pages people search for, then earn links. See the plan we follow, step by step, and what you get.",
     "heroTitle": "SEO services with a plan you can read before you start",
     "lead": [
-      "SEO means search engine optimisation, and in plain words it is the work that helps Google understand your website and show it to somebody who is looking for what you sell. Our SEO services follow a written plan, month by month, so you know what is being done this week and why. Nobody can promise you the first position on Google. We can promise you the list of jobs, and we can show you each one when it is finished."
+      "SEO means search engine optimisation, and in plain words it is the work that helps Google understand your website and show it to somebody who is looking for what you sell. Our SEO services follow a written plan, so you know what is being done now, what comes next and why. Nobody can promise you the first position on Google. We can promise you the list of jobs, and we can show you each one when it is finished."
     ],
     "sections": [
       {
@@ -4108,11 +4108,11 @@
           },
           {
             "kind": "title",
-            "text": "2. We fix the site in the first month"
+            "text": "2. We fix the site first"
           },
           {
             "kind": "text",
-            "text": "Google sends a small program called a crawler to read your pages, and we run a similar one ourselves to see what it sees. It usually finds broken links, slow pages, missing titles, and the same product showing up at three addresses. We fix the things that block Google first, then the homepage, then your most important category pages. This is called technical SEO, and it is the least exciting month and the most useful one."
+            "text": "Google sends a small program called a crawler to read your pages, and we run a similar one ourselves to see what it sees. It usually finds broken links, slow pages, missing titles, and the same product showing up at three addresses. We fix the things that block Google first, then the homepage, then your most important category pages. This is called technical SEO, and it is the least exciting part of SEO and the most useful one."
           },
           {
             "kind": "title",
@@ -4120,7 +4120,7 @@
           },
           {
             "kind": "text",
-            "text": "In the second month we write the pages you are missing. We make a new page only when it gives the reader something your other pages don’t, such as a product, a size or a question you have not covered yet. We write a short brief for every page before we write the page, and the brief says who is searching, what they want to know and what they should do next."
+            "text": "Then we write the pages you are missing. We make a new page only when it gives the reader something your other pages don’t, such as a product, a size or a question you have not covered yet. We write a short brief for every page before we write the page, and the brief says who is searching, what they want to know and what they should do next."
           },
           {
             "kind": "title",
@@ -4148,11 +4148,11 @@
         "content": [
           {
             "kind": "text",
-            "text": "**Parts Mojo** sells car parts online in Canada, and we planned three months of work for it as 89 separate jobs, each with a due date. The first month covers the site itself: the full crawl, page speed, the ten biggest category pages and the ten biggest brand pages, plus schema, which is a hidden label that tells Google “this is a product and this is its price”. The second month is for new pages, because a person with a Ford F-150 searches for parts for that truck and not for “auto parts”. So the plan has a page type for each make, model and year, and buying guides for things like oil filters. The third month is for links and for fixing the pages that are close."
+            "text": "**Parts Mojo** sells car parts online in Canada, and we planned the work for it as 89 separate jobs, each with a due date. The first part covers the site itself: the full crawl, page speed, the ten biggest category pages and the ten biggest brand pages, plus schema, which is a hidden label that tells Google “this is a product and this is its price”. The second part is for new pages, because a person with a Ford F-150 searches for parts for that truck and not for “auto parts”. So the plan has a page type for each make, model and year, and buying guides for things like oil filters. The last part is for links and for fixing the pages that are close."
           },
           {
             "kind": "text",
-            "text": "**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we have worked on its SEO. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product."
+            "text": "**[QWR](https://questionwhatsreal.com)** makes VR headsets and smart glasses in Pune, and we have done its SEO. We went through every page of the site and listed what to fix. Then we researched the words people search for, put them into groups by topic and wrote articles for the website from that list. New products like these have a special problem, because people cannot search for a thing whose name they do not know yet. So the words have to come from what they do know, like “VR headset for training”, and the page then takes them to the product."
           },
           {
             "kind": "text",
@@ -4196,7 +4196,7 @@
     "faqs": [
       {
         "question": "How long does SEO take to work?",
-        "answer": "The fixes on your own site can show up within weeks. New pages usually need a few months, because Google has to find them, test them and learn to trust them. That is why we plan in blocks of three months, and why we show you finished work every month in between."
+        "answer": "It depends on your site and on how many good pages already compete for the same words. Fixes on your own site show up sooner. New pages need longer, because Google has to find them, test them and learn to trust them. We show you the finished work as we go, so you are never waiting without knowing what was done."
       },
       {
         "question": "Can you guarantee the first position on Google?",
@@ -4285,7 +4285,7 @@
         "content": [
           {
             "kind": "text",
-            "text": "**[House of Believe](/clients/house-of-believe/hob)** sells clothes for women and men, and its shop runs on Shopify. We started by going through the stores of big clothing brands, page by page, and writing down what each page was there to do. That gave us a clear list for our own product page: image, price, colour, size, size chart, details about the fit, delivery estimate, and then the button. The rest of the design stays quiet with a sand background and dark text, because a page full of clothes has enough colour in it. The checkout runs on a separate app made for Indian shoppers, and the check for your pin code happens there, so the product page has one clear button and fewer things asking for your attention."
+            "text": "**[House of Believe](/clients/house-of-believe/hob)** sells clothes for women and men, and its shop runs on Shopify. We designed it, and their in-house team developed it. We started by going through the stores of big clothing brands, page by page, and writing down what each page was there to do. That gave us a clear list for our own product page: image, price, colour, size, size chart, details about the fit, delivery estimate, and then the button. The rest of the design stays quiet with a sand background and dark text, because a page full of clothes has enough colour in it. The checkout runs on a separate app made for Indian shoppers, and the check for your pin code happens there, so the product page has one clear button and fewer things asking for your attention."
           },
           {
             "kind": "text",
@@ -4328,7 +4328,7 @@
     "faqs": [
       {
         "question": "How long does a Shopify website take?",
-        "answer": "Plan for around two to three months if we design it from the start, and less if you already have a brand and good photos. Photos and product details are the usual reason for a delay, so we give you that list on the first day."
+        "answer": "It depends on how many products you have and how much has to be designed from the start. It goes faster if you already have a brand and good photos. Photos and product details are the usual reason for a delay, so we give you that list on the first day."
       },
       {
         "question": "Can you redesign our existing Shopify store?",
@@ -4373,7 +4373,7 @@
           },
           {
             "kind": "text",
-            "text": "A page can bring you sales, or it can build trust, or it can get you followers who tell their friends. One page can’t do all of it equally well. When we work on your brand we decide four KPIs with you in the first three weeks, and the page gets its job from those four. (A KPI is a number you both agree to watch.)"
+            "text": "A page can bring you sales, or it can build trust, or it can get you followers who tell their friends. One page can’t do all of it equally well. When we work on your brand we decide four KPIs with you at the start, and the page gets its job from those four. (A KPI is a number you both agree to watch.)"
           },
           {
             "kind": "title",
@@ -4636,7 +4636,7 @@
       },
       {
         "question": "How long does a UI/UX project take?",
-        "answer": "It depends on how many kinds of users you have and how many screens they need. Research takes about three weeks, and most of our projects run for three months or more. We will tell you the number of screens before we tell you the timeline."
+        "answer": "It depends on how many kinds of users you have and how many screens they need. We begin with the research, because it tells us both of those things. We will tell you the number of screens before we talk about dates."
       },
       {
         "question": "Can you improve an app that is already live?",
@@ -5037,7 +5037,7 @@
           },
           {
             "kind": "text",
-            "text": "**InVenire Energy, company website.** We took it from research to design to code and through launch."
+            "text": "**InVenire Energy, company website.** We took it from research to design to code and through launch, and the client told us it looks stellar on web and mobile."
           },
           {
             "kind": "text",
@@ -5092,7 +5092,7 @@
       },
       {
         "question": "How long does website development take?",
-        "answer": "A company website usually takes a few weeks after the design is approved, and a portal with logins and orders takes months. The content is often what slows things down, so we ask for it early."
+        "answer": "It depends on what you are building. A company website is quicker, and a portal with logins and orders takes longer. The content is often what slows things down, so we ask for it early."
       },
       {
         "question": "Will I be able to update the website myself?",

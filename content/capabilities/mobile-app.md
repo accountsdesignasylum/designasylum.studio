@@ -43,7 +43,7 @@ We prepare the store screenshots, the description and the review with Apple and 
 
 **[Voice of SAP](https://www.voiceofsap.org) (Voice of Specially Abled People), for people with disabilities.** Our interviews told us that people didn’t want a special app that looks different from every other app. So it works like the apps they already use. You can find and rate places that are easy to enter, you can apply for a device you need, and you can volunteer. The colours, the text sizes and the buttons were all checked for people who see, hear or move differently.
 
-**[Sunrooof](/clients/sunrooof/sunrooof), an app that controls light.** Sunrooof makes indoor lights that feel like the sun. In the app you find the light in your room, connect to it and choose the hours for sunrise, focus and winding down. The connecting part is where people get stuck with any smart device, so we wrote that part in very plain steps, starting with “Turn your device on”.
+**[Sunrooof](/clients/sunrooof/sunrooof), an app that controls light.** Sunrooof makes indoor lights that feel like the sun, and its app has launched. In the app you find the light in your room, connect to it and choose the hours for sunrise, focus and winding down. The connecting part is where people get stuck with any smart device, so we wrote that part in very plain steps, starting with “Turn your device on”.
 
 ## What you get
 
@@ -66,7 +66,7 @@ If people will use it often, or if it needs the phone’s camera, location or no
 
 ### How long does it take to make a mobile app?
 
-Research and design usually take two to three months, and building takes a few more. [A small first version is faster](/capabilities/product-design), which is why we sort the features so early.
+It depends on what the app has to do and how many kinds of people will use it. [A small first version is faster](/capabilities/product-design), which is why we sort the features so early.
 
 ### Do you make apps for both iPhone and Android?
 

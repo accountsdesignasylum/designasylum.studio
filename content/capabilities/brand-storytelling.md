@@ -11,7 +11,7 @@ Most brand stories are about the company. The founder had a dream, the first off
 
 ### 1. We collect true stories
 
-We speak to you, your team and your customers during deep discovery, which is the first three weeks of [our branding work](/capabilities/branding). We ask people for one specific day. “Tell me about the last time this went wrong” gives you a story, and “what do you value in a brand?” gives you a polite answer.
+We speak to you, your team and your customers during deep discovery, which is the first part of [our branding work](/capabilities/branding). We ask people for one specific day. “Tell me about the last time this went wrong” gives you a story, and “what do you value in a brand?” gives you a polite answer.
 
 ### 2. We look for the moment before you showed up
 
@@ -70,7 +70,7 @@ Only if the founder’s life explains something the customer cares about. If you
 
 ### How do you know if a story works?
 
-We read it to people who were not part of the project and ask them to tell it back to us a day later. Whatever they remember is the real story. We cut what they forgot, or we write it better.
+Your customers start repeating it. When somebody explains your company to a friend and uses the same words you use, the story is working.
 
 ### Can we use AI to write our brand story?
 

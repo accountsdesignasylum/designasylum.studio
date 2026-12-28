@@ -1,6 +1,6 @@
 ---
 title: Brand Strategy Agency for Growing Companies | Design Asylum
-description: Brand strategy in the first three weeks: interviews, a customer survey, competitor study and four things to measure. See how we do it at Design Asylum.
+description: Brand strategy before any design work: interviews, a customer survey, competitor study and four things to measure. See how we do it at Design Asylum.
 ---
 
 # Brand strategy you can explain to a new employee in five minutes
@@ -27,7 +27,7 @@ Now we write the strategy, and it is shorter than you think. It has your buyer, 
 
 ### 5. Choose four things to measure
 
-We call these the four KPIs, and they are part of our Pull Method. A KPI is a number that tells you if something is working. We decide the four during these first three weeks, we map them to every place where people meet your brand, and then we work to hit them and keep track of them.
+We call these the four KPIs, and they are part of our Pull Method. A KPI is a number that tells you if something is working. We decide the four at this stage, we map them to every place where people meet your brand, and then we work to hit them and keep track of them.
 
 ## Brand strategies we have worked on
 
@@ -64,7 +64,7 @@ No. A small company feels a wrong decision much faster, because it has less mone
 
 ### How long does it take?
 
-The research and the main decisions take about three weeks. After that the design work begins, and the website can start in parallel.
+It depends on how many people we have to speak to and how quickly your team can decide. The design work begins after the main decisions, and the website can start in parallel.
 
 ### Can we do the strategy ourselves?
 

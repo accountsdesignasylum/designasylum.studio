@@ -25,9 +25,9 @@ The front says what it is. The back explains it. One side carries the legal text
 
 We plan what you see first when the lid goes up and what you see second. A small line of text inside the lid costs almost nothing to print, and people take photos of it.
 
-### 5. Make a white sample
+### 5. Check the fit before you print
 
-Before printing, we ask for a plain sample without any design on it. We put the real product inside and shake it. It is much cheaper to find a loose fit now than after five thousand boxes.
+You print the boxes with your own printer. When we run a test, we build the box ourselves, put the real product inside and shake it. It is much cheaper to find a loose fit now than after five thousand boxes.
 
 ## Boxes we have designed
 
@@ -70,7 +70,7 @@ Yes. A delivery box has to be strong, and it only needs a simple print on the ou
 
 ### How long does box design take?
 
-Usually three to five weeks for the first box. The other sizes go faster, because the plan is already there.
+It depends on how many sizes you need and how soon your printer sends the die-line. The first box takes the most thought, and the other sizes go faster because the plan is already there.
 
 ### Can we print a small number first?
 

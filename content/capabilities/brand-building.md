@@ -9,7 +9,7 @@ Brand building is the full journey, and it starts when you have an idea and ends
 
 ## The order in which we build a brand
 
-### 1. Listen, for the first three weeks
+### 1. Listen first
 
 We talk to you, we talk to people who might buy from you, and we send out a survey. We call this [deep discovery](/capabilities/brand-strategy). When we worked on Kōr Klub, a pilates and barre studio in Hyderabad, we found out that many people didn’t know what barre was, and that they thought pilates was for celebrities or for people recovering from an injury. That one finding changed how the whole brand speaks.
 
@@ -27,7 +27,7 @@ We put your competitors next to each other and look for the thing that nobody is
 
 ### 5. Give it a face
 
-Now we do the logo, the colours, the typefaces and the photo style, and we write it all down in a guideline that even a junior designer can follow. The website starts in parallel from around week three, so you are not waiting for one thing to end before the next begins.
+Now we do the logo, the colours, the typefaces and the photo style, and we write it all down in a guideline that even a junior designer can follow. The website starts in parallel, so you are not waiting for one thing to end before the next begins.
 
 ### 6. Put it in people’s hands
 
@@ -68,7 +68,7 @@ You begin with the customer, then you find your reason to exist next to the comp
 
 ### How long does it take to build a brand?
 
-Our projects from research to launch usually take three months or more. Being remembered takes longer, because people need to see you many times.
+The part we do, from research to launch, depends on how many pieces your brand needs. Being remembered takes longer than that, because people need to see you many times.
 
 ### Can I start with only a logo and do the rest later?
 

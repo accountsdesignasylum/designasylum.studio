@@ -11,7 +11,7 @@ Social media is the place where most people will meet your brand for the first t
 
 ### 1. We decide what the page is for
 
-A page can bring you sales, or it can build trust, or it can get you followers who tell their friends. One page can’t do all of it equally well. When we work on your brand we decide four KPIs with you in the first three weeks, and the page gets its job from those four. (A KPI is a number you both agree to watch.)
+A page can bring you sales, or it can build trust, or it can get you followers who tell their friends. One page can’t do all of it equally well. When we work on your brand we decide four KPIs with you at the start, and the page gets its job from those four. (A KPI is a number you both agree to watch.)
 
 ### 2. We pick content buckets
 

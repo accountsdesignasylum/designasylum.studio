@@ -25,9 +25,9 @@ A customer reads your order message more carefully than your homepage. So we wri
 
 When a sale ends, the banner, the ad, the pop-up and the pinned story all have to end with it. We keep a closing list for every offer. We also check the boring details, like whether the phone number on the site is the same as the one on your store listing.
 
-### 5. We look at the shop every month and fix one thing
+### 5. We look for the one fix that helps most
 
-We check where people leave, which searches find nothing and which products come back most often. Then we choose the one fix that will help the most and do it. One real fix each month adds up to twelve in a year, and that is more than most shops ever do.
+We check where people leave, which searches find nothing and which products come back most often. Then we choose the one fix that will help the most and do that first. How often we do this depends on what your shop needs.
 
 ## Online shops we have helped to run
 
@@ -44,7 +44,7 @@ We check where people leave, which searches find nothing and which products come
 - Product page checks before anything is advertised
 - Order, delivery and cart messages for email and WhatsApp
 - Offers and club ideas, with a closing list for each
-- One monthly review and one fix to the shop
+- A review of the shop, with the most useful fix at the top
 
 ## Become your own customer once a month
 
@@ -62,11 +62,11 @@ We design the listings and the brand content for them, which you can read about 
 
 ### Can you take over a shop that somebody else built?
 
-Yes. We spend the first two weeks going through it, and you get a list of what is broken, what is missing and what is fine. After that we start the calendar.
+Yes. We go through it first and tell you what is broken, what is missing and what is fine. What we do after that depends on what you need.
 
 ### How long do we have to commit?
 
-We usually work for at least three months, because the first month is mostly repair. You see the calendar and the finished work every month, so you always know what you are paying for.
+That depends on what you need from us. One shop wants help with a single launch, and another wants a team beside it all year. We agree on it with you before we start.
 
 ### Will this increase our sales?
 

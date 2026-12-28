@@ -41,7 +41,7 @@ We move the site to your domain, check the speed, connect analytics and Search C
 
 **[Cosmx](https://www.cosmx.app), four apps.** We built one app for people looking for guidance and another one for the guides, on both iPhone and Android. All four are live in the stores.
 
-**InVenire Energy, company website.** We took it from research to design to code and through launch.
+**InVenire Energy, company website.** We took it from research to design to code and through launch, and the client told us it looks stellar on web and mobile.
 
 **[Sunrooof](/clients/sunrooof/sunrooof), website.** We did the research, the design and the development. A visitor can choose a model, share a layout of the room and ask for a quote.
 
@@ -72,7 +72,7 @@ Yes. We go through the files first and tell you what is missing, such as phone l
 
 ### How long does website development take?
 
-A company website usually takes a few weeks after the design is approved, and a portal with logins and orders takes months. The content is often what slows things down, so we ask for it early.
+It depends on what you are building. A company website is quicker, and a portal with logins and orders takes longer. The content is often what slows things down, so we ask for it early.
 
 ### Will I be able to update the website myself?
 
