@@ -1,9 +1,12 @@
+import Image from "next/image";
+import { ResourceButton } from "@/components/branding-agency/ResourceButton";
 import type { ArticleSection, TocItem } from "@/data/brandingAgencyPage";
 import {
   EditorialHeading,
   EditorialParagraph,
   HighlightBox,
   PointerList,
+  RichContent,
 } from "@/components/branding-agency/editorial";
 import { StickyTableOfContents } from "@/components/branding-agency/StickyTableOfContents";
 
@@ -80,6 +83,7 @@ export function BrandingAgencyArticle({
               {section.paragraphs.map((paragraph) => (
                 <EditorialParagraph key={paragraph}>{paragraph}</EditorialParagraph>
               ))}
+              {section.content ? <RichContent blocks={section.content} /> : null}
               {section.pointers ? <PointerList items={section.pointers} /> : null}
               {section.blocks?.map((block) => (
                 <div key={block.title} className="flex flex-col gap-2">
@@ -97,9 +101,44 @@ export function BrandingAgencyArticle({
                   body={section.highlight.body}
                 />
               ) : null}
+              {section.gallery ? (
+                <div className="grid gap-x-6 gap-y-8 py-2 sm:grid-cols-2">
+                  {section.gallery.map((item) => (
+                    <figure key={item.image} className="flex flex-col gap-3">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#f4f4f4]">
+                        <Image
+                          quality={90}
+                          src={item.image}
+                          alt={item.alt}
+                          fill
+                          sizes="(min-width: 1024px) 454px, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="font-satoshi text-[14px] leading-[1.4] tracking-[-0.3px] text-black/70 lg:text-[16px]">
+                        {item.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
               {section.closing?.map((paragraph) => (
                 <EditorialParagraph key={paragraph}>{paragraph}</EditorialParagraph>
               ))}
+              {section.links ? (
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+                  {section.links.map((link) => (
+                    <ResourceButton
+                      key={link.href}
+                      href={link.href}
+                      tone="outline"
+                      className="sm:!w-auto"
+                    >
+                      {link.label}
+                    </ResourceButton>
+                  ))}
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

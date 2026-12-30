@@ -1,8 +1,10 @@
 // Capabilities, in the order leads ask for them (ranked from what they typed in
 // their enquiries, Dec 2026). The footer lists the first 12.
 //
-// `href` is the closest page that is live today. When a capability gets its own
-// page, point its `href` there.
+// `href` is the closest page that is live today. Once a capability is listed in
+// capabilityPublishing.ts, its own page takes over by itself.
+import { isCapabilityLive } from "./capabilityPublishing";
+
 export interface Capability {
   name: string;
   href: string | null;
@@ -15,7 +17,7 @@ const UI_UX = "/services/ui-ux-design";
 const MARKETING = "/solutions/performance-marketing";
 const SOCIAL = "/solutions/social-media-strategy";
 
-export const capabilities: Capability[] = [
+const ranked: Capability[] = [
   { name: "Logo design", href: BRANDING },
   { name: "Packaging design", href: BRANDING },
   { name: "Branding", href: BRANDING },
@@ -54,5 +56,15 @@ export const capabilities: Capability[] = [
   { name: "Packaging renders", href: null },
   { name: "E-commerce management", href: null },
 ];
+
+export const capabilitySlug = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export const capabilities: Capability[] = ranked.map((item) => {
+  const slug = capabilitySlug(item.name);
+  return isCapabilityLive(slug)
+    ? { ...item, href: `/capabilities/${slug}` }
+    : item;
+});
 
 export const FOOTER_CAPABILITY_COUNT = 12;
