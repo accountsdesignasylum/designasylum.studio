@@ -1627,7 +1627,7 @@ const fetchFooter = cmsCache(
     }
   },
   // Bumped when the column layout changed, so a deploy never serves the old cached columns.
-  ["site-footer-v3"],
+  ["site-footer-v4"],
   [CMS_CACHE_TAGS.footer],
 );
 
