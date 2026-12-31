@@ -79,5 +79,5 @@ Tell us the date first. We will say honestly what fits, and it is usually wiser 
 ## Where to go next
 
 - See the full service: [Branding](/services/branding)
-- See the solution for growing companies: [Branding and identity](/solutions/branding-and-identity)
+- See what a full project covers: [Branding](/capabilities/branding)
 - See the case study: [Kōr Klub](/clients/k-rklub/korklub)

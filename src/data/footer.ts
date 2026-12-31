@@ -14,6 +14,8 @@ export interface FooterLink {
 
 export interface FooterColumn {
   title: string;
+  /** Listing page the column title links to. */
+  href?: string;
   links: FooterLink[];
   /** Lay the links out in two vertical columns, first half on the left. */
   split?: boolean;
@@ -57,14 +59,6 @@ const FOOTER_HREFS: Record<string, string> = {
   "Print Design": "/services/print-design",
   Campaigns: "/services/campaigns",
 
-  // Solutions
-  "B2B Branding": "/solutions/b2b-branding",
-  "Brand Strategy": "/solutions/brand-strategy",
-  Rebrand: "/solutions/rebrand",
-  Naming: "/solutions/naming",
-  Positioning: "/solutions/positioning",
-  "Visual Identity": "/solutions/visual-identity",
-
   // Work
   "B2B Website Design": "/work/b2b-website-design",
   "Website Projects": "/work/website-projects",
@@ -100,10 +94,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     // Same six as the homepage service cards.
     title: "Services",
+    href: "/services",
     links: services.map(({ name, href }) => ({ label: name, href })),
   },
   {
     title: "Capabilities",
+    href: "/capabilities",
     split: true,
     links: capabilities
       .slice(0, FOOTER_CAPABILITY_COUNT)
@@ -111,6 +107,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     title: "Industries",
+    href: "/industries",
     links: [
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "D2C and Consumer Brands", href: "/industries/d2c-consumer-brands" },

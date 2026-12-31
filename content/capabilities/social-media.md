@@ -83,5 +83,5 @@ We look at saves, shares, profile visits and the messages you get, and we check 
 ## Where to go next
 
 - See how we plan a page from scratch in our [social media strategy service](/services/social-media-strategy).
-- If you want a plan your own team can run, read about our [social media content plan](/solutions/social-media-strategy).
+- If you want a plan your own team can run, read about [content creation](/capabilities/content-creation).
 - See the brand behind the posts in the [OwlMinds project](/clients/owlminds/owlminds).

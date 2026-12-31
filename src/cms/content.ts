@@ -1557,7 +1557,6 @@ function resolveFooterLinks(
 
     const industrySlug = cleanSlugPart(linkedIndustry?.slug);
     const serviceSlug = cleanSlugPart(linkedService?.slug);
-    const solutionSlug = cleanSlugPart(linkedSolution?.slug);
     const workSlug = cleanSlugPart(linkedWork?.slug);
 
     const defaultLabel =
@@ -1579,15 +1578,11 @@ function resolveFooterLinks(
           ? `/services/${serviceSlug}`
           : columnKey === "services"
             ? `/services/${fallbackSlug}`
-            : solutionSlug
-              ? `/solutions/${solutionSlug}`
-              : columnKey === "solutions"
-                ? `/solutions/${fallbackSlug}`
-                : workSlug
-                  ? `/work/${workSlug}`
-                  : columnKey === "work"
-                    ? `/work/${fallbackSlug}`
-                    : "";
+            : workSlug
+              ? `/work/${workSlug}`
+              : columnKey === "work"
+                ? `/work/${fallbackSlug}`
+                : "";
 
     const validHref = (h?: string | null) => (h && h.trim() && h.trim() !== "#" ? h.trim() : null);
     const href = validHref(row?.href) || validHref(defaultHref) || footerLinkHref(label);
@@ -1632,7 +1627,7 @@ const fetchFooter = cmsCache(
     }
   },
   // Bumped when the column layout changed, so a deploy never serves the old cached columns.
-  ["site-footer-v2"],
+  ["site-footer-v3"],
   [CMS_CACHE_TAGS.footer],
 );
 

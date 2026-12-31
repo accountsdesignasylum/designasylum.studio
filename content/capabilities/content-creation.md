@@ -79,5 +79,5 @@ Yes, and we like to begin there. One good photo day can feed two months of conte
 ## Where to go next
 
 - See our [social media service](/services/social-media-strategy).
-- Read more about [social media strategy](/solutions/social-media-strategy).
+- Read more about [social media](/capabilities/social-media).
 - See more of our [work](/work).

@@ -75,5 +75,5 @@ Yes, and people do it. It works best when you change it together with something 
 ## Where to go next
 
 - See what happens after the name in our [branding service](/services/branding).
-- Read about [branding and identity](/solutions/branding-and-identity) for growing companies.
+- Read about [branding](/capabilities/branding) for growing companies.
 - See more of our [work](/work).

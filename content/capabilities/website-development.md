@@ -85,5 +85,5 @@ Yes. There is a support period for bugs, and after that we can agree on a plan f
 ## Where to go next
 
 - See everything we build in our [development service](/services/development).
-- If you are planning a product, read about [web and mobile apps](/solutions/web-and-mobile-apps).
-- If you want to put AI into your daily work, read about [AI integration](/solutions/ai-integration-and-adoption).
+- If you are planning a product for phones, read about the [mobile app](/capabilities/mobile-app).
+- If you want to sell online, read about the [e-commerce website](/capabilities/e-commerce-website).

@@ -47,7 +47,10 @@ export const SolutionPages: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "updatedAt"],
-    description: "Solution blueprint pages accessible at /solutions/[slug].",
+    // Solutions became Capabilities (Dec 2026) and nothing is served under
+    // /solutions. The collection stays so the database tables are kept.
+    hidden: true,
+    description: "No longer shown on the site.",
   },
   access: { read: () => true },
   defaultPopulate: {
