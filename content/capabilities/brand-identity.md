@@ -79,5 +79,5 @@ That is the whole point of it. You get open files, templates and a guideline, an
 ## Where to go next
 
 - See our [branding service](/services/branding) from the first interview to the launch.
-- Read about [branding and identity](/solutions/branding-and-identity) for growing companies.
+- Read about [branding](/capabilities/branding) for growing companies.
 - Read the [complete brand design guide](/blogs/the-complete-brand-design-guide-from-logo-creation-to-visual-identity).

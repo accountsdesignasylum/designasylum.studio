@@ -100,9 +100,6 @@ export function revalidateForCollection(collectionSlug: string, docSlug?: string
       case "solution-pages":
         invalidateTag(CMS_CACHE_TAGS.solutions);
         invalidateTag(CMS_CACHE_TAGS.footer);
-        if (cleanSlug) {
-          revalidatePath(`/solutions/${cleanSlug}`);
-        }
         break;
 
       case "work-service-pages":

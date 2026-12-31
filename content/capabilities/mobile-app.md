@@ -82,6 +82,6 @@ Yes. The app is published from your own store account, and the code belongs to y
 
 ## Where to go next
 
-- Read more about how we make [web and mobile apps](/solutions/web-and-mobile-apps).
+- Read more about how we build web and mobile apps in our [development service](/services/development).
 - See our [UI/UX design service](/services/ui-ux-design).
 - Read how AI can make an app [feel personal](/blogs/hyper-personalization-with-ai-redefining-user-experiences).

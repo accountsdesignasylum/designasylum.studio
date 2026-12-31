@@ -79,5 +79,5 @@ Often. Your team knows the business and ours brings the design, and we agree on 
 ## Where to go next
 
 - See the full service: [UI/UX design](/services/ui-ux-design)
-- For apps and portals: [Web and mobile apps](/solutions/web-and-mobile-apps)
-- For products with AI inside: [AI integration and adoption](/solutions/ai-integration-and-adoption)
+- For apps and portals: [Development](/services/development)
+- For a product people use on their phone: [Mobile app](/capabilities/mobile-app)

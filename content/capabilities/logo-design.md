@@ -99,5 +99,5 @@ Your logo is the mark people recognise. Branding is everything that decides what
 ## Where to go next
 
 - See everything that comes with the logo on our [branding service](/services/branding) page.
-- Read how the logo fits with colour, type and guidelines in [branding and identity](/solutions/branding-and-identity).
+- Read how the logo fits with colour, type and guidelines in [branding](/capabilities/branding).
 - Find out [why we draw the logo in step 5](/blogs/the-complete-brand-design-guide-from-logo-creation-to-visual-identity) in Ankit’s guide.

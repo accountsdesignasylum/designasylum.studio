@@ -10,18 +10,17 @@ export interface Capability {
   href: string | null;
 }
 
-const BRANDING = "/solutions/branding-and-identity";
+const BRANDING = "/services/branding";
 const WEB_DEVELOPMENT = "/services/development";
-const WEB_AND_APPS = "/solutions/web-and-mobile-apps";
 const UI_UX = "/services/ui-ux-design";
-const MARKETING = "/solutions/performance-marketing";
-const SOCIAL = "/solutions/social-media-strategy";
+const MARKETING = "/services/performance-marketing";
+const SOCIAL = "/services/social-media-strategy";
 
 const ranked: Capability[] = [
   { name: "Logo design", href: BRANDING },
   { name: "Packaging design", href: BRANDING },
   { name: "Branding", href: BRANDING },
-  { name: "Website", href: WEB_AND_APPS },
+  { name: "Website", href: WEB_DEVELOPMENT },
   { name: "Marketing", href: MARKETING },
   { name: "Social media", href: SOCIAL },
   { name: "UI/UX design", href: UI_UX },

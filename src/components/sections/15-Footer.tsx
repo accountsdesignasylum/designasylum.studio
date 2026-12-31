@@ -49,7 +49,13 @@ function FooterLinkColumn({ col }: { col: FooterColumn }) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <h3 className="font-satoshi text-[14px] leading-[15px] font-bold tracking-[-0.4px] text-black uppercase">
-        {col.title}
+        {col.href ? (
+          <a href={col.href} className="transition-opacity hover:opacity-70">
+            {col.title}
+          </a>
+        ) : (
+          col.title
+        )}
       </h3>
       {col.split ? (
         <div className="flex gap-x-6">

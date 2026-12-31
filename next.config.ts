@@ -84,6 +84,24 @@ const nextConfig: NextConfig = {
         destination: "/blogs/ux-design-trends-2027",
         permanent: true,
       },
+      // Solutions became Capabilities. Old addresses go to the closest page.
+      ...Object.entries({
+        "branding-and-identity": "/services/branding",
+        "web-and-mobile-apps": "/services/development",
+        "ai-integration-and-adoption": "/services/development",
+        "cloud-enterprise-software": "/services/development",
+        "performance-marketing": "/services/performance-marketing",
+        "social-media-strategy": "/services/social-media-strategy",
+      }).map(([slug, destination]) => ({
+        source: `/solutions/${slug}`,
+        destination,
+        permanent: true,
+      })),
+      {
+        source: "/solutions/:path*",
+        destination: "/capabilities",
+        permanent: true,
+      },
     ];
   },
   experimental: {
