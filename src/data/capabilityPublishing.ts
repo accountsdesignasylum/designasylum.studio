@@ -7,6 +7,7 @@
 export const liveCapabilities: string[] = [
   'logo-design', // 30 Dec 2026
   'packaging-design', // 30 Dec 2026
+  'branding', // 1 Jan 2027
 ];
 
 /** Safe in client components: it only reads the list above. */

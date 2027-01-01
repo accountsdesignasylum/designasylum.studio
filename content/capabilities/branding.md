@@ -1,91 +1,94 @@
 ---
-title: What Branding Includes, Step by Step | Design Asylum
-description: Branding services from the first customer interview to the final guidelines. See how we branded House of Believe, Kōr Klub, PrepMonkey and BacAlt.
+title: Do You Need Branding or Just a Logo? | Design Asylum
+description: A logo is one part of branding. See what the rest includes, who we interview first, and how we did it for DirectMeds, Zero Nonsense and Kōr Klub.
 ---
 
-# Branding, from the first interview to the last guideline
+# Do you need branding, or just a logo?
 
-Branding is everything that helps a person recognise you, understand you and pick you over somebody else. Your name is part of it, and so is your logo, your pack, your website and the way you answer a customer on WhatsApp. We are a branding agency in Pune, and we do the whole job with one team, so all of these parts say the same thing.
+You need branding if a customer can’t tell why you exist when your competitors are already there. A logo helps people recognise you. Branding is the reason they pick you, and it has to show up everywhere they meet you, from your pack and your website to your listing on a quick commerce app. If your reason is already clear and only the mark is weak, start with logo design.
 
-## How a branding project works with us
+This page comes from an interview with Ankush Misra, co-founder of Design Asylum Studio, on 31 December 2026.
 
-### 1. We begin by listening
+## Why brands start to look the same
 
-We call this deep discovery. We talk to the people who run your company, then we talk to your customers, and we send a survey to reach more of them. This matters because the two groups often see your brand differently, and you want to know that before you pay for a logo.
+Most people who write to us ask for a logo and brand guidelines, and by guidelines they mostly mean colours and typography. Those things can make a brand look good, but they can’t explain why it should exist.
 
-For Kōr Klub, a Pilates and Barre studio, we interviewed the three founders and also six people who could become members. Then we put both sets of answers next to each other. Some people told us that Pilates was a gentle workout and most of them had never heard of Barre, so we knew that the brand had to teach before it could sell.
+As [Ankush Misra](/team/ankush-misra) puts it: “All the brands start to look the same if you don’t have a brand differentiator.”
 
-### 2. We choose four goals with you
+So in most cases, two other jobs come first. Brand strategy answers one question: why do we exist, when there are so many competitors in this space already? Brand communication then writes down how to say that answer, so it looks and sounds similar on your brochure, your packaging, your website, your social media and your ads.
 
-We use something called the Pull Method, and it starts with four KPIs. A KPI is a number or a sign that tells you if something is working. For a brand, one goal could be that people recognise your pack quickly, and another could be that they understand what you sell in a few seconds.
-
-We write the four goals down in discovery and then we carry them everywhere. Your home page has to meet them, and so does your product page, your pack, your sales deck and your ads.
-
-### 3. We write the strategy in plain words
-
-Brand strategy is a short set of decisions about who you are for, what you promise and how you sound. For House of Believe, a clothing brand in Delhi NCR, the promise became “Wear what works.” We also described the brand as a person who is calm and always prepared, because that makes it easy to tell if a sentence or a photo belongs to the brand.
-
-### 4. We design the identity
-
-The identity is what people see: the logo, the colours, the letters and the pictures. We show you more than one direction, and you get two rounds of changes at each stage. For BacAlt, which makes ingredients from bacteria, the mark joins the letters b and a with a molecule, so the science is inside the logo.
-
-### 5. We put it on real things
-
-A brand on a white slide always looks nice. So we test it on the things you will really use, such as a shirt tag, a pack, an Instagram post or a standee outside a shop. If your project has a website, that team starts designing while the branding is still going on, so nobody waits for anybody.
-
-### 6. We hand over guidelines that a junior can use
-
-Brand guidelines are the rule book. Ours are detailed enough that a new designer on your team can open them on Monday and make a correct post by the evening, because every rule comes with an example.
-
-## Brands we have built
-
-**[House of Believe](/clients/house-of-believe/hob)** sells everyday clothes. We did the strategy, the voice, the identity and the newspaper ads, and then we ran its social media. Every tag and every ad comes from the same idea of clothes that work all day.
-
-**[Kōr Klub](/clients/k-rklub/korklub)** is a Pilates and Barre studio. We named it after the centre of the body, and the letters in the logo are shaped like muscles that stretch and hold.
-
-**[PrepMonkey](https://prepmonkey.com)** helps students prepare for the UPSC exam. We gave it a name, a monk who is also a monkey, and a voice that motivates students without scaring them. We also designed the website and the app.
-
-**[BacAlt](/clients/bacalt/bacalt)** sells to scientists and also to people who are not scientists. We wrote a small dictionary for the team, so “gamma-PGA” becomes “moisture magnet” when they talk to a normal person.
-
-**BSG Daily Essentials** belongs to a family that has built factory machines for more than 30 years. Now the family makes flour as well, so we gave the new company its own strategy, logo, packs and website.
-
-**[OwlMinds](/clients/owlminds/owlminds)** teaches children from 5 to 16. We put an owl inside the name and used bright colours for the children, and we kept the brochure clear for the parents who read it.
-
-## What you get
+## What branding includes
 
 - Interviews and a customer survey, with a report of what we heard
-- Your four goals
-- Brand strategy, including your promise and your voice
+- Your brand strategy and how to communicate it, including your voice
 - A name, if you need one
-- Logo, colours, fonts and picture style
-- The designs you need first, such as packs, cards, decks and social posts
+- Your logo, colours, fonts and picture style
+- The designs you need first, such as packs, brochures, sales decks and social posts
 - Brand guidelines and all the working files
 
-## Try this before you call anybody
+## Who we talk to before we design
 
-Write this line and finish it: “People choose us over the others because...” Now take out your name and put in the name of your closest competitor. If the line is still true, you have found the first problem that branding has to solve.
+In our experience, most branding agencies only interview people inside the company, maybe the founder and a few more. That gives them one or two views of what the brand should be.
+
+We interview the key people in your company too, because they know what the brand wants to be. Then we talk to potential customers or run a survey, because that tells us what the market is looking for. Sometimes we run the survey through Meta ads without showing the brand’s name.
+
+We also talk to the founder’s friends, family and team, who are the most involved people after the founder.
+
+Ankush explains why: “A founder may hide some pain points, or things that aren’t going well with the brand. Friends and family happen to say that out loud.”
+
+For [Kōr Klub](/clients/k-rklub/korklub), a Pilates and Barre studio, we interviewed the three founders and six people who could become members. Some of those six thought Pilates was a gentle workout, and most had never heard of Barre. So the first job of the brand was to explain what both of them are.
+
+Some founders would like to skip all this and go straight to the logo. When that happens, we show them the research and what their customers are looking for. We also show them similar brands we’ve worked with, and others that have done well with the same approach.
+
+## Where you sell decides how you should look
+
+[Zero Nonsense](https://zerononsense.in), a nutrition brand from Saanso Nutri Sciences in Hyderabad, came to us for packaging and brand guidelines. Before we could design a pack, we had to know where a customer would find it.
+
+On the shelf of a medical store, a pack should look like something a doctor prescribed, or could prescribe. People who buy online want a brand that looks up to date, speaks honestly about its claims and tells its story. We interviewed the stakeholders, looked for the gap in the market and told the team that their products would suit online selling, because the brand can show the proof behind its claims. That’s why the overall design leans towards online shoppers and away from the pharmacy look.
+
+## How people should feel when they find you
+
+[DirectMeds](/clients/direct-meds/directmeds) is an online clinic in Australia. People come to it about hair loss, acne and erectile dysfunction, and those aren’t easy conversations to start. The brand used to look very clinical.
+
+We designed a calm identity that’s closer to a magazine than to a medical form. We wanted it to feel like something that can talk to you, so a patient would hesitate less before reaching out to a doctor. What we’ve seen since then is that people reach out because DirectMeds seems more accessible, and because they feel the brand cares about them.
+
+## What customers teach you after the launch
+
+Research before a launch won’t catch everything. One consumer brand we’ve worked with had a clear strategy at the start, and it was to offer no discounts at all.
+
+Then the website went live and we started running the ads. We could see that shoppers were looking for discounts, because a discount made them feel they were getting something more valuable for less money. The brand started to offer some, and sales went up.
+
+## How we check that the branding worked
+
+We measure it with the Pull Method, which is our own way of working. After the interviews we agree on four KPIs with you, and a KPI is a number you decide to keep watching. For branding, they are:
+
+- **Recognition:** do people know it’s you before they read your name?
+- **Consistency:** do your pack, your website and your ads look and sound like one company?
+- **Consideration:** when people are ready to buy, are you one of the brands they think about?
+- **Preference:** when you’re next to a competitor, do they choose you?
+
+We note where you are today and set a goal for each one. Then we decide which places have to move it, such as a social post, your website, a store, your packaging or your sales deck, and we track it there.
+
+## Four words to know before you call an agency
+
+Do a little research before you call any agency, and that includes us. These four words are a good start:
+
+- **Branding** is the reason people pick you, and every place where they see that reason.
+- **A logo** is the mark people recognise.
+- **A colour palette** is the set of colours your brand uses every time.
+- **Brand strategy** is the decision about why you exist and who you are for.
+
+Next, write down what you need, and find out what makes each agency different from the others. Your requirements will tell you which one to choose. Our [branding service page](/services/branding) can help you work out which part to start with.
 
 ## Questions people ask us about branding
 
-### What is the difference between branding and a logo?
+### Can one team do our branding and our website?
 
-A logo is one mark. Branding is the reason behind the mark, plus everything else that carries it. If you only need the mark, start with [our logo design page](/capabilities/logo-design).
-
-### How long does branding take?
-
-It depends on how many things you need, because a logo and guidelines take less time than a full range of packs and a website. You get a plan with dates before we begin.
+Yes, and we like it that way. Both teams do the discovery together, so one interview covers the brand and the website, and we don’t have to book you or your team for a second call.
 
 ### Do you work with new brands or old ones?
 
-We work with both. [A new brand](/capabilities/brand-building) needs a reason to exist, and [an old brand](/capabilities/rebranding) needs us to find out what people already love so that we don’t throw it away.
-
-### Can one team do our branding and our website?
-
-Yes, and we like it that way. Both teams do the discovery together. One interview covers the brand and the website, so we don’t have to book you or your team for a second call.
-
-### Do you only work with companies in Pune?
-
-No. We are based in Pune, and we have branded companies across India and also in Australia and the United States.
+We work with both. [A new brand](/capabilities/brand-building) needs a reason to exist. [An old brand](/capabilities/rebranding) needs us to find out what people already love about it, so we don’t throw that away.
 
 ### What happens after the branding is finished?
 
@@ -93,6 +96,6 @@ Your own team can take over with the guidelines, or we can continue with your so
 
 ## Where to go next
 
-- Read what is included in our [branding service](/services/branding).
-- See the [House of Believe case study](/clients/house-of-believe/hob).
+- See how one of these projects came together in the [DirectMeds case study](/clients/direct-meds/directmeds).
 - Learn the steps yourself in our [guide to brand design](/blogs/the-complete-brand-design-guide-from-logo-creation-to-visual-identity).
+- If you only need the mark, start with [our logo design page](/capabilities/logo-design).
