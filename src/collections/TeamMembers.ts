@@ -60,6 +60,7 @@ export const TeamMembers: CollectionConfig = {
     role: true,
     photoOne: true,
     photoTwo: true,
+    faceImage: true,
   },
   hooks: {
     beforeValidate: [ensureSlug],
@@ -96,6 +97,11 @@ export const TeamMembers: CollectionConfig = {
           label: "Hero",
           fields: [
             { name: "breadcrumbCurrent", label: "Breadcrumb", type: "text" },
+            photo(
+              "faceImage",
+              "Face photo",
+              "Square close-up of the face, for the small round picture on case studies. Leave empty to use Photo 1.",
+            ),
             photo("photoOne", "Photo 1", "Front card. Leave empty to keep the grey placeholder."),
             photo("photoTwo", "Photo 2", "Middle card. Leave empty to keep the grey placeholder."),
             photo("photoThree", "Photo 3", "Back card. Leave empty to keep the grey placeholder."),
@@ -138,8 +144,27 @@ export const TeamMembers: CollectionConfig = {
             { name: "projectsAccent", label: "Italic word", type: "text" },
             { name: "projectsAfter", label: "Heading ending", type: "text" },
             {
+              name: "caseStudies",
+              label: "Case studies",
+              type: "join",
+              collection: "case-studies",
+              on: "team",
+              defaultLimit: 0,
+              admin: {
+                allowCreate: false,
+                defaultColumns: ["adminTitle", "updatedAt"],
+                description:
+                  "These show on the profile automatically. To add or remove one, open the case study and edit its Project team tab.",
+              },
+            },
+            {
               name: "projects",
+              label: "Other projects",
               type: "array",
+              admin: {
+                description:
+                  "Only for work that has no case study on the site. These show after the case studies above.",
+              },
               fields: [
                 photo("image", "Image", "Leave empty to keep the designed photo."),
                 { name: "name", type: "text", required: true },

@@ -41,6 +41,8 @@ export function revalidateForCollection(collectionSlug: string, docSlug?: string
         revalidatePath("/");
         revalidatePath("/work");
         revalidatePath("/clients");
+        // Profiles list the case studies each person worked on.
+        revalidatePath("/(frontend)/team/[slug]", "page");
         if (cleanSlug) {
           revalidatePath(`/clients/${cleanSlug}`);
           revalidatePath(`/work/${cleanSlug}`);
@@ -60,6 +62,8 @@ export function revalidateForCollection(collectionSlug: string, docSlug?: string
         invalidateTag(CMS_CACHE_TAGS.studio);
         revalidatePath("/team");
         revalidatePath("/studio");
+        // Case studies show the name, role and face of everyone on the project.
+        revalidatePath("/(frontend)/clients/[slug]/[study]", "page");
         if (cleanSlug) {
           revalidatePath(`/team/${cleanSlug}`);
         }
@@ -148,6 +152,8 @@ export function revalidateForGlobal(globalSlug: string) {
       case "work-page":
         invalidateTag(CMS_CACHE_TAGS.work);
         revalidatePath("/work");
+        // Profile cards reuse the Work page's order, picture and service line.
+        revalidatePath("/(frontend)/team/[slug]", "page");
         break;
       case "clients-index":
         invalidateTag(CMS_CACHE_TAGS.clients);

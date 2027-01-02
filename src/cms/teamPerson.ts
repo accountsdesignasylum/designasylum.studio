@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { getPayloadClient } from "@/cms/getPayload";
 import { storedImage } from "@/cms/storedImage";
+import { profileProjects } from "@/cms/profileProjects";
 import {
   teamPerson,
   teamPersonBlogs,
@@ -169,6 +170,7 @@ function chips(
 }
 
 type RawPersonDoc = {
+  id?: number | string;
   metaTitle?: string | null;
   metaDescription?: string | null;
   ogImage?: unknown;
@@ -295,7 +297,7 @@ export const getTeamPersonBySlug = cache(
     if (payload) {
       try {
         const res = (await payload.find({
-          collection: "team-members" as "users",
+          collection: "team-members",
           where: {
             or: [
               { slug: { equals: cleanSlug } },
@@ -306,10 +308,15 @@ export const getTeamPersonBySlug = cache(
           },
           limit: 1,
           depth: 1,
+          joins: false,
         })) as unknown as { docs: RawPersonDoc[] };
 
         if (res.docs && res.docs.length > 0 && res.docs[0]) {
-          return parseTeamPersonDoc(res.docs[0], contentForSlug(cleanSlug));
+          const person = parseTeamPersonDoc(res.docs[0], contentForSlug(cleanSlug));
+          return {
+            ...person,
+            projects: await profileProjects(payload, res.docs[0].id, person.projects),
+          };
         }
       } catch (error) {
         console.warn("[cms] team-members collection query error:", error);

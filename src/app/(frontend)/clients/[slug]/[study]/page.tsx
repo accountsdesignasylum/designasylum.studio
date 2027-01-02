@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { NavBar } from "@/components/layout/NavBar";
 import { CaseStudyHero } from "@/components/clients/07-CaseStudyHero";
 import { CaseStudyDetails } from "@/components/clients/08-CaseStudyDetails";
+import { CaseStudyProjectTeam } from "@/components/clients/12-CaseStudyProjectTeam";
 import { CaseStudyGallery } from "@/components/clients/09-CaseStudyGallery";
 import { CaseStudyViewAllClients } from "@/components/clients/10-CaseStudyViewAllClients";
 import { ClientHubStartProject } from "@/components/clients/06-ClientHubStartProject";
@@ -52,6 +53,7 @@ export default async function CaseStudyRoutePage({ params }: Props) {
       <main data-nav="light" className="bg-white pt-28">
         <CaseStudyHero clientSlug={slug} studySlug={study} />
         <CaseStudyDetails clientSlug={slug} studySlug={study} />
+        <CaseStudyProjectTeam clientSlug={slug} studySlug={study} />
         <CaseStudyGallery clientSlug={slug} studySlug={study} />
         <CaseStudyViewAllClients clientSlug={slug} studySlug={study} />
         <ClientHubStartProject align="start" />

@@ -92,7 +92,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'team-members': {
+      caseStudies: 'case-studies';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -797,6 +801,14 @@ export interface CaseStudy {
     href: string;
   };
   /**
+   * Pick everyone who worked on this project, in the order you want them shown. They appear as chips under the details on the case study, and the project appears on each person's profile. Leave empty to hide the section.
+   */
+  team?: (number | TeamMember)[] | null;
+  /**
+   * Optional. Leave empty to use this project's picture from the Work page, or the case study's top picture if it isn't listed there.
+   */
+  cardImage?: (number | null) | Media;
+  /**
    * Page title for search engines and social shares (50–60 characters recommended). If left empty, falls back to the page headline.
    */
   metaTitle?: string | null;
@@ -833,6 +845,10 @@ export interface TeamMember {
    */
   role?: string | null;
   breadcrumbCurrent?: string | null;
+  /**
+   * Square close-up of the face, for the small round picture on case studies. Leave empty to use Photo 1.
+   */
+  faceImage?: (number | null) | Media;
   /**
    * Front card. Leave empty to keep the grey placeholder.
    */
@@ -879,6 +895,17 @@ export interface TeamMember {
   projectsBefore?: string | null;
   projectsAccent?: string | null;
   projectsAfter?: string | null;
+  /**
+   * These show on the profile automatically. To add or remove one, open the case study and edit its Project team tab.
+   */
+  caseStudies?: {
+    docs?: (number | CaseStudy)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Only for work that has no case study on the site. These show after the case studies above.
+   */
   projects?:
     | {
         /**
@@ -1802,7 +1829,7 @@ export interface ServicePage {
   createdAt: string;
 }
 /**
- * Solution blueprint pages accessible at /solutions/[slug].
+ * No longer shown on the site.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "solution-pages".
@@ -3109,6 +3136,8 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         label?: T;
         href?: T;
       };
+  team?: T;
+  cardImage?: T;
   metaTitle?: T;
   metaDescription?: T;
   ogImage?: T;
@@ -3125,6 +3154,7 @@ export interface TeamMembersSelect<T extends boolean = true> {
   slug?: T;
   role?: T;
   breadcrumbCurrent?: T;
+  faceImage?: T;
   photoOne?: T;
   photoTwo?: T;
   photoThree?: T;
@@ -3156,6 +3186,7 @@ export interface TeamMembersSelect<T extends boolean = true> {
   projectsBefore?: T;
   projectsAccent?: T;
   projectsAfter?: T;
+  caseStudies?: T;
   projects?:
     | T
     | {
@@ -4076,7 +4107,7 @@ export interface SiteFooter {
       }[]
     | null;
   /**
-   * Links under Company.
+   * Links under Studio (first links).
    */
   company?:
     | {
@@ -4149,7 +4180,7 @@ export interface SiteFooter {
       }[]
     | null;
   /**
-   * Links under Studio.
+   * Links under Studio (remaining links).
    */
   studio?:
     | {
