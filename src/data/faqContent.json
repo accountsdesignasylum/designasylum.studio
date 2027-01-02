@@ -1514,7 +1514,7 @@
         "content": [
           {
             "kind": "text",
-            "text": "It doesn’t know your customers, so it writes what every other website says. Ask for a page about an accounting firm and you will get “trusted partner” in the first line. When we interviewed the founder of Precision Point, an accounting firm in Malta, we found out that they had been an auditor, had managed a bar and had built a small hotel. They started the firm because they wanted the workplace that they had never found. No tool could have guessed that, because it wasn’t written anywhere."
+            "text": "It doesn’t know your customers, so it writes what every other website says. Ask for a page about an accounting firm and you will get “trusted partner” in the first line. Before we wrote the website of Precision Point, an accounting firm in Malta, we interviewed the founder and read the websites of the firms it competes with. None of the ones we compared closely said who they were for. An AI tool repeats what is already there, so it would have left the same gap."
           }
         ]
       },
