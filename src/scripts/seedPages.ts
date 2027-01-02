@@ -2,8 +2,6 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { blogCategories, blogPosts, featuredPosts, type BlogPost } from "../data/blogIndexPage";
 import { contactOffices } from "../data/contactPage";
-import { faqCategories, faqEntries } from "../data/faqPage";
-import { faqDetails } from "../data/faqDetailPage";
 
 function seedPost(post: BlogPost) {
   return {
@@ -18,7 +16,6 @@ function seedPost(post: BlogPost) {
 
 async function seedPages() {
   const payload = await getPayload({ config });
-  const detail = faqDetails["defense-tech"];
 
   await payload.updateGlobal({
     slug: "blog-index" as "site-footer",
@@ -63,42 +60,7 @@ async function seedPages() {
     },
   } as Parameters<typeof payload.updateGlobal>[0]);
 
-  await payload.updateGlobal({
-    slug: "faq-page" as "site-footer",
-    data: {
-      titleBefore: "Frequently ",
-      titleAccent: "Asked",
-      titleAfter: " questions!",
-      categories: faqCategories.map((category) => ({
-        categoryId: category.id,
-        label: category.label,
-      })),
-      entries: faqEntries.map((entry) => ({
-        entryId: entry.id,
-        question: entry.question,
-        category: entry.category,
-        ...(entry.answer ? { answer: entry.answer } : {}),
-        ...(entry.detailSlug ? { detailSlug: entry.detailSlug } : {}),
-      })),
-    },
-  } as Parameters<typeof payload.updateGlobal>[0]);
-
-  await payload.updateGlobal({
-    slug: "faq-detail" as "site-footer",
-    data: {
-      slug: detail.slug,
-      breadcrumbCurrent: "Sevenloop Brand Website Redesign",
-      question: detail.question,
-      lead: detail.lead,
-      sections: detail.sections.map((section) => ({
-        anchor: section.id,
-        title: section.title,
-        body: section.body,
-      })),
-    },
-  } as Parameters<typeof payload.updateGlobal>[0]);
-
-  payload.logger.info("Blog, blog detail, contact, FAQ, and FAQ detail CMS prefilled.");
+  payload.logger.info("Blog, blog detail, and contact CMS prefilled.");
   process.exit(0);
 }
 

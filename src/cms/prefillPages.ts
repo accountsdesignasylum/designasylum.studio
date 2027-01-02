@@ -3,8 +3,6 @@ import type { Payload } from "payload";
 
 import { readFingerprint, writeFingerprint, type QueryClient } from "@/cms/kvFingerprint";
 import { pageEntries } from "./pageEntries";
-import { faqDetails } from "../data/faqDetailPage";
-import { faqEntries } from "../data/faqPage";
 import {
   ahmedabadBreadcrumbCurrent,
   ahmedabadCallout,
@@ -99,84 +97,7 @@ async function prefillCollections(payload: Payload): Promise<void> {
   try {
     collectionsPrefilled = true;
 
-    // 1. Prefill FAQ Details collection
-    try {
-      const existingFaqs = await payload.find({
-        collection: "faq-details",
-        limit: 100,
-        depth: 0,
-        overrideAccess: true,
-      });
-      const existingSlugs = new Set(
-        existingFaqs.docs.map((doc) => String(doc.slug || "").trim().toLowerCase()),
-      );
-
-      // Defense-tech detail
-      const defense = faqDetails["defense-tech"];
-      if (defense && !existingSlugs.has("defense-tech")) {
-        await payload.create({
-          collection: "faq-details",
-          data: {
-            slug: "defense-tech",
-            question: defense.question,
-            lead: defense.lead,
-            breadcrumbCurrent: "Defense-Tech Branding",
-            sections: defense.sections.map((s) => ({
-              anchor: s.id,
-              title: s.title,
-              body: s.body,
-            })),
-          },
-          overrideAccess: true,
-        });
-        existingSlugs.add("defense-tech");
-        payload.logger.info({ msg: "Prefilled FAQ Detail: defense-tech" });
-      }
-
-      // Prefill remaining faqEntries
-      for (const item of faqEntries) {
-        const slug = (item.detailSlug || item.id).trim().toLowerCase();
-        if (!slug || existingSlugs.has(slug)) continue;
-
-        await payload.create({
-          collection: "faq-details",
-          data: {
-            slug,
-            question: item.question,
-            lead: item.answer || item.question,
-            breadcrumbCurrent: item.question,
-            sections: [
-              {
-                anchor: "strategic-overview",
-                title: "Strategic Overview",
-                body:
-                  item.answer ||
-                  "Developing a rigorous brand framework requires direct alignment with market expectations and commercial objectives.",
-              },
-              {
-                anchor: "messaging-positioning",
-                title: "Messaging & Positioning",
-                body:
-                  "Clear differentiation stems from translating complex technical value into unambiguous commercial incentives for enterprise decision-makers.",
-              },
-              {
-                anchor: "execution-impact",
-                title: "Execution & Commercial Impact",
-                body:
-                  "A disciplined identity system accelerates sales velocity, elevates market perception, and establishes lasting authority across competitive sectors.",
-              },
-            ],
-          },
-          overrideAccess: true,
-        });
-        existingSlugs.add(slug);
-      }
-    } catch (err) {
-      allSucceeded = false;
-      payload.logger.warn({ err, msg: "Skipped prefilling faq-details collection." });
-    }
-
-    // 2. Prefill Location Pages collection
+    // 1. Prefill Location Pages collection
     try {
       const existingLocations = await payload.find({
         collection: "location-pages",
@@ -248,7 +169,7 @@ async function prefillCollections(payload: Payload): Promise<void> {
       payload.logger.warn({ err, msg: "Skipped prefilling location-pages collection." });
     }
 
-    // 4. Prefill Industry Pages collection
+    // 3. Prefill Industry Pages collection
     try {
       const existingIndustry = await payload.find({
         collection: "industry-pages",
@@ -323,7 +244,7 @@ async function prefillCollections(payload: Payload): Promise<void> {
       payload.logger.warn({ err, msg: "Skipped prefilling industry-pages collection." });
     }
 
-    // 5. Prefill Service Pages collection
+    // 4. Prefill Service Pages collection
     try {
       const existingService = await payload.find({
         collection: "service-pages",

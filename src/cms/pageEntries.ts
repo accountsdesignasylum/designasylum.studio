@@ -1,6 +1,4 @@
 import { blogCategories, blogPosts, featuredPosts, type BlogPost } from "../data/blogIndexPage";
-import { faqCategories, faqEntries } from "../data/faqPage";
-import { faqDetails } from "../data/faqDetailPage";
 import { FOOTER_COLUMNS } from "../data/footer";
 import { clientCards, clientsHeading } from "../data/clientsIndexPage";
 import {
@@ -47,8 +45,6 @@ function seedPost(post: BlogPost) {
 
 /** Copy already shown on the public pages. Photos and some URLs stay empty. */
 export function pageEntries(): PageEntry[] {
-  const detail = faqDetails["defense-tech"];
-
   return [
     {
       slug: "site-footer",
@@ -83,39 +79,6 @@ export function pageEntries(): PageEntry[] {
         listingAfter: "?",
         categories: blogCategories.map((label) => ({ label })),
         posts: blogPosts.map(seedPost),
-      },
-    },
-    {
-      slug: "faq-page",
-      data: {
-        titleBefore: "Frequently ",
-        titleAccent: "Asked",
-        titleAfter: " questions!",
-        categories: faqCategories.map((category) => ({
-          categoryId: category.id,
-          label: category.label,
-        })),
-        entries: faqEntries.map((entry) => ({
-          entryId: entry.id,
-          question: entry.question,
-          category: entry.category,
-          ...(entry.answer ? { answer: entry.answer } : {}),
-          ...(entry.detailSlug ? { detailSlug: entry.detailSlug } : {}),
-        })),
-      },
-    },
-    {
-      slug: "faq-detail",
-      data: {
-        slug: detail.slug,
-        breadcrumbCurrent: "Defense-Tech Branding",
-        question: detail.question,
-        lead: detail.lead,
-        sections: detail.sections.map((section) => ({
-          anchor: section.id,
-          title: section.title,
-          body: section.body,
-        })),
       },
     },
     {

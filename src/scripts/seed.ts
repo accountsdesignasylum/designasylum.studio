@@ -42,8 +42,6 @@ import {
   sevenloopCaseStudyGallery,
   sevenloopCaseStudyViewAllClients,
 } from "../data/caseStudyPage";
-import { faqDetails } from "../data/faqDetailPage";
-import { faqEntries } from "../data/faqPage";
 import {
   ahmedabadBreadcrumbCurrent,
   ahmedabadCallout,
@@ -463,75 +461,6 @@ async function seed() {
       },
     },
   });
-
-  // Seed FAQ Details collection
-  const existingFaqs = await payload.find({
-    collection: "faq-details",
-    limit: 100,
-    depth: 0,
-    overrideAccess: true,
-  });
-  const existingFaqSlugs = new Set(
-    existingFaqs.docs.map((doc) => String(doc.slug || "").trim().toLowerCase()),
-  );
-
-  const defense = faqDetails["defense-tech"];
-  if (defense && !existingFaqSlugs.has("defense-tech")) {
-    await payload.create({
-      collection: "faq-details",
-      data: {
-        slug: "defense-tech",
-        question: defense.question,
-        lead: defense.lead,
-        breadcrumbCurrent: "Defense-Tech Branding",
-        sections: defense.sections.map((s) => ({
-          anchor: s.id,
-          title: s.title,
-          body: s.body,
-        })),
-      },
-      overrideAccess: true,
-    });
-    existingFaqSlugs.add("defense-tech");
-  }
-
-  for (const item of faqEntries) {
-    const slug = (item.detailSlug || item.id).trim().toLowerCase();
-    if (!slug || existingFaqSlugs.has(slug)) continue;
-
-    await payload.create({
-      collection: "faq-details",
-      data: {
-        slug,
-        question: item.question,
-        lead: item.answer || item.question,
-        breadcrumbCurrent: item.question,
-        sections: [
-          {
-            anchor: "strategic-overview",
-            title: "Strategic Overview",
-            body:
-              item.answer ||
-              "Developing a rigorous brand framework requires direct alignment with market expectations and commercial objectives.",
-          },
-          {
-            anchor: "messaging-positioning",
-            title: "Messaging & Positioning",
-            body:
-              "Clear differentiation stems from translating complex technical value into unambiguous commercial incentives for enterprise decision-makers.",
-          },
-          {
-            anchor: "execution-impact",
-            title: "Execution & Commercial Impact",
-            body:
-              "A disciplined identity system accelerates sales velocity, elevates market perception, and establishes lasting authority across competitive sectors.",
-          },
-        ],
-      },
-      overrideAccess: true,
-    });
-    existingFaqSlugs.add(slug);
-  }
 
   // Seed Location Pages collection
   const existingLocations = await payload.find({

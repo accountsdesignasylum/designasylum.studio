@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
+import { retiredFaqs } from "./src/data/faqRetired";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -84,6 +85,12 @@ const nextConfig: NextConfig = {
         destination: "/blogs/ux-design-trends-2027",
         permanent: true,
       },
+      // The first FAQ questions were replaced. Old addresses go to the closest page.
+      ...Object.entries(retiredFaqs).map(([slug, destination]) => ({
+        source: `/faq/${slug}`,
+        destination,
+        permanent: true,
+      })),
       // Solutions became Capabilities. Old addresses go to the closest page.
       ...Object.entries({
         "branding-and-identity": "/services/branding",

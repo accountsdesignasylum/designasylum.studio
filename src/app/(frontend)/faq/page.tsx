@@ -15,9 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metaDescription: page.metaDescription,
     ogImage: page.ogImage,
     noIndex: page.noIndex,
-    fallbackTitle: "Frequently Asked Questions | Design Asylum",
+    fallbackTitle: "Branding, Packaging, Website & Ads FAQ | Design Asylum",
     fallbackDescription:
-      "Answers on branding, websites, and marketing from Design Asylum.",
+      "Plain answers to the questions people ask about starting a brand, choosing a name, packaging, websites, apps and ads, from a studio in Pune.",
   });
 }
 
