@@ -4,7 +4,7 @@ description: How to start a clothing brand that people remember: choose who you 
 order: 9
 category: branding
 breadcrumb: Start a clothing brand
-summary: Choose one kind of person and dress them for one part of their life. Make a small first collection, get the fit and the fabric right, and plan the photos before the website. A clothing brand with a clear customer and eight good pieces is easier to remember than one with eighty.
+summary: Choose one kind of person and dress them for one part of their life. Make a small first collection, get the fit and the fabric right, and plan the photos before the website. A clothing brand with a clear customer and eight good pieces is easier to remember than one with eighty. We start with a short survey of people who might buy, and then we place the brand between two names they already know.
 ---
 
 # How do I start a clothing brand?

@@ -4,7 +4,7 @@ description: The cost of a website in India depends on the types of pages, the w
 order: 18
 category: website
 breadcrumb: Website cost
-summary: The cost depends on how many different types of pages you need, who writes the words, what the site connects to and who looks after it later. Fifty pages that share one layout can be less work than five that are all different. Ask for these four things separately in every quote.
+summary: The cost depends on how many different types of pages you need, who writes the words, what the site connects to and who looks after it later. Fifty pages that share one layout can be less work than five that are all different. Ask for these four things separately in every quote. We count the page types with you and design each one once, so that you don’t pay for the same layout twice.
 ---
 
 # What decides the cost of a website in India?

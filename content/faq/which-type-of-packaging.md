@@ -4,7 +4,7 @@ description: Pouch, box, bottle, sachet or label? Choose your type of packaging 
 order: 13
 category: packaging
 breadcrumb: Types of packaging
-summary: Let the product choose. Ask what it must be protected from, where it will be sold and what people do with the pack after they open it. Powders and grains often go into pouches, liquids into bottles or tubes, single servings into sachets, and fragile or gift items into boxes.
+summary: Let the product choose. Ask what it must be protected from, where it will be sold and what people do with the pack after they open it. Powders and grains often go into pouches, liquids into bottles or tubes, single servings into sachets, and fragile or gift items into boxes. We ask where the pack will be sold and who will open it, and we design for that moment.
 ---
 
 # Which type of packaging is right for my product?

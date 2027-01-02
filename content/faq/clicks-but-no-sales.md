@@ -4,7 +4,7 @@ description: Ads get clicks but no sales when the count, the page, the offer or 
 order: 26
 category: marketing
 breadcrumb: Clicks but no sales
-summary: Something breaks between the tap and the payment, and it usually isn’t the ad. Check that your tracking counts correctly, that the page repeats what the ad promised, that the full cost is visible early and that somebody replies to enquiries. Buy from yourself on a phone and you will often find it in ten minutes.
+summary: Something breaks between the tap and the payment, and it usually isn’t the ad. Check that your tracking counts correctly, that the page repeats what the ad promised, that the full cost is visible early and that somebody replies to enquiries. Buy from yourself on a phone and you will often find it in ten minutes. We walk the same road on a phone, and we watch recordings of real visits to see where people stop.
 ---
 
 # Why do my ads get clicks but no sales?

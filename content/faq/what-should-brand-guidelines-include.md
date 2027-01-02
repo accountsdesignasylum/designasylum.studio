@@ -4,7 +4,7 @@ description: Brand guidelines need the logo, colours, type, voice and real layou
 order: 10
 category: branding
 breadcrumb: Brand guidelines
-summary: Include the logo and its spacing, the colours with codes for screen and print, the typefaces and their licences, how you write, and a few real layouts with sizes. Keep it short enough that a printer or a new colleague can find an answer in a minute.
+summary: Include the logo and its spacing, the colours with codes for screen and print, the typefaces and their licences, how you write, and a few real layouts with sizes. Keep it short enough that a printer or a new colleague can find an answer in a minute. We write our rules with measurements and real layouts, and then we sit with your team and show them how to use the file.
 ---
 
 # What should brand guidelines include?

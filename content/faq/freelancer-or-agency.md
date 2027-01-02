@@ -4,7 +4,7 @@ description: Hire a freelancer for one clear job and an agency when several jobs
 order: 3
 category: about
 breadcrumb: Freelancer or agency
-summary: Hire a freelancer when the job is one clear thing and you can explain it in a page. Hire an agency when the strategy, the design and the building have to fit together and you don’t want to manage five people. In both cases, ask who will really do the work and look at something they made two years ago.
+summary: Hire a freelancer when the job is one clear thing and you can explain it in a page. Hire an agency when the strategy, the design and the building have to fit together and you don’t want to manage five people. In both cases, ask who will really do the work and look at something they made two years ago. In our studio one team does the research and the design, so you explain your business once.
 ---
 
 # Should I hire a freelancer or an agency?

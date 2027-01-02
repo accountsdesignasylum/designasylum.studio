@@ -4,7 +4,7 @@ description: What you need before you publish an app on Google Play or the App S
 order: 23
 category: website
 breadcrumb: Publish an app
-summary: Open a developer account with each store in your company’s name, prepare the store page and the privacy policy, upload the app and wait for the review. New personal accounts on Google Play must first test with at least 12 people for 14 days. Expect questions from the reviewer, and keep room in your plan for them.
+summary: Open a developer account with each store in your company’s name, prepare the store page and the privacy policy, upload the app and wait for the review. New personal accounts on Google Play must first test with at least 12 people for 14 days. Expect questions from the reviewer, and keep room in your plan for them. We help with the store page and the review, and we read the store rules while the app is still being designed.
 ---
 
 # How do I publish an app on the Google Play Store and the App Store?

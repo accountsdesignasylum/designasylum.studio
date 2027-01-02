@@ -4,7 +4,7 @@ description: The list of what FSSAI asks for on a packaged food label in India, 
 order: 14
 category: packaging
 breadcrumb: Food label rules
-summary: A packaged food label in India needs the name of the food, ingredients, nutrition facts, the veg or non-veg mark, allergens, the FSSAI logo and licence number, net quantity, price, dates, batch number, and the maker’s address and contact. Some rules change on 1 July 2027, so check the current text before you print.
+summary: A packaged food label in India needs the name of the food, ingredients, nutrition facts, the veg or non-veg mark, allergens, the FSSAI logo and licence number, net quantity, price, dates, batch number, and the maker’s address and contact. Some rules change on 1 July 2027, so check the current text before you print. We ask for this text in the first week, give every required line a proper place and tell you when one is missing.
 ---
 
 # What must be printed on a food label in India?

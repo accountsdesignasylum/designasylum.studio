@@ -4,7 +4,7 @@ description: Starting your own brand in India? Here is the order we follow, from
 order: 5
 category: branding
 breadcrumb: Start your own brand
-summary: Begin with one customer and one problem, and leave the logo for later. Decide what you will say no to, find a name you can register, and only then design the logo, the pack and the website. If you do it in this order, each step tells the next one what to do.
+summary: Begin with one customer and one problem, and leave the logo for later. Decide what you will say no to, find a name you can register, and only then design the logo, the pack and the website. If you do it in this order, each step tells the next one what to do. We ask each founder to answer the same questions alone, and we settle the differences before we design anything.
 ---
 
 # How do I start my own brand in India?

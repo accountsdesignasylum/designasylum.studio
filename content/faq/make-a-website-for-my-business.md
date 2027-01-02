@@ -4,7 +4,7 @@ description: Make a website for your business in a sensible order: one job, the 
 order: 16
 category: website
 breadcrumb: Make a business website
-summary: Decide the one thing a visitor should do, collect the questions your customers already ask, and write the answers before anybody designs a page. Then buy the domain in your own name, build, and test every form with a real message. The words take longer than the design, so start them first.
+summary: Decide the one thing a visitor should do, collect the questions your customers already ask, and write the answers before anybody designs a page. Then buy the domain in your own name, build, and test every form with a real message. The words take longer than the design, so start them first. We send you a sheet of questions to fill in and not a blank page, and we test every form before the launch.
 ---
 
 # How do I make a website for my business?

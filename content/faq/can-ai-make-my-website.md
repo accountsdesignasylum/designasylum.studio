@@ -4,7 +4,7 @@ description: AI can make a good simple website in an afternoon. See where it hel
 order: 17
 category: website
 breadcrumb: Make a website with AI
-summary: Yes, AI can make you a decent simple website, and for a new business that may be all you need. It struggles when the site must connect to other systems, follow rules or say something that only your customers know. Use it to start, and bring in people when the site has to earn money.
+summary: Yes, AI can make you a decent simple website, and for a new business that may be all you need. It struggles when the site must connect to other systems, follow rules or say something that only your customers know. Use it to start, and bring in people when the site has to earn money. We use AI tools ourselves, and we interview you for the things that no tool can know.
 ---
 
 # Can I make my website with AI, or do I need an agency?

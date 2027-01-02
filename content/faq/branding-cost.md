@@ -4,7 +4,7 @@ description: Branding cost in India depends on the research, the number of decis
 order: 4
 category: about
 breadcrumb: Branding cost
-summary: Three things decide it: how much has to be found out, how many pieces have to be designed, and how many people have to agree. A logo with a few cards is a small job. A new name, a strategy, packs and a website is a large one. You can also do it in parts, if the first part is the right one.
+summary: Three things decide it: how much has to be found out, how many pieces have to be designed, and how many people have to agree. A logo with a few cards is a small job. A new name, a strategy, packs and a website is a large one. You can also do it in parts, if the first part is the right one. When you ask us for a quote, we go through the list of things your brand will appear on and suggest what can wait.
 ---
 
 # What decides the cost of branding in India?

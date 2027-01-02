@@ -4,7 +4,7 @@ description: Yes, SEO still matters, and Google says its AI answers use the same
 order: 27
 category: marketing
 breadcrumb: SEO and AI
-summary: Yes. Google says that its AI answers are built on the same systems as normal search, so the same work helps with both. What has changed is that average articles are worth very little now. Write things that only your company can know, and keep the basics of your website in order.
+summary: Yes. Google says that its AI answers are built on the same systems as normal search, so the same work helps with both. What has changed is that average articles are worth very little now. Write things that only your company can know, and keep the basics of your website in order. We interview people who know the subject before we write, and we choose smaller searches that a young website can win.
 ---
 
 # Does SEO still matter now that people ask AI?

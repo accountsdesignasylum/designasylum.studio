@@ -4,7 +4,7 @@ description: UX is how a product works for a person and UI is what they see and 
 order: 20
 category: website
 breadcrumb: UI and UX design
-summary: UX design decides how something works, which means what a person can do, in what order and what happens when they make a mistake. UI design decides what they see and touch, such as buttons, letters and colours. You need both, and UX comes first, because a pretty screen in the wrong order is still the wrong screen.
+summary: UX design decides how something works, which means what a person can do, in what order and what happens when they make a mistake. UI design decides what they see and touch, such as buttons, letters and colours. You need both, and UX comes first, because a pretty screen in the wrong order is still the wrong screen. We talk to the people who will use it and draw rough screens in grey before we choose any colours.
 ---
 
 # What is UI/UX design, and how are UI and UX different?

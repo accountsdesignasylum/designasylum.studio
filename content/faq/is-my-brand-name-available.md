@@ -4,7 +4,7 @@ description: Check a brand name in four places: the trade marks register, the co
 order: 8
 category: branding
 breadcrumb: Check a brand name
-summary: Search the free trade marks register on the IP India website first, in the class that covers your product. After that check the company register, the web address and Instagram. Having the .com or a registered company doesn’t give you the trademark, so the register matters the most.
+summary: Search the free trade marks register on the IP India website first, in the class that covers your product. After that check the company register, the web address and Instagram. Having the .com or a registered company doesn’t give you the trademark, so the register matters the most. We wait for the trademark result before we settle on a name, as we did with ABSO.
 ---
 
 # How do I check if a brand name is available in India?

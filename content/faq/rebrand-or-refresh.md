@@ -4,7 +4,7 @@ description: A refresh cleans up the look. A rebrand changes what you stand for.
 order: 11
 category: branding
 breadcrumb: Rebrand or refresh
-summary: Choose a refresh when people still understand you and only the look is old. Choose a rebrand when the business has changed and your brand describes the company you used to be. If you are only bored of your logo, do neither, because your customers see it far less often than you do.
+summary: Choose a refresh when people still understand you and only the look is old. Choose a rebrand when the business has changed and your brand describes the company you used to be. If you are only bored of your logo, do neither, because your customers see it far less often than you do. Before we draw anything, we make a list of what your customers already recognise and should keep.
 ---
 
 # When should a company rebrand, and when is a refresh enough?

@@ -4,7 +4,7 @@ description: Yes, you can make ads with AI in India, if the product is real and 
 order: 28
 category: marketing
 breadcrumb: Make ads with AI
-summary: Yes, and it is legal in India as long as the ad is honest. Use AI for places, ideas and first drafts, and keep the product itself real. Since 29 December 2026 the advertising council ASCI asks for a label on some AI ads, such as those with a made up person who recommends a product.
+summary: Yes, and it is legal in India as long as the ad is honest. Use AI for places, ideas and first drafts, and keep the product itself real. Since 29 December 2026 the advertising council ASCI asks for a label on some AI ads, such as those with a made up person who recommends a product. We begin from the brand’s own photo of the product, and a person checks every frame before it goes out.
 ---
 
 # Can I make ads with AI?

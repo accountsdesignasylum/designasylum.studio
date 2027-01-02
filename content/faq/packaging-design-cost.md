@@ -4,7 +4,7 @@ description: Packaging design cost depends on the number of packs, the brand wor
 order: 15
 category: packaging
 breadcrumb: Packaging design cost
-summary: The cost depends on how many different packs you need, whether the brand already exists, who makes the photos or illustrations, and how complete your product details are. The second flavour costs less work than the first. Printing is a separate bill from your printer.
+summary: The cost depends on how many different packs you need, whether the brand already exists, who makes the photos or illustrations, and how complete your product details are. The second flavour costs less work than the first. Printing is a separate bill from your printer. We count the shapes first and the flavours second, and we design one master pack before the others.
 ---
 
 # What decides the cost of packaging design in India?

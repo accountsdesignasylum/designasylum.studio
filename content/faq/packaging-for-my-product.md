@@ -4,7 +4,7 @@ description: Design product packaging in seven steps, from the shelf to the tria
 order: 12
 category: packaging
 breadcrumb: Design your packaging
-summary: Look at the shelf first, decide the one thing a shopper must understand, and collect the legal text before you draw. Then design one pack completely, print it at its real size and test it on people. Only after that should you design the other sizes and flavours.
+summary: Look at the shelf first, decide the one thing a shopper must understand, and collect the legal text before you draw. Then design one pack completely, print it at its real size and test it on people. Only after that should you design the other sizes and flavours. We study the packs your customer buys today, finish one master pack and then use its rules for the whole range.
 ---
 
 # How do I design packaging for my product?

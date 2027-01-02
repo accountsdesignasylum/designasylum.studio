@@ -4,7 +4,7 @@ description: Performance marketing means paying for ads and judging them by what
 order: 24
 category: marketing
 breadcrumb: Performance marketing
-summary: Performance marketing is advertising that you judge by an action, such as an order, a booking or an enquiry. Digital marketing is the larger family, and it also includes SEO, social media and email. Performance marketing gives you an answer sooner, and it stops on the day you stop paying.
+summary: Performance marketing is advertising that you judge by an action, such as an order, a booking or an enquiry. Digital marketing is the larger family, and it also includes SEO, social media and email. Performance marketing gives you an answer sooner, and it stops on the day you stop paying. We check that the counting is right and look at the page before we look at the ads.
 ---
 
 # What is performance marketing, and how is it different from digital marketing?

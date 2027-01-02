@@ -4,7 +4,7 @@ description: A branding agency finds out why people should choose you, then desi
 order: 1
 category: about
 breadcrumb: What an agency does
-summary: A branding agency finds the reason people should choose you and turns it into things they can see, read and hold. That means interviews, a strategy, a name if you need one, the logo and the look, and then the packs, pages and posts. A good one also teaches your team to use it.
+summary: A branding agency finds the reason people should choose you and turns it into things they can see, read and hold. That means interviews, a strategy, a name if you need one, the logo and the look, and then the packs, pages and posts. A good one also teaches your team to use it. We begin by talking to the founders, the team and possible buyers, and only then do we show two or three directions.
 ---
 
 # What does a branding agency do?

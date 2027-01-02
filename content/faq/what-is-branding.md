@@ -4,7 +4,7 @@ description: Branding is the reason people pick you, and the work of showing tha
 order: 6
 category: branding
 breadcrumb: What is branding?
-summary: Branding is deciding why somebody should choose you, and then showing that reason in the same way everywhere they meet you. The logo, the colours and the words are the tools. If they all disappeared and your customers still knew why they come to you, you would still have a brand.
+summary: Branding is deciding why somebody should choose you, and then showing that reason in the same way everywhere they meet you. The logo, the colours and the words are the tools. If they all disappeared and your customers still knew why they come to you, you would still have a brand. We look for that reason in interviews with your team and your customers, and then we design everything around it.
 ---
 
 # What is branding, in simple words?

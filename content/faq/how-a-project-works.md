@@ -4,7 +4,7 @@ description: What happens after you write to Design Asylum: the first call, the 
 order: 2
 category: about
 breadcrumb: How a project works
-summary: We start with a call and then spend time on questions, for you, your team and your customers. Together we choose four numbers to watch. After that you see the design in stages, with two rounds of changes in each, and at the end you get the files and a session for your team. Our studio is in Pune and we work with clients in several countries.
+summary: We start with a call and then spend time on questions, for you, your team and your customers. Together we choose four numbers to watch. After that you see the design in stages, with two rounds of changes in each, and at the end you get the files and a session for your team. Our studio is in Pune and we work with clients in several countries. We call this way of working the Pull Method.
 ---
 
 # How does a project with Design Asylum work?

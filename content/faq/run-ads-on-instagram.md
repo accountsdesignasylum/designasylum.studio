@@ -4,7 +4,7 @@ description: Run ads on Instagram step by step: the right account, one goal, a f
 order: 25
 category: marketing
 breadcrumb: Run Instagram ads
-summary: Switch to a professional account, open Meta Ads Manager and choose the one result you want. Make a few ads that are truly different, send people to a page that repeats the promise, and leave it alone long enough to learn something. Boosting a post is quicker, and it gives you less control.
+summary: Switch to a professional account, open Meta Ads Manager and choose the one result you want. Make a few ads that are truly different, send people to a page that repeats the promise, and leave it alone long enough to learn something. Boosting a post is quicker, and it gives you less control. We make every ad say plainly what is being sold, and we change one thing at a time.
 ---
 
 # How do I run ads on Instagram for my business?

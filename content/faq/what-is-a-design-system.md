@@ -4,7 +4,7 @@ description: A design system is a shared box of buttons, colours and rules for a
 order: 21
 category: website
 breadcrumb: Design system
-summary: A design system is a shared box of ready parts for your website or app, such as buttons, forms and colours, with rules for using them. You need one when more than one person designs or builds your product, or when you have more than one product. For a single small website, a short style sheet is enough.
+summary: A design system is a shared box of ready parts for your website or app, such as buttons, forms and colours, with rules for using them. You need one when more than one person designs or builds your product, or when you have more than one product. For a single small website, a short style sheet is enough. We start with the part your product uses most, such as a table or a form, and build the rest around it.
 ---
 
 # What is a design system, and when do you need one?

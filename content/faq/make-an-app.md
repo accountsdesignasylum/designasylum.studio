@@ -4,7 +4,7 @@ description: How to make an app: check that you need one, write the small story 
 order: 22
 category: website
 breadcrumb: Make an app
-summary: First make sure that people will open it often, because otherwise a website is better. Then describe one person doing one thing from start to finish, design that, test it as a clickable draft and build only the first version. Keep the other ideas on a list called “not now”.
+summary: First make sure that people will open it often, because otherwise a website is better. Then describe one person doing one thing from start to finish, design that, test it as a clickable draft and build only the first version. Keep the other ideas on a list called “not now”. We write a short story for each kind of user, and we put a clickable draft on a real phone before any code is written.
 ---
 
 # How do I make an app for my business?

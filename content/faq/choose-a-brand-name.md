@@ -4,7 +4,7 @@ description: Choose a brand name by testing it on real sentences, real products 
 order: 7
 category: branding
 breadcrumb: Choose a brand name
-summary: Write down three or four words the name should feel like, collect many names, and then try to break each one. Say it on the phone, put it on your next three products and check whether somebody already owns it. The name that is still standing is usually better than the one you liked first.
+summary: Write down three or four words the name should feel like, collect many names, and then try to break each one. Say it on the phone, put it on your next three products and check whether somebody already owns it. The name that is still standing is usually better than the one you liked first. We test a name on real products, rooms and events before we design a logo for it.
 ---
 
 # How do I choose a brand name?

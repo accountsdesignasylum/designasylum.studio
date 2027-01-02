@@ -4,7 +4,7 @@ description: Shopify is rented and looked after for you. WooCommerce is yours to
 order: 19
 category: website
 breadcrumb: Shopify or WooCommerce
-summary: Choose Shopify if you want somebody else to look after the technical side and your products fit a normal shop. Choose WooCommerce if you already use WordPress, want full control and have a person who can maintain it. For most new brands with a small team, Shopify is the calmer choice.
+summary: Choose Shopify if you want somebody else to look after the technical side and your products fit a normal shop. Choose WooCommerce if you already use WordPress, want full control and have a person who can maintain it. For most new brands with a small team, Shopify is the calmer choice. We ask who will run the shop every day before we suggest either of them.
 ---
 
 # Shopify or WooCommerce: which one should I choose?
