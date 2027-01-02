@@ -15,7 +15,7 @@ Before we draw anything, we put the packs your customer already buys next to eac
 
 ### 2. We make different routes
 
-A route is one complete idea for the pack. BSG got four of them. One told the story of the grain from the field to the kitchen and one showed everyday family cooking, while the other two let big letters do the talking. When you see real options side by side, it is easier to say what is right for your customer.
+A route is one complete idea for the pack. BSG got four of them. One told the story of the grain from the field to the kitchen and one showed everyday family cooking, while the other two let big letters do the talking. One note to our own team on that job says “let’s not use flat rotis”, because a route also has to decide what you will never show. When you see real options side by side, it is easier to say what is right for your customer.
 
 ### 3. We finish one pack before we touch the rest
 
