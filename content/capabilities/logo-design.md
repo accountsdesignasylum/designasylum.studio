@@ -43,9 +43,9 @@ The logo goes into your [brand guidelines](/capabilities/brand-guidelines), whic
 
 **[BacAlt](/clients/bacalt/bacalt)** makes materials for other companies through fermentation. The symbol joins the letters b and a with a simple drawing of a molecule, so a scientist and a buyer can both read it.
 
-**[ABSO Essentials](/clients/abso-essentials/abso)** sells vegan shampoo, conditioner and body wash. The O in the logo has the shape of the product bottle.
+**[ABSO Essentials](/clients/abso-essentials/abso)** sells vegan shampoo, conditioner and body wash. All of them had to go into one bottle whose shape could not change, and that felt like a limit. So we put the bottle into the logo, and the O now has its shape.
 
-**[Sri Family Guide](/clients/sri-family-guide/sri-family-guide)** is a wellness programme from Sakal Media Group. Three figures stand together, and the taller one in the middle is the teacher. We made the logo in English and in Marathi, because the people who use it read both.
+**[Sri Family Guide](/clients/sri-family-guide/sri-family-guide)** is a wellness programme from Sakal Media Group. Our first logos were turned down because they felt like a government scheme, which was a fair thing to say. In the one that stayed, three figures stand together, and the taller one in the middle is the teacher. We made the logo in English and in Marathi, because the people who use it read both.
 
 **[Kōr Klub](/clients/k-rklub/korklub)** has a wordmark, which is a logo made only from the name. The letters are shaped like a body in motion, and the line over the ō stands for breath and balance.
 
