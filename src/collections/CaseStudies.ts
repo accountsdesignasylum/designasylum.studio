@@ -285,6 +285,34 @@ export const CaseStudies: CollectionConfig = {
             ...caseStudyFields,
           ],
         },
+        {
+          label: "Project team",
+          fields: [
+            {
+              name: "team",
+              label: "Who worked on this",
+              type: "relationship",
+              relationTo: "team-members",
+              hasMany: true,
+              admin: {
+                allowCreate: false,
+                description:
+                  "Pick everyone who worked on this project, in the order you want them shown. They appear as chips under the details on the case study, and the project appears on each person's profile. Leave empty to hide the section.",
+              },
+            },
+            {
+              name: "cardImage",
+              label: "Picture on team profiles",
+              type: "upload",
+              relationTo: "media",
+              filterOptions: { mimeType: { contains: "image/" } },
+              admin: {
+                description:
+                  "Optional. Leave empty to use this project's picture from the Work page, or the case study's top picture if it isn't listed there.",
+              },
+            },
+          ],
+        },
         seoTab,
       ],
     },

@@ -1474,6 +1474,37 @@ async function ensureDataMigrations(client: QueryClient): Promise<number> {
     END $$;
   `).catch(() => undefined);
 
+  // 10. Project team on case studies. Deleting a case study or a team member
+  //     removes the link between them, so no dangling id is left behind.
+  await client.query(`
+    DELETE FROM case_studies_rels rel
+    WHERE NOT EXISTS (SELECT 1 FROM case_studies cs WHERE cs.id = rel.parent_id)
+       OR (rel.team_members_id IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM team_members tm WHERE tm.id = rel.team_members_id));
+
+    DO $$ BEGIN
+      IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'case_studies_rels'::regclass AND conname = 'case_studies_rels_parent_fk'
+      ) THEN
+        ALTER TABLE case_studies_rels
+          ADD CONSTRAINT case_studies_rels_parent_fk
+          FOREIGN KEY (parent_id) REFERENCES case_studies(id) ON DELETE CASCADE;
+      END IF;
+      IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'case_studies_rels'::regclass AND conname = 'case_studies_rels_team_members_fk'
+      ) THEN
+        ALTER TABLE case_studies_rels
+          ADD CONSTRAINT case_studies_rels_team_members_fk
+          FOREIGN KEY (team_members_id) REFERENCES team_members(id) ON DELETE CASCADE;
+      END IF;
+    END $$;
+
+    CREATE INDEX IF NOT EXISTS case_studies_rels_parent_idx ON case_studies_rels (parent_id);
+    CREATE INDEX IF NOT EXISTS case_studies_rels_team_members_id_idx ON case_studies_rels (team_members_id);
+  `);
+
   return 0;
 }
 

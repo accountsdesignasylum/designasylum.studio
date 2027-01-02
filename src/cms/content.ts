@@ -6,6 +6,7 @@ import { cmsCache } from "@/cms/cache";
 import { CMS_CACHE_TAGS } from "@/cms/revalidate";
 import { getPayloadClient } from "@/cms/getPayload";
 import { isVideoMedia, isVideoSrc, publicBlobUrl, resolveMediaAlt, resolveMediaUrl } from "@/cms/media";
+import { storedImage } from "@/cms/storedImage";
 import type { ClientHubNavItem } from "@/cms/types";
 import {
   featuredProjects as fallbackProjects,
@@ -2164,6 +2165,42 @@ function viewAllHref(value: string | null | undefined, fallback: string) {
   return href;
 }
 
+export type CaseStudyTeamMember = {
+  id: string;
+  name: string;
+  role: string;
+  href: string;
+  image: string;
+};
+
+/** Ids of deleted people come back unpopulated, so only full records are kept. */
+function mapCaseStudyTeam(value: unknown): CaseStudyTeamMember[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((member) => {
+    if (!member || typeof member !== "object") return [];
+    const person = member as {
+      id?: unknown;
+      name?: string | null;
+      slug?: string | null;
+      role?: string | null;
+      faceImage?: unknown;
+      photoOne?: unknown;
+    };
+    const name = person.name?.trim();
+    const slug = person.slug?.replace(/^\/+|\/+$/g, "").trim();
+    if (!name || !slug) return [];
+    return [
+      {
+        id: String(person.id),
+        name,
+        role: person.role?.trim() || "",
+        href: `/team/${slug}`,
+        image: storedImage(person.faceImage, "") || storedImage(person.photoOne, ""),
+      },
+    ];
+  });
+}
+
 export type CaseStudyPageContent = {
   metaTitle?: string | null;
   metaDescription?: string | null;
@@ -2174,6 +2211,7 @@ export type CaseStudyPageContent = {
   title: string;
   hero: typeof sevenloopCaseStudyHero;
   details: typeof sevenloopCaseStudyDetails;
+  team: CaseStudyTeamMember[];
   gallery: typeof sevenloopCaseStudyGallery;
   viewAll: typeof sevenloopCaseStudyViewAllClients;
 };
@@ -2184,6 +2222,7 @@ const fallbackCaseStudyPage: CaseStudyPageContent = {
   title: sevenloopCaseStudyHero.heading,
   hero: sevenloopCaseStudyHero,
   details: sevenloopCaseStudyDetails,
+  team: [],
   gallery: sevenloopCaseStudyGallery,
   viewAll: sevenloopCaseStudyViewAllClients,
 };
@@ -2316,6 +2355,7 @@ export const getCaseStudyPage = cache(
               }))
             : fallbackCaseStudyPage.details.rows,
         },
+        team: mapCaseStudyTeam(g.team),
         gallery: mapGallery(g.gallery, fallbackCaseStudyPage.gallery),
         viewAll: {
           label: g.viewAll?.label || fallbackCaseStudyPage.viewAll.label,
