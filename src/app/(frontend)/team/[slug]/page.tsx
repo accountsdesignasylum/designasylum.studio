@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { NavBar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/sections/15-Footer";
 import { Breadcrumbs } from "@/components/branding-agency/Breadcrumbs";
+import { WorkProjectCard } from "@/components/work/WorkProjectCard";
 import { PersonStack } from "@/components/team/PersonStack";
 import { CtaHoverLabel, ctaArrowClass } from "@/components/ui/CtaHoverLabel";
 import { SplitHeading } from "@/components/ui/SectionHeading";
@@ -43,20 +44,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `${page.name} is the ${page.role} at Design Asylum.`
       : `${page.name} — Design Asylum Team.`,
   });
-}
-
-function Arrow() {
-  return (
-    <Image quality={90}
-      src="/assets/images/branding-agency/arrow-up-right-black.png"
-      alt=""
-      width={9}
-      height={9}
-      unoptimized
-      aria-hidden="true"
-      className={`h-[9px] w-[9px] ${ctaArrowClass}`}
-    />
-  );
 }
 
 function WhiteArrow() {
@@ -279,39 +266,21 @@ export default async function TeamPersonPage({ params }: Props) {
                 accent={page.projectsAccent}
                 after={page.projectsAfter}
               />
-              <ul className="mt-8">
+              <ul
+                className={`mt-8 grid grid-cols-1 gap-8 lg:mt-16 ${
+                  page.projects.length === 1
+                    ? "lg:mx-auto lg:max-w-[663px]"
+                    : "lg:grid-cols-2 lg:gap-x-6 lg:gap-y-[46px]"
+                }`}
+              >
                 {page.projects.map((project) => (
-                  <li key={project.id} className="border-b border-black/30 py-8 lg:py-14">
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-[60px]">
-                      {project.image ? (
-                      <div className="relative aspect-[358/201] h-auto w-full overflow-hidden lg:aspect-auto lg:h-[279px] lg:w-[496px] lg:shrink-0">
-                        <Image quality={90}
-                          src={project.image}
-                          alt={project.name}
-                          fill
-                          sizes="(min-width: 1024px) 496px, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                      ) : null}
-                      <div className="flex flex-1 flex-col gap-4 lg:h-[279px] lg:flex-row lg:items-start lg:justify-between lg:gap-6">
-                        <p className="font-figtree text-[24px] leading-none font-normal tracking-[-1.5px] text-black lg:text-[38px] lg:leading-[45px]">
-                          {project.name}
-                        </p>
-                        <div className="flex max-w-[360px] flex-col items-start gap-4 lg:h-full lg:max-w-[330px] lg:justify-between lg:gap-8">
-                          <p className="font-satoshi text-[16px] leading-[1.5] font-normal tracking-[-0.5px] text-black lg:text-[20px] lg:leading-[26px]">
-                            {project.body}
-                          </p>
-                          <a
-                            href={project.href || "#"}
-                            className="group inline-flex h-11 w-auto items-center justify-center gap-2 rounded-pill border border-black px-4 font-satoshi text-[12px] leading-4 font-medium text-black uppercase lg:h-[50px] lg:text-[14px]"
-                          >
-                            <CtaHoverLabel>View Project</CtaHoverLabel>
-                            <Arrow />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
+                  <li key={project.id}>
+                    <WorkProjectCard
+                      name={project.name}
+                      service={project.body}
+                      image={project.image}
+                      href={project.href}
+                    />
                   </li>
                 ))}
               </ul>
