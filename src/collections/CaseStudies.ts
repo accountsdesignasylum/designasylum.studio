@@ -297,7 +297,7 @@ export const CaseStudies: CollectionConfig = {
               admin: {
                 allowCreate: false,
                 description:
-                  "Pick everyone who worked on this project, in the order you want them shown. They appear as chips under the details on the case study, and the project appears on each person's profile. Leave empty to hide the section.",
+                  "Pick everyone who worked on this project, in the order you want them shown. They appear as chips after the last slide on the case study, and the project appears on each person's profile. Leave empty to hide the section.",
               },
             },
             {

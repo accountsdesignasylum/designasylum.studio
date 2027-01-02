@@ -6,7 +6,8 @@ import { getCaseStudyPage } from "@/cms/content";
 
 /**
  * Case study — who worked on it, as chips the size of the site CTA
- * (Figma 2113:1288). Each chip opens the person's profile.
+ * (Figma 2113:1288). Sits after the gallery, above "View all clients".
+ * Each chip opens the person's profile.
  *
  * Desktop: centred rows. Mobile: full-width stack.
  */
@@ -21,7 +22,7 @@ export async function CaseStudyProjectTeam({
   if (!page?.team.length) return null;
 
   return (
-    <section className="bg-white px-5 pt-10 pb-12 sm:px-8 lg:px-[60px] lg:pt-14 lg:pb-[72px]">
+    <section className="bg-white px-5 pt-2 pb-10 sm:px-8 lg:px-[60px] lg:pt-4 lg:pb-14">
       <div className="mx-auto flex w-full max-w-[1350px] flex-col items-center gap-5 sm:gap-7">
         <h2 className="text-center font-figtree text-[28px] leading-[1.2] font-normal tracking-[-1px] text-[#05201F] lg:text-[40px] lg:tracking-[-2px]">
           Project Team
