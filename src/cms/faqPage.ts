@@ -3,8 +3,11 @@ import { cmsCache } from "@/cms/cache";
 import { CMS_CACHE_TAGS } from "@/cms/revalidate";
 import { getPayloadClient } from "@/cms/getPayload";
 import { faqCategories, faqEntries, type FaqCategory, type FaqEntry } from "@/data/faqPage";
+import { retiredFaqs } from "@/data/faqRetired";
 
-const categoryIds = new Set<FaqCategory>(["about", "branding", "website", "marketing"]);
+const categoryIds = new Set<FaqCategory>(
+  faqCategories.flatMap((category) => (category.id === "all" ? [] : [category.id])),
+);
 
 export type FaqPageContent = {
   metaTitle?: string | null;
@@ -23,12 +26,13 @@ function text(value: string | null | undefined, fallback: string) {
   return trimmed || fallback;
 }
 
+/** What the CMS adds. The questions in `content/faq` are put in front of it below. */
 const fallback: FaqPageContent = {
   titleBefore: "Frequently ",
   titleAccent: "Asked",
   titleAfter: " questions!",
   categories: faqCategories,
-  entries: faqEntries,
+  entries: [],
 };
 
 const fetchFaqPage = cmsCache(
@@ -44,7 +48,6 @@ const fetchFaqPage = cmsCache(
         titleBefore?: string | null;
         titleAccent?: string | null;
         titleAfter?: string | null;
-        categories?: Array<{ categoryId?: string | null; label?: string | null } | null> | null;
         entries?: Array<{
           entryId?: string | null;
           question?: string | null;
@@ -54,15 +57,6 @@ const fetchFaqPage = cmsCache(
           faqDetail?: { slug?: string; id?: unknown } | string | number | null;
         } | null> | null;
       };
-
-      const categories = (doc.categories || [])
-        .map((row) => {
-          const id = row?.categoryId?.trim() || "";
-          const label = row?.label?.trim() || "";
-          if (!label || (id !== "all" && !categoryIds.has(id as FaqCategory))) return null;
-          return { id: id as "all" | FaqCategory, label };
-        })
-        .filter((row): row is { id: "all" | FaqCategory; label: string } => Boolean(row));
 
       const rawEntries = doc.entries || [];
       const missingDetailIds: number[] = [];
@@ -104,12 +98,6 @@ const fetchFaqPage = cmsCache(
           if (!question || !categoryIds.has(category as FaqCategory)) return null;
 
           const rowEntryId = row?.entryId?.trim() || "";
-          const designed =
-            fallback.entries.find(
-              (e) =>
-                (rowEntryId && e.id === rowEntryId) ||
-                e.question.toLowerCase() === question.toLowerCase(),
-            ) || fallback.entries[index];
 
           let detailSlug = "";
 
@@ -134,20 +122,23 @@ const fetchFaqPage = cmsCache(
             detailSlug = row.detailSlug.trim().replace(/^\/+|\/+$/g, "");
           }
 
-          // 4. Fallback to designed entry's detailSlug
-          if (!detailSlug && designed?.detailSlug) {
-            detailSlug = designed.detailSlug;
+          // 4. Fallback to rowEntryId so the link is always available
+          if (!detailSlug) detailSlug = rowEntryId;
+
+          if (retiredFaqs[detailSlug] || retiredFaqs[rowEntryId]) return null;
+          if (
+            faqEntries.some(
+              (own) =>
+                own.id === detailSlug || own.question.toLowerCase() === question.toLowerCase(),
+            )
+          ) {
+            return null;
           }
 
-          // 5. Fallback to rowEntryId or designed.id so CTA is always available
-          if (!detailSlug) {
-            detailSlug = rowEntryId || designed?.id || "";
-          }
-
-          const answer = row?.answer?.trim() || designed?.answer?.trim() || "";
+          const answer = row?.answer?.trim() || "";
 
           const entry: FaqEntry = {
-            id: rowEntryId || designed?.id || `faq-${index}`,
+            id: rowEntryId || `faq-${index}`,
             question,
             category: category as FaqCategory,
           };
@@ -165,16 +156,20 @@ const fetchFaqPage = cmsCache(
         titleBefore: text(doc.titleBefore, fallback.titleBefore),
         titleAccent: text(doc.titleAccent, fallback.titleAccent),
         titleAfter: text(doc.titleAfter, fallback.titleAfter),
-        categories: categories.length ? categories : fallback.categories,
-        entries: entries.length ? entries : fallback.entries,
+        categories: fallback.categories,
+        entries,
       };
     } catch (error) {
       console.warn("[cms] faq page fallback", error);
       return fallback;
     }
   },
-  ["faq-page"],
+  ["faq-page-additions"],
   [CMS_CACHE_TAGS.faq],
 );
 
-export const getFaqPage = cache(async () => fetchFaqPage());
+export const getFaqPage = cache(async (): Promise<FaqPageContent> => {
+  const page = await fetchFaqPage();
+  // Joined outside the cache, so a release shows new questions at once.
+  return { ...page, categories: faqCategories, entries: [...faqEntries, ...page.entries] };
+});

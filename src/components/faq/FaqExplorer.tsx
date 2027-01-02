@@ -44,6 +44,7 @@ export function FaqExplorer({
       all: entries.length,
       about: 0,
       branding: 0,
+      packaging: 0,
       website: 0,
       marketing: 0,
     };

@@ -3,8 +3,8 @@ import { seoTab } from "../fields/seoFields";
 
 /**
  * The FAQ index at /faq.
- * Chip counts are counted from the questions. Empty fields fall back to the page.
- * Do not add answers that are not already on the page.
+ * The main questions live in `content/faq` and are not edited here. Questions
+ * added here are listed after them. Chip counts are counted from the questions.
  */
 export const FaqPage: GlobalConfig = {
   slug: "faq-page",

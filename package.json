@@ -10,6 +10,7 @@
     "lint": "eslint",
     "payload": "payload",
     "capabilities": "node src/scripts/build-capability-pages.mjs",
+    "faq": "node src/scripts/build-faq-pages.mjs",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "migrate": "payload migrate",
